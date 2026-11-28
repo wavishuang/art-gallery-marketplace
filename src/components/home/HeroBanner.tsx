@@ -61,7 +61,7 @@ export function HeroBanner() {
     <section className="border-b border-[#E7E5E4] bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* 切換標籤 */}
-        <div className="flex items-center gap-3 mb-8">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}

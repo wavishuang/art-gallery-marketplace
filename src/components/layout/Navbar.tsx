@@ -27,6 +27,7 @@ export function Navbar() {
 
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,25 +49,25 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E4]">
+      <header className="sticky top-0 z-40 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E4]">
         {/* 上層：品牌標誌、全域搜尋、功能區 */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* 品牌標誌（亞洲當代印章美學） */}
-          <Link href="/" className="flex items-center gap-3 shrink-0 group">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-sm font-semibold tracking-wider shadow-xs group-hover:bg-[#7C2D12] transition-colors">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
+            <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-[4px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-xs sm:text-sm font-semibold tracking-wider shadow-xs group-hover:bg-[#7C2D12] transition-colors shrink-0">
               墨
             </span>
             <div className="leading-tight">
-              <span className="block font-serif-gallery text-base sm:text-lg font-semibold tracking-[0.12em] text-[#1C1917]">
+              <span className="block font-serif-gallery text-sm sm:text-lg font-semibold tracking-[0.08em] sm:tracking-[0.12em] text-[#1C1917] whitespace-nowrap">
                 墨境畫廊
               </span>
-              <span className="block text-[10px] uppercase tracking-[0.26em] text-[#57534E]">
+              <span className="hidden sm:block text-[10px] uppercase tracking-[0.26em] text-[#57534E]">
                 MOJING GALLERY
               </span>
             </div>
           </Link>
 
-          {/* 中央：全域搜尋框 */}
+          {/* 中央：全域搜尋框（桌面版） */}
           <form
             onSubmit={handleSearch}
             className="hidden md:flex flex-1 max-w-xl items-center relative"
@@ -101,18 +102,41 @@ export function Navbar() {
           </form>
 
           {/* 右側功能區 */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            {/* 手機版搜尋切換按鈕 */}
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((v) => !v)}
+              aria-label="展開搜尋欄"
+              className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-[#1C1917] hover:bg-white transition-colors cursor-pointer"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </button>
+
             {/* 我的追蹤清單 */}
             <Link
               href="/explore?watchlist=1"
-              className="relative inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#1C1917] hover:border-[#E7E5E4] hover:bg-white transition-colors"
+              className="relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-transparent px-1.5 sm:px-2.5 py-1.5 text-xs sm:text-sm text-[#1C1917] hover:border-[#E7E5E4] hover:bg-white transition-colors"
               title="我的追蹤清單"
             >
               <span className="text-[#9A3412]" aria-hidden="true">
                 ♡
               </span>
               <span className="hidden lg:inline">我的追蹤清單</span>
-              <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-[#9A3412] px-1.5 text-[11px] font-medium text-white">
+              <span className="inline-flex min-w-[18px] h-[18px] sm:min-w-5 sm:h-5 items-center justify-center rounded-full bg-[#9A3412] px-1 text-[10px] sm:text-[11px] font-medium text-white">
                 {watchlistIds.length}
               </span>
             </Link>
@@ -121,7 +145,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#1C1917] hover:border-[#E7E5E4] hover:bg-white transition-colors cursor-pointer"
+              className="relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-transparent px-1.5 sm:px-2.5 py-1.5 text-xs sm:text-sm text-[#1C1917] hover:border-[#E7E5E4] hover:bg-white transition-colors cursor-pointer"
               aria-label="開啟購物車"
             >
               <svg
@@ -140,7 +164,7 @@ export function Navbar() {
               </svg>
               <span className="hidden lg:inline">購物車</span>
               {cartItems.length > 0 && (
-                <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-[#1C1917] px-1.5 text-[11px] font-medium text-white">
+                <span className="inline-flex min-w-[18px] h-[18px] sm:min-w-5 sm:h-5 items-center justify-center rounded-full bg-[#1C1917] px-1 text-[10px] sm:text-[11px] font-medium text-white">
                   {cartItems.length}
                 </span>
               )}
@@ -151,11 +175,12 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:border-[#1C1917] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#E7E5E4] bg-white px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#1C1917] hover:border-[#1C1917] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>會員中心 / Admin</span>
+                <span className="sm:hidden">會員 / 管理</span>
+                <span className="hidden sm:inline">會員中心 / Admin</span>
                 <svg
-                  className="w-3.5 h-3.5 text-[#57534E]"
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#57534E]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -222,13 +247,40 @@ export function Navbar() {
           </div>
         </div>
 
+        {/* 手機版展開搜尋列 */}
+        {mobileSearchOpen && (
+          <div className="md:hidden border-t border-[#E7E5E4] bg-white px-3 py-2.5">
+            <form
+              onSubmit={(e) => {
+                handleSearch(e);
+                setMobileSearchOpen(false);
+              }}
+              className="flex items-center gap-2"
+            >
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜尋作品名稱、藝術家、媒材..."
+                className="flex-1 min-w-0 rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-[#1C1917] px-4 py-2 text-xs font-medium text-[#FAF9F6] shrink-0"
+              >
+                搜尋
+              </button>
+            </form>
+          </div>
+        )}
+
         {/* 下層：分類快速導覽 */}
         <nav
           aria-label="主分類導覽"
           className="border-t border-[#E7E5E4]/80 bg-white/80"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-6 overflow-x-auto">
-            <div className="flex items-center gap-6 sm:gap-8 text-xs sm:text-[13px] whitespace-nowrap">
+          <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-6 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-5 sm:gap-8 text-xs sm:text-[13px] whitespace-nowrap">
               {SECONDARY_LINKS.map((link) => {
                 const isActive =
                   link.href === "/"

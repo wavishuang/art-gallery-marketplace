@@ -375,7 +375,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
 
             {/* 牆面比例尺標記 */}
             <div
-              className={`relative z-10 px-5 pt-4 flex items-center justify-between text-[11px] font-mono ${
+              className={`relative z-10 px-4 sm:px-5 pt-4 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono ${
                 activePaint.dark ? "text-stone-200" : "text-[#57534E]"
               }`}
             >
