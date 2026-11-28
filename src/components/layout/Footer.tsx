@@ -70,16 +70,18 @@ export function Footer() {
           </h3>
           <ul className="space-y-2">
             <li>
-              <Link href="/test-upload" className="hover:text-[#1C1917]">
-                Cloudflare R2 圖資上傳中心
+              <Link href="/dashboard" className="hover:text-[#1C1917]">
+                買家／藏家整合個人中心 (/dashboard)
               </Link>
             </li>
             <li>
-              <Link
-                href="/artwork/ART-2026-00001"
-                className="hover:text-[#1C1917]"
-              >
-                範例：販售中作品與虛擬試掛
+              <Link href="/studio" className="hover:text-[#1C1917]">
+                賣家工作台 (/studio)
+              </Link>
+            </li>
+            <li>
+              <Link href="/test-upload" className="hover:text-[#1C1917]">
+                Cloudflare R2 圖資上傳中心
               </Link>
             </li>
             <li>
@@ -88,14 +90,6 @@ export function Footer() {
                 className="hover:text-[#1C1917]"
               >
                 範例：出租中 48H 優先買斷
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/artwork/ART-2026-00007"
-                className="hover:text-[#1C1917]"
-              >
-                範例：私人收藏永久保留頁
               </Link>
             </li>
           </ul>

@@ -32,6 +32,7 @@ export interface ImageUploaderProps {
   maxSizeMB?: number;
   label?: string;
   helperText?: string;
+  checklist?: string[];
   initialImages?: UploadedImageItem[];
   onChange?: (images: UploadedImageItem[]) => void;
 }
@@ -92,6 +93,7 @@ export function ImageUploader({
   maxSizeMB = 15,
   label,
   helperText,
+  checklist,
   initialImages = [],
   onChange,
 }: ImageUploaderProps) {
@@ -350,7 +352,7 @@ export function ImageUploader({
 
       {/* 拍攝指引清單 */}
       <div className="flex flex-wrap gap-2 mb-4">
-        {preset.checklist.map((tip) => (
+        {(checklist ?? preset.checklist).map((tip) => (
           <span
             key={tip}
             className="inline-flex items-center gap-1.5 rounded-md bg-amber-50/70 border border-amber-200/70 px-2.5 py-1 text-xs text-amber-900"

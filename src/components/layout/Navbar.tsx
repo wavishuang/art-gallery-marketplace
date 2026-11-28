@@ -182,28 +182,35 @@ export function Navbar() {
                     </p>
                   </div>
                   <Link
+                    href="/dashboard"
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-2.5 text-[#1C1917] font-medium hover:bg-[#FAF9F6]"
+                  >
+                    買家／藏家個人中心 (/dashboard)
+                  </Link>
+                  <Link
+                    href="/studio"
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-2.5 text-[#9A3412] font-medium hover:bg-[#FAF9F6]"
+                  >
+                    賣家工作台 (/studio)
+                  </Link>
+                  <Link
                     href="/explore?watchlist=1"
                     onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#1C1917] hover:bg-[#FAF9F6]"
+                    className="block px-4 py-2.5 text-[#57534E] hover:bg-[#FAF9F6]"
                   >
                     我的追蹤清單 ({watchlistIds.length})
                   </Link>
                   <Link
-                    href="/explore?status=In_Collection"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#1C1917] hover:bg-[#FAF9F6]"
-                  >
-                    永久藏品檔案庫
-                  </Link>
-                  <Link
                     href="/test-upload"
                     onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#1C1917] hover:bg-[#FAF9F6]"
+                    className="block px-4 py-2.5 text-[#57534E] hover:bg-[#FAF9F6]"
                   >
-                    R2 圖資上傳中心 (Admin / 賣家)
+                    R2 圖資上傳中心
                   </Link>
                   <div className="border-t border-[#E7E5E4] mt-1 pt-1 px-4 py-2 text-[11px] text-[#57534E]">
-                    藏家後台與 Admin 審核台將於 Step 4–5 開放
+                    Admin 審核台將於 Step 5 開放
                   </div>
                 </div>
               )}
