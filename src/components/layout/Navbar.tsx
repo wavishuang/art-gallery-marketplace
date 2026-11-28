@@ -209,9 +209,13 @@ export function Navbar() {
                   >
                     R2 圖資上傳中心
                   </Link>
-                  <div className="border-t border-[#E7E5E4] mt-1 pt-1 px-4 py-2 text-[11px] text-[#57534E]">
-                    Admin 審核台將於 Step 5 開放
-                  </div>
+                  <Link
+                    href="/admin"
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-2.5 text-[#1C1917] font-semibold bg-[#FAF9F6] hover:bg-stone-100 border-t border-[#E7E5E4] mt-1"
+                  >
+                    🛡️ Admin 審核與風控中心 (/admin)
+                  </Link>
                 </div>
               )}
             </div>

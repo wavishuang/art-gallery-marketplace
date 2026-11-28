@@ -59,7 +59,7 @@ export async function getAllArtworksForStorefront(): Promise<ArtworkDTO[]> {
       rental_item_logs: {
         where: {
           swap_status: {
-            in: ["Scheduled_Delivery", "In_Possession", "Swap_Requested", "ROFR_48H_Active"],
+            notIn: ["Returned", "Bought_Out"],
           },
         },
         include: {
@@ -192,7 +192,7 @@ export async function getArtworkDetailById(
       rental_item_logs: {
         where: {
           swap_status: {
-            in: ["Scheduled_Delivery", "In_Possession", "Swap_Requested", "ROFR_48H_Active"],
+            notIn: ["Returned", "Bought_Out"],
           },
         },
         include: {

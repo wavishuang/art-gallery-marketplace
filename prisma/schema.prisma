@@ -93,6 +93,7 @@ enum RentalSwapStatus {
   Scheduled_Delivery
   In_Possession
   Swap_Requested
+  ROFR_Pending
   ROFR_48H_Active
   Returned
   Bought_Out

@@ -825,7 +825,9 @@ export function DashboardClient({
                   {contract.logs.map((log) => {
                     const aw = log.artwork;
                     const price = aw.activeListing?.price ?? 0;
-                    const isRofrAlert = log.swap_status === "ROFR_48H_Active";
+                    const isRofrAlert =
+                      log.swap_status === "ROFR_48H_Active" ||
+                      log.swap_status === "ROFR_Pending";
                     const isBoughtOut = log.swap_status === "Bought_Out";
                     return (
                       <article
