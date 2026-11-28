@@ -1,0 +1,367 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { formatNTD } from "@/types/artwork";
+
+const SECONDARY_LINKS = [
+  { label: "精選策展", href: "/" },
+  { label: "探索所有作品", href: "/explore" },
+  { label: "藝術租賃與換畫", href: "/explore?rentable=1" },
+  { label: "亞洲藝術家名錄", href: "/#artists" },
+  { label: "藏家二級流通", href: "/explore?source=Platform_Relist" },
+];
+
+export function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const {
+    watchlistIds,
+    cartItems,
+    isCartOpen,
+    setIsCartOpen,
+    removeFromCart,
+  } = useStorefront();
+
+  const [query, setQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) {
+      router.push("/explore");
+      return;
+    }
+    router.push(`/explore?q=${encodeURIComponent(q)}`);
+  };
+
+  const cartSubtotal = cartItems.reduce(
+    (sum, item) =>
+      sum +
+      (item.mode === "rent" ? item.monthlyRent ?? item.price : item.price) +
+      (item.shippingFee ?? 0),
+    0
+  );
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E4]">
+        {/* 上層：品牌標誌、全域搜尋、功能區 */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* 品牌標誌（亞洲當代印章美學） */}
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-sm font-semibold tracking-wider shadow-xs group-hover:bg-[#7C2D12] transition-colors">
+              墨
+            </span>
+            <div className="leading-tight">
+              <span className="block font-serif-gallery text-base sm:text-lg font-semibold tracking-[0.12em] text-[#1C1917]">
+                墨境畫廊
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.26em] text-[#57534E]">
+                MOJING GALLERY
+              </span>
+            </div>
+          </Link>
+
+          {/* 中央：全域搜尋框 */}
+          <form
+            onSubmit={handleSearch}
+            className="hidden md:flex flex-1 max-w-xl items-center relative"
+          >
+            <svg
+              className="w-4 h-4 text-[#57534E] absolute left-3.5 pointer-events-none"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="搜尋作品名稱、藝術家、水墨、油畫或編號..."
+              className="w-full rounded-full border border-[#E7E5E4] bg-white pl-10 pr-20 py-2 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:outline-none transition-colors"
+            />
+            <button
+              type="submit"
+              className="absolute right-1.5 rounded-full bg-[#1C1917] px-3.5 py-1 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors"
+            >
+              搜尋
+            </button>
+          </form>
+
+          {/* 右側功能區 */}
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            {/* 我的追蹤清單 */}
+            <Link
+              href="/explore?watchlist=1"
+              className="relative inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#1C1917] hover:border-[#E7E5E4] hover:bg-white transition-colors"
+              title="我的追蹤清單"
+            >
+              <span className="text-[#9A3412]" aria-hidden="true">
+                ♡
+              </span>
+              <span className="hidden lg:inline">我的追蹤清單</span>
+              <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-[#9A3412] px-1.5 text-[11px] font-medium text-white">
+                {watchlistIds.length}
+              </span>
+            </Link>
+
+            {/* 購物車 */}
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="relative inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#1C1917] hover:border-[#E7E5E4] hover:bg-white transition-colors cursor-pointer"
+              aria-label="開啟購物車"
+            >
+              <svg
+                className="w-4 h-4 text-[#1C1917]"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
+                />
+              </svg>
+              <span className="hidden lg:inline">購物車</span>
+              {cartItems.length > 0 && (
+                <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-[#1C1917] px-1.5 text-[11px] font-medium text-white">
+                  {cartItems.length}
+                </span>
+              )}
+            </button>
+
+            {/* 會員中心 / Admin 入口 */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:border-[#1C1917] transition-colors cursor-pointer"
+              >
+                <span>會員中心 / Admin</span>
+                <svg
+                  className="w-3.5 h-3.5 text-[#57534E]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                  />
+                </svg>
+              </button>
+
+              {menuOpen && (
+                <div
+                  onMouseLeave={() => setMenuOpen(false)}
+                  className="absolute right-0 mt-2 w-56 rounded-xl border border-[#E7E5E4] bg-white py-2 shadow-lg z-50 text-xs"
+                >
+                  <div className="px-4 py-2 border-b border-[#E7E5E4]">
+                    <p className="font-medium text-[#1C1917]">示範藏家帳號</p>
+                    <p className="text-[11px] text-[#57534E] font-mono">
+                      buyer-alice-01
+                    </p>
+                  </div>
+                  <Link
+                    href="/explore?watchlist=1"
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-2.5 text-[#1C1917] hover:bg-[#FAF9F6]"
+                  >
+                    我的追蹤清單 ({watchlistIds.length})
+                  </Link>
+                  <Link
+                    href="/explore?status=In_Collection"
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-2.5 text-[#1C1917] hover:bg-[#FAF9F6]"
+                  >
+                    永久藏品檔案庫
+                  </Link>
+                  <Link
+                    href="/test-upload"
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-2.5 text-[#1C1917] hover:bg-[#FAF9F6]"
+                  >
+                    R2 圖資上傳中心 (Admin / 賣家)
+                  </Link>
+                  <div className="border-t border-[#E7E5E4] mt-1 pt-1 px-4 py-2 text-[11px] text-[#57534E]">
+                    藏家後台與 Admin 審核台將於 Step 4–5 開放
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* 下層：分類快速導覽 */}
+        <nav
+          aria-label="主分類導覽"
+          className="border-t border-[#E7E5E4]/80 bg-white/80"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-6 overflow-x-auto">
+            <div className="flex items-center gap-6 sm:gap-8 text-xs sm:text-[13px] whitespace-nowrap">
+              {SECONDARY_LINKS.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname === "/explore" && link.href === "/explore";
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className={`py-2.5 border-b-2 transition-colors tracking-wide ${
+                      isActive
+                        ? "border-[#9A3412] text-[#1C1917] font-medium"
+                        : "border-transparent text-[#57534E] hover:text-[#1C1917]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] text-[#57534E] whitespace-nowrap">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
+              14 天鑑賞期資金託管 · COA 真品保證 · 支援以租代買
+            </span>
+          </div>
+        </nav>
+      </header>
+
+      {/* 購物車側邊抽屜 */}
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[2px]">
+          <div className="w-full max-w-md bg-[#FAF9F6] h-full shadow-2xl flex flex-col border-l border-[#E7E5E4]">
+            <div className="px-6 py-5 bg-white border-b border-[#E7E5E4] flex items-center justify-between">
+              <div>
+                <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+                  典藏購物袋
+                </h2>
+                <p className="text-xs text-[#57534E] mt-0.5">
+                  全站交易享有 14 天鑑賞期資金託管保障
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCartOpen(false)}
+                className="text-sm text-[#57534E] hover:text-[#1C1917] px-2 py-1 cursor-pointer"
+              >
+                關閉 ✕
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {cartItems.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-[#E7E5E4] bg-white p-8 text-center space-y-3">
+                  <p className="text-sm text-[#57534E]">
+                    目前尚未加入任何典藏或租賃作品。
+                  </p>
+                  <Link
+                    href="/explore"
+                    onClick={() => setIsCartOpen(false)}
+                    className="inline-block rounded-full bg-[#1C1917] px-5 py-2 text-xs font-medium text-white hover:bg-[#9A3412] transition-colors"
+                  >
+                    前往探索畫廊
+                  </Link>
+                </div>
+              ) : (
+                cartItems.map((item) => (
+                  <div
+                    key={item.artwork_id}
+                    className="flex gap-3.5 rounded-xl border border-[#E7E5E4] bg-white p-3.5"
+                  >
+                    <div className="h-20 w-20 shrink-0 rounded-lg overflow-hidden bg-stone-100">
+                      {item.imageUrl && (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          href={`/artwork/${item.artwork_id}`}
+                          onClick={() => setIsCartOpen(false)}
+                          className="text-sm font-medium text-[#1C1917] hover:underline truncate"
+                        >
+                          {item.title}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item.artwork_id)}
+                          className="text-xs text-[#57534E] hover:text-[#9A3412] shrink-0 cursor-pointer"
+                        >
+                          移除
+                        </button>
+                      </div>
+                      <p className="text-xs text-[#57534E] mt-0.5">
+                        {item.artistName}
+                      </p>
+                      <div className="mt-2 flex items-center justify-between text-xs">
+                        <span className="rounded bg-[#FAF9F6] border border-[#E7E5E4] px-2 py-0.5 text-[11px] text-[#57534E]">
+                          {item.mode === "rent" ? "彈性月租方案" : "買斷 · 14天託管"}
+                        </span>
+                        <span className="font-semibold text-[#1C1917]">
+                          {item.mode === "rent"
+                            ? `${formatNTD(item.monthlyRent)} / 月`
+                            : formatNTD(item.price)}
+                        </span>
+                      </div>
+                      {item.shippingLabel && (
+                        <p className="text-[11px] text-[#57534E] mt-1">
+                          物流：{item.shippingLabel}（
+                          {item.shippingFee ? formatNTD(item.shippingFee) : "免運"}）
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {cartItems.length > 0 && (
+              <div className="p-6 bg-white border-t border-[#E7E5E4] space-y-3">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-[#57534E]">預估總計（含物流託管）</span>
+                  <span className="font-semibold text-base text-[#1C1917]">
+                    {formatNTD(cartSubtotal)}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsCartOpen(false);
+                  }}
+                  className="w-full rounded-full bg-[#9A3412] py-3 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer"
+                >
+                  進入 14 天鑑賞期託管結帳（預覽模式）
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

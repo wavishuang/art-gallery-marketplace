@@ -184,7 +184,7 @@ async function main() {
       edition_type: EditionType.UNIQUE_ORIGINAL,
       coa_serial_number: "COA-2026-00003-SEC",
       primary_image_url:
-        "https://images.unsplash.com/photo-1549887534-1541e9326642?w=1400",
+        "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1400",
       detail_image_urls: [
         "https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=1000",
       ],
@@ -443,7 +443,7 @@ async function main() {
       provenance_note:
         "1980 年代購自台北仁愛路老畫廊，背面留有畫廊原標籤，作者落款難以辨識故標記為佚名。",
       current_photos: [
-        "https://images.unsplash.com/photo-1549887534-1541e9326642?w=1400",
+        "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1400",
       ],
       status: ListingStatus.Active,
     },
