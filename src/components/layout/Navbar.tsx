@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
@@ -28,6 +28,37 @@ export function Navbar() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleOutsideInteraction = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+      if (
+        menuContainerRef.current &&
+        target &&
+        !menuContainerRef.current.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideInteraction);
+    document.addEventListener("touchstart", handleOutsideInteraction);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideInteraction);
+      document.removeEventListener("touchstart", handleOutsideInteraction);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +80,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E4]">
+      <header className="sticky top-0 z-50 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E4]">
         {/* 上層：品牌標誌、全域搜尋、功能區 */}
         <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* 品牌標誌（亞洲當代印章美學） */}
@@ -171,16 +202,27 @@ export function Navbar() {
             </button>
 
             {/* 會員中心 / Admin 入口 */}
-            <div className="relative">
+            <div ref={menuContainerRef} className="relative z-50">
               <button
                 type="button"
-                onClick={() => setMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-full border border-[#E7E5E4] bg-white px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[#1C1917] hover:border-[#1C1917] transition-colors cursor-pointer whitespace-nowrap"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMenuOpen((prev) => !prev);
+                }}
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  menuOpen
+                    ? "border-[#1C1917] bg-[#1C1917] text-[#FAF9F6]"
+                    : "border-[#E7E5E4] bg-white text-[#1C1917] hover:border-[#1C1917]"
+                }`}
               >
                 <span className="sm:hidden">會員 / 管理</span>
                 <span className="hidden sm:inline">會員中心 / Admin</span>
                 <svg
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#57534E]"
+                  className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 ${
+                    menuOpen ? "rotate-180 text-[#FAF9F6]" : "text-[#57534E]"
+                  }`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -197,50 +239,65 @@ export function Navbar() {
 
               {menuOpen && (
                 <div
-                  onMouseLeave={() => setMenuOpen(false)}
-                  className="absolute right-0 mt-2 w-56 rounded-xl border border-[#E7E5E4] bg-white py-2 shadow-lg z-50 text-xs"
+                  role="menu"
+                  aria-label="會員中心與管理後台選單"
+                  className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-[#E7E5E4] bg-white py-2 shadow-2xl z-50 text-xs"
                 >
                   <div className="px-4 py-2 border-b border-[#E7E5E4]">
-                    <p className="font-medium text-[#1C1917]">示範藏家帳號</p>
+                    <p className="font-medium text-[#1C1917]">示範角色快速切換</p>
                     <p className="text-[11px] text-[#57534E] font-mono">
-                      buyer-alice-01
+                      buyer-alice-01 · 免密碼體驗
                     </p>
                   </div>
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#1C1917] font-medium hover:bg-[#FAF9F6]"
-                  >
-                    買家／藏家個人中心 (/dashboard)
-                  </Link>
-                  <Link
-                    href="/studio"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#9A3412] font-medium hover:bg-[#FAF9F6]"
-                  >
-                    賣家工作台 (/studio)
-                  </Link>
-                  <Link
-                    href="/explore?watchlist=1"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#57534E] hover:bg-[#FAF9F6]"
-                  >
-                    我的追蹤清單 ({watchlistIds.length})
-                  </Link>
-                  <Link
-                    href="/test-upload"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#57534E] hover:bg-[#FAF9F6]"
-                  >
-                    R2 圖資上傳中心
-                  </Link>
-                  <Link
-                    href="/admin"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2.5 text-[#1C1917] font-semibold bg-[#FAF9F6] hover:bg-stone-100 border-t border-[#E7E5E4] mt-1"
-                  >
-                    🛡️ Admin 審核與風控中心 (/admin)
-                  </Link>
+
+                  <div className="py-1">
+                    <Link
+                      href="/dashboard"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2.5 text-[#1C1917] font-medium hover:bg-[#FAF9F6] hover:text-[#9A3412] transition-colors"
+                    >
+                      <span className="block">買家／藏家個人中心</span>
+                      <span className="block text-[10px] font-normal text-[#78716C] mt-0.5">
+                        追蹤清單 · 藏品庫 Relist · 租賃換畫
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/studio"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2.5 text-[#1C1917] font-medium hover:bg-[#FAF9F6] hover:text-[#9A3412] transition-colors"
+                    >
+                      <span className="block">賣家工作台（藝術家 / 畫廊 / 藏家）</span>
+                      <span className="block text-[10px] font-normal text-[#78716C] mt-0.5">
+                        雙軌上架精靈 · 裝箱存證 · 版稅收益
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/admin"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2.5 text-[#9A3412] font-semibold bg-[#FAF9F6]/70 hover:bg-[#FAF9F6] border-t border-[#E7E5E4] mt-1 transition-colors"
+                    >
+                      <span className="block">🛡️ Admin 平台管理員審核台</span>
+                      <span className="block text-[10px] font-normal text-[#78716C] mt-0.5">
+                        防掉包比對 · ROFR 48H · 分潤報表
+                      </span>
+                    </Link>
+                  </div>
+
+                  <div className="border-t border-[#E7E5E4] pt-1">
+                    <Link
+                      href="/test-upload"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-[11px] text-[#57534E] hover:bg-[#FAF9F6] hover:text-[#1C1917]"
+                    >
+                      Cloudflare R2 圖資上傳測試台
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
