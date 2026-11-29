@@ -33,9 +33,15 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
     watchlist: firstString(params.watchlist) === "1",
   };
 
+  const filterKey = JSON.stringify(initialFilters);
+
   return (
     <main className="min-h-screen bg-[#FAF9F6]">
-      <ExploreClient artworks={artworks} initialFilters={initialFilters} />
+      <ExploreClient
+        key={filterKey}
+        artworks={artworks}
+        initialFilters={initialFilters}
+      />
     </main>
   );
 }

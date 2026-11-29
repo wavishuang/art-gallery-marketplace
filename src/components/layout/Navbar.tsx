@@ -1,22 +1,67 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import { formatNTD } from "@/types/artwork";
 
 const SECONDARY_LINKS = [
-  { label: "精選策展", href: "/" },
-  { label: "探索所有作品", href: "/explore" },
-  { label: "藝術租賃與換畫", href: "/explore?rentable=1" },
-  { label: "亞洲藝術家名錄", href: "/#artists" },
-  { label: "藏家二級流通", href: "/explore?source=Platform_Relist" },
-];
+  { id: "home", label: "精選策展", href: "/" },
+  { id: "explore", label: "探索所有作品", href: "/explore" },
+  { id: "rental", label: "藝術租賃與換畫", href: "/explore?rentable=1" },
+  { id: "artists", label: "亞洲藝術家名錄", href: "/#artists" },
+  { id: "relist", label: "藏家二級流通", href: "/explore?source=Platform_Relist" },
+] as const;
+
+function SecondaryNavLinks() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const rentable = searchParams.get("rentable");
+  const source = searchParams.get("source");
+  const watchlist = searchParams.get("watchlist");
+
+  const getIsActive = (id: (typeof SECONDARY_LINKS)[number]["id"]) => {
+    if (id === "home") return pathname === "/";
+    if (id === "rental") return pathname === "/explore" && rentable === "1";
+    if (id === "relist")
+      return pathname === "/explore" && source === "Platform_Relist";
+    if (id === "explore") {
+      return (
+        pathname === "/explore" &&
+        rentable !== "1" &&
+        source !== "Platform_Relist" &&
+        watchlist !== "1"
+      );
+    }
+    return false;
+  };
+
+  return (
+    <div className="flex items-center gap-5 sm:gap-8 text-xs sm:text-[13px] whitespace-nowrap h-full">
+      {SECONDARY_LINKS.map((link) => {
+        const isActive = getIsActive(link.id);
+        return (
+          <Link
+            key={link.id}
+            href={link.href}
+            className={`inline-flex items-center h-full border-b-2 transition-colors tracking-wide focus:outline-none focus-visible:text-[#9A3412] ${
+              isActive
+                ? "border-[#9A3412] text-[#1C1917] font-medium"
+                : "border-transparent text-[#57534E] hover:text-[#1C1917]"
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Navbar() {
   const router = useRouter();
-  const pathname = usePathname();
   const {
     watchlistIds,
     cartItems,
@@ -337,27 +382,23 @@ export function Navbar() {
           className="border-t border-[#E7E5E4]/80 bg-white/80"
         >
           <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-6 overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-5 sm:gap-8 text-xs sm:text-[13px] whitespace-nowrap">
-              {SECONDARY_LINKS.map((link) => {
-                const isActive =
-                  link.href === "/"
-                    ? pathname === "/"
-                    : pathname === "/explore" && link.href === "/explore";
-                return (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className={`py-2.5 border-b-2 transition-colors tracking-wide ${
-                      isActive
-                        ? "border-[#9A3412] text-[#1C1917] font-medium"
-                        : "border-transparent text-[#57534E] hover:text-[#1C1917]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </div>
+            <Suspense
+              fallback={
+                <div className="flex items-center gap-5 sm:gap-8 text-xs sm:text-[13px] whitespace-nowrap h-full">
+                  {SECONDARY_LINKS.map((link) => (
+                    <Link
+                      key={link.id}
+                      href={link.href}
+                      className="inline-flex items-center h-full border-b-2 border-transparent text-[#57534E] tracking-wide"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              }
+            >
+              <SecondaryNavLinks />
+            </Suspense>
             <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] text-[#57534E] whitespace-nowrap">
               <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
               14 天鑑賞期資金託管 · COA 真品保證 · 支援以租代買
