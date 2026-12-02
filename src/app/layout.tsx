@@ -3,6 +3,7 @@ import "./globals.css";
 import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ArtAdvisorWidget } from "@/components/ai/ArtAdvisorWidget";
 
 export const metadata: Metadata = {
   title: "墨境畫廊 MOJING GALLERY | 亞洲當代商業畫廊、二級流通與藝術租賃市集",
@@ -35,6 +36,7 @@ export default function RootLayout({
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />
+          <ArtAdvisorWidget />
         </StorefrontProvider>
       </body>
     </html>
