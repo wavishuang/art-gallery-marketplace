@@ -47,7 +47,8 @@ const queryArtworksTool: FunctionDeclaration = {
       },
       orientation: {
         type: Type.STRING,
-        description: "作品方向：PORTRAIT, LANDSCAPE, SQUARE, PANORAMIC, SCULPTURAL",
+        enum: ["PORTRAIT", "LANDSCAPE", "SQUARE", "PANORAMIC", "SCULPTURAL"],
+        description: "作品方向：PORTRAIT(直幅), LANDSCAPE(橫幅), SQUARE(正方形), PANORAMIC(寬景), SCULPTURAL(雕塑)",
       },
       styleTag: {
         type: Type.STRING,
@@ -103,7 +104,8 @@ export async function POST(request: NextRequest) {
 
     try {
       const ai = new GoogleGenAI({ apiKey });
-      const model = "gemini-2.5-flash";
+      const model =
+        process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
       const contents = messages.slice(-8).map((msg, idx, arr) => {
         const isLastUser = idx === arr.length - 1 && msg.role === "user";
@@ -155,20 +157,23 @@ export async function POST(request: NextRequest) {
           const queryResult = await queryGalleryArtworks(args);
           recommendedArtworks = queryResult.artworks;
 
+          const modelTurn = firstResponse.candidates?.[0]?.content ?? {
+            role: "model",
+            parts: [{ functionCall: call }],
+          };
+
           // 第二輪：將真實資料庫查詢結果送回 Gemini 組織溫潤專業的策展推薦語
           const secondResponse = await ai.models.generateContent({
             model,
             contents: [
               ...contents,
-              {
-                role: "model",
-                parts: [{ functionCall: call }],
-              },
+              modelTurn,
               {
                 role: "user",
                 parts: [
                   {
                     functionResponse: {
+                      id: call.id,
                       name: call.name,
                       response: {
                         matchedStrictly: queryResult.matchedStrictly,

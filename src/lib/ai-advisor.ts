@@ -66,6 +66,27 @@ function mapColorKeywordToSwatchId(keyword: string): string | null {
   return null;
 }
 
+function normalizeOrientation(
+  raw?: string
+): "PORTRAIT" | "LANDSCAPE" | "SQUARE" | "PANORAMIC" | "SCULPTURAL" | null {
+  if (!raw) return null;
+  const v = raw.trim().toUpperCase();
+  if (
+    v === "PORTRAIT" ||
+    v === "LANDSCAPE" ||
+    v === "SQUARE" ||
+    v === "PANORAMIC" ||
+    v === "SCULPTURAL"
+  ) {
+    return v;
+  }
+  if (/橫|landscape|horizontal|寬/.test(raw.toLowerCase())) return "LANDSCAPE";
+  if (/直|豎|portrait|vertical/.test(raw.toLowerCase())) return "PORTRAIT";
+  if (/正方|square/.test(raw.toLowerCase())) return "SQUARE";
+  if (/雕塑|立體|sculpt/.test(raw.toLowerCase())) return "SCULPTURAL";
+  return null;
+}
+
 export async function queryGalleryArtworks(
   args: QueryGalleryArtworksArgs
 ): Promise<QueryArtworksResult> {
@@ -145,6 +166,7 @@ export async function queryGalleryArtworks(
   const swatchId = args.colorKeyword
     ? mapColorKeywordToSwatchId(args.colorKeyword)
     : null;
+  const normalizedOrientation = normalizeOrientation(args.orientation);
 
   const strictMatches = normalized.filter(({ raw, dto, searchable }) => {
     if (args.onlyAvailable && raw.current_status !== "Available") return false;
@@ -163,12 +185,12 @@ export async function queryGalleryArtworks(
     ) {
       return false;
     }
-    if (args.orientation) {
-      if (args.orientation === "LANDSCAPE") {
+    if (normalizedOrientation) {
+      if (normalizedOrientation === "LANDSCAPE") {
         if (raw.orientation !== "LANDSCAPE" && raw.orientation !== "PANORAMIC") {
           return false;
         }
-      } else if (raw.orientation !== args.orientation) {
+      } else if (raw.orientation !== normalizedOrientation) {
         return false;
       }
     }
