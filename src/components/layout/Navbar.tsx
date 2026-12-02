@@ -73,6 +73,7 @@ export function Navbar() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [checkoutAgreed, setCheckoutAgreed] = useState(true);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -509,12 +510,40 @@ export function Navbar() {
                     {formatNTD(cartSubtotal)}
                   </span>
                 </div>
+                <label className="flex items-start gap-2 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-[11px] text-[#57534E] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={checkoutAgreed}
+                    onChange={(e) => setCheckoutAgreed(e.target.checked)}
+                    className="mt-0.5 h-3.5 w-3.5 accent-[#9A3412] shrink-0"
+                  />
+                  <span className="leading-relaxed">
+                    我已詳閱並同意{" "}
+                    <Link
+                      href="/policies/terms-of-service"
+                      onClick={() => setIsCartOpen(false)}
+                      className="text-[#9A3412] font-medium underline underline-offset-2"
+                    >
+                      使用者服務條款
+                    </Link>{" "}
+                    與{" "}
+                    <Link
+                      href="/policies/returns-and-claims"
+                      onClick={() => setIsCartOpen(false)}
+                      className="text-[#9A3412] font-medium underline underline-offset-2"
+                    >
+                      退換貨與理賠政策
+                    </Link>{" "}
+                    （含 14 天鑑賞期資金託管與一鏡到底開箱存證規定）。
+                  </span>
+                </label>
                 <button
                   type="button"
+                  disabled={!checkoutAgreed}
                   onClick={() => {
                     setIsCartOpen(false);
                   }}
-                  className="w-full rounded-full bg-[#9A3412] py-3 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer"
+                  className="w-full rounded-full bg-[#9A3412] py-3 text-sm font-medium text-white hover:bg-[#7C2D12] disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   進入 14 天鑑賞期託管結帳（預覽模式）
                 </button>

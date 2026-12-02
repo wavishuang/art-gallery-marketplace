@@ -1193,6 +1193,26 @@ export function DashboardClient({
                 </p>
               )}
 
+              <p className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-[11px] text-[#57534E] leading-relaxed">
+                送出二級展售申請即代表您同意{" "}
+                <Link
+                  href="/policies/terms-of-service"
+                  onClick={() => setRelistTarget(null)}
+                  className="text-[#9A3412] font-medium underline underline-offset-2"
+                >
+                  使用者服務條款
+                </Link>{" "}
+                （含平台 15% 服務費與原創藝術家 8% 追續權版稅自動撥付）及{" "}
+                <Link
+                  href="/policies/returns-and-claims"
+                  onClick={() => setRelistTarget(null)}
+                  className="text-[#9A3412] font-medium underline underline-offset-2"
+                >
+                  退換貨與理賠政策
+                </Link>
+                （含防掉包實品比對與防撞木箱出貨 SOP）。
+              </p>
+
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   type="button"

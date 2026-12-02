@@ -69,3 +69,28 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a29e;
 }
+
+/* 法律文件列印／另存 PDF 友善排版 */
+@media print {
+  @page {
+    margin: 18mm 14mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  header,
+  footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  section,
+  article,
+  table,
+  tr {
+    break-inside: avoid;
+  }
+}

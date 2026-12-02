@@ -1102,7 +1102,21 @@ export function StudioClient({
                   className="accent-[#9A3412] mt-0.5"
                 />
                 <span className="leading-relaxed">
-                  <strong>合法所有權與非贗品法律聲明（必填）</strong>：本人聲明對本件送審藝術品擁有完全合法之處分與所有權，絕非贗品、贓物或侵權複製品，並願就來源真實性負完全法律責任。
+                  <strong>合法所有權與非贗品法律聲明（必填）</strong>：本人聲明對本件送審藝術品擁有完全合法之處分與所有權，絕非贗品、贓物或侵權複製品，願就來源真實性負完全法律責任，並同意遵守{" "}
+                  <Link
+                    href="/policies/terms-of-service"
+                    className="text-[#9A3412] font-semibold underline underline-offset-2"
+                  >
+                    使用者服務條款
+                  </Link>{" "}
+                  與{" "}
+                  <Link
+                    href="/policies/returns-and-claims"
+                    className="text-[#9A3412] font-semibold underline underline-offset-2"
+                  >
+                    退換貨與理賠政策
+                  </Link>
+                  。
                 </span>
               </label>
             )}
@@ -1208,11 +1222,28 @@ export function StudioClient({
             </div>
           )}
 
-          <div className="flex justify-end">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#E7E5E4] bg-white p-5">
+            <p className="text-xs text-[#57534E] leading-relaxed">
+              點擊送出上架即表示您已詳閱並同意{" "}
+              <Link
+                href="/policies/terms-of-service"
+                className="text-[#9A3412] font-medium underline underline-offset-2"
+              >
+                使用者服務條款
+              </Link>{" "}
+              （含 KYC 實名驗證、永久作品檔案與追續權分潤）及{" "}
+              <Link
+                href="/policies/returns-and-claims"
+                className="text-[#9A3412] font-medium underline underline-offset-2"
+              >
+                退換貨與理賠政策
+              </Link>{" "}
+              （含防撞木箱包裝 SOP 與出貨存證規範）。
+            </p>
             <button
               type="submit"
               disabled={submittingListing}
-              className="rounded-full bg-[#9A3412] px-8 py-3.5 text-sm font-medium text-white hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer"
+              className="rounded-full bg-[#9A3412] px-8 py-3.5 text-sm font-medium text-white hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer shrink-0"
             >
               {submittingListing
                 ? "建檔並寫入 Supabase 中..."
