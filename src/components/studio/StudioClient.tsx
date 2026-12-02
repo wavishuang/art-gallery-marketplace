@@ -7,6 +7,13 @@ import {
   ImageUploader,
   type UploadedImageItem,
 } from "@/components/ui/ImageUploader";
+import { PayoutCalculatorCard } from "@/components/seller/PayoutCalculatorCard";
+import { AiPhotoEnhancer } from "@/components/seller/AiPhotoEnhancer";
+import { AiDetailGenerator } from "@/components/seller/AiDetailGenerator";
+import type {
+  DescriptionStylesResult,
+  PricingSuggestionResult,
+} from "@/app/api/seller/ai-assist/route";
 import type { StudioPortalData } from "@/lib/portals";
 import { formatDateZh, formatNTD } from "@/types/artwork";
 
@@ -124,6 +131,15 @@ export function StudioClient({
     "ROFR_48H" | "LOCKED" | "INSTANT_SWAP"
   >("ROFR_48H");
 
+  const [artworkDescription, setArtworkDescription] = useState("");
+  const [extractedColors, setExtractedColors] = useState<string[]>([
+    "#2C4A6E",
+    "#D8CFC4",
+    "#9A3412",
+  ]);
+  const [extractedStyleTags, setExtractedStyleTags] = useState<string[]>([
+    "亞洲當代",
+  ]);
   const [conditionReport, setConditionReport] = useState(
     "作品保存完好，無裂紋與修補紀錄，裝裱邊角完整。"
   );
@@ -132,6 +148,18 @@ export function StudioClient({
 
   const [mainImages, setMainImages] = useState<UploadedImageItem[]>([]);
   const [detailImages, setDetailImages] = useState<UploadedImageItem[]>([]);
+  const [mainUploaderKey, setMainUploaderKey] = useState(1);
+  const [detailUploaderKey, setDetailUploaderKey] = useState(1);
+
+  // AI 智慧上架助手狀態
+  const [aiDescLoading, setAiDescLoading] = useState(false);
+  const [aiDescResult, setAiDescResult] =
+    useState<DescriptionStylesResult | null>(null);
+  const [aiPricingLoading, setAiPricingLoading] = useState(false);
+  const [aiPricingResult, setAiPricingResult] =
+    useState<PricingSuggestionResult | null>(null);
+  const [showPhotoEnhancer, setShowPhotoEnhancer] = useState(false);
+  const [showDetailGenerator, setShowDetailGenerator] = useState(false);
 
   const [submittingListing, setSubmittingListing] = useState(false);
   const [listingError, setListingError] = useState<string | null>(null);
@@ -198,8 +226,11 @@ export function StudioClient({
           conditionReport,
           provenanceNote:
             listingTrack === "primary_artist"
-              ? "原創藝術家工作室直出，附親簽真品保證書 (COA)。"
+              ? artworkDescription.trim() ||
+                "原創藝術家工作室直出，附親簽真品保證書 (COA)。"
               : provenanceNote,
+          styleTags: extractedStyleTags,
+          dominantColors: extractedColors,
           legalDeclarationAccepted:
             listingTrack === "primary_artist" ? true : legalAccepted,
           primaryImageUrl: mainImages[0]?.url,
@@ -231,6 +262,66 @@ export function StudioClient({
       setListingError("網路連線異常，請稍後再試。");
     } finally {
       setSubmittingListing(false);
+    }
+  };
+
+  const handleAiSuggestPricing = async () => {
+    if (aiPricingLoading) return;
+    setAiPricingLoading(true);
+    try {
+      const res = await fetch("/api/seller/ai-assist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "suggest_pricing",
+          title: title || "當代藝術新作",
+          medium,
+          support,
+          framing,
+          heightCm: Number(heightCm) || 90,
+          widthCm: Number(widthCm) || 120,
+          editionType: "UNIQUE_ORIGINAL",
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as PricingSuggestionResult;
+        setAiPricingResult(data);
+      }
+    } finally {
+      setAiPricingLoading(false);
+    }
+  };
+
+  const handleAiGenerateDescription = async () => {
+    if (aiDescLoading) return;
+    setAiDescLoading(true);
+    try {
+      const res = await fetch("/api/seller/ai-assist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "generate_description",
+          title: title || "未命名當代原作",
+          medium,
+          support,
+          framing,
+          heightCm: Number(heightCm) || 90,
+          widthCm: Number(widthCm) || 120,
+          imageUrl: mainImages[0]?.url,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as DescriptionStylesResult;
+        setAiDescResult(data);
+        if (data.dominant_colors.length > 0) {
+          setExtractedColors(data.dominant_colors);
+        }
+        if (data.style_tags.length > 0) {
+          setExtractedStyleTags(data.style_tags);
+        }
+      }
+    } finally {
+      setAiDescLoading(false);
     }
   };
 
@@ -697,16 +788,30 @@ export function StudioClient({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {offerMode !== "RENT_ONLY" && (
                 <div className="space-y-1.5">
-                  <label className="block font-medium text-[#1C1917]">
-                    買斷售價 (NT$) *
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="studio-price-input"
+                      className="block font-medium text-[#1C1917]"
+                    >
+                      買斷售價 (NT$) *
+                    </label>
+                    <button
+                      type="button"
+                      disabled={aiPricingLoading}
+                      onClick={handleAiSuggestPricing}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#9A3412]/10 border border-[#9A3412]/30 px-2.5 py-0.5 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                    >
+                      {aiPricingLoading ? "估價計算中..." : "💰 AI 估價建議"}
+                    </button>
+                  </div>
                   <input
+                    id="studio-price-input"
                     type="number"
                     min={1000}
                     step={1000}
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
                   />
                 </div>
               )}
@@ -714,16 +819,20 @@ export function StudioClient({
               {offerMode !== "SALE_ONLY" && (
                 <>
                   <div className="space-y-1.5">
-                    <label className="block font-medium text-[#1C1917]">
+                    <label
+                      htmlFor="studio-rent-input"
+                      className="block font-medium text-[#1C1917]"
+                    >
                       每月租金 (NT$ / 月) *
                     </label>
                     <input
+                      id="studio-rent-input"
                       type="number"
                       min={500}
                       step={100}
                       value={monthlyRentPrice}
                       onChange={(e) => setMonthlyRentPrice(e.target.value)}
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs"
+                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -752,13 +861,207 @@ export function StudioClient({
                 </>
               )}
             </div>
+
+            {/* AI 智慧估價建議氣泡卡片 */}
+            {aiPricingResult && (
+              <div
+                data-testid="ai-pricing-bubble"
+                className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-r from-amber-50/70 via-[#FAF9F6] to-white p-4 sm:p-5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-[#9A3412] px-2 py-0.5 text-[10px] font-semibold text-white">
+                      💰 AI 智慧定價建議
+                    </span>
+                    <span className="text-[11px] text-[#57534E]">
+                      畫面面積 {aiPricingResult.areaCm2.toLocaleString()} cm² · 比對本館{" "}
+                      {aiPricingResult.comparableCount} 件相似作品
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setAiPricingResult(null)}
+                    className="text-[11px] text-[#78716C] hover:text-[#1C1917] cursor-pointer"
+                  >
+                    收合 ✕
+                  </button>
+                </div>
+
+                <p className="text-xs text-[#44403C] leading-relaxed">
+                  {aiPricingResult.pricingRationale}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {[
+                    {
+                      label: "低標快速成交",
+                      val: aiPricingResult.lowPrice,
+                      primary: false,
+                    },
+                    {
+                      label: "★ 策展推薦定價",
+                      val: aiPricingResult.recommendedPrice,
+                      primary: true,
+                    },
+                    {
+                      label: "高標典藏溢價",
+                      val: aiPricingResult.highPrice,
+                      primary: false,
+                    },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => setPrice(String(opt.val))}
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                        opt.primary
+                          ? "bg-[#9A3412] text-white border-[#9A3412] hover:bg-[#7C2D12]"
+                          : "bg-white text-[#1C1917] border-[#E7E5E4] hover:border-[#9A3412] hover:text-[#9A3412]"
+                      }`}
+                    >
+                      {opt.label}：{formatNTD(opt.val)}（點擊套用）
+                    </button>
+                  ))}
+
+                  {offerMode !== "SALE_ONLY" && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMonthlyRentPrice(
+                          String(aiPricingResult.recommendedMonthlyRent)
+                        )
+                      }
+                      className="rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 text-xs font-medium text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer"
+                    >
+                      套用建議月租 (4%)：{formatNTD(aiPricingResult.recommendedMonthlyRent)} / 月
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* 售價即時收益試算卡片 */}
+            <PayoutCalculatorCard
+              price={offerMode === "RENT_ONLY" ? 0 : Number(price) || 0}
+              listingType={
+                listingTrack === "primary_artist"
+                  ? "Primary_Artist"
+                  : "Secondary_Dealer"
+              }
+              hasLinkedArtist={
+                listingTrack === "primary_artist" || artistMode !== "anonymous"
+              }
+              isRentable={offerMode !== "SALE_ONLY"}
+              monthlyRentPrice={
+                offerMode === "SALE_ONLY" ? 0 : Number(monthlyRentPrice) || 0
+              }
+            />
           </section>
 
-          {/* 模式 B 強制來源、品況與法律聲明 */}
-          <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-4 text-xs">
-            <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917] border-b border-[#E7E5E4] pb-3">
-              三、品況報告與來源存證
-            </h3>
+          {/* 作品簡介（含 AI 3 風格撰寫與色票萃取）、品況報告與來源存證 */}
+          <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E4] pb-3">
+              <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+                三、作品簡介（AI 輔助撰寫）、品況報告與來源存證
+              </h3>
+              <button
+                type="button"
+                disabled={aiDescLoading}
+                onClick={handleAiGenerateDescription}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] px-4 py-1.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {aiDescLoading
+                  ? "✨ AI 撰寫 3 種風格與萃取色票中..."
+                  : "✨ AI 協助撰寫簡介（3種風格一鍵套用）"}
+              </button>
+            </div>
+
+            {/* AI 生成 3 種風格簡介選擇卡 */}
+            {aiDescResult && (
+              <div
+                data-testid="ai-description-styles"
+                className="grid grid-cols-1 md:grid-cols-3 gap-3.5"
+              >
+                {(
+                  [
+                    aiDescResult.descriptions.poetic,
+                    aiDescResult.descriptions.curatorial,
+                    aiDescResult.descriptions.interior,
+                  ] as const
+                ).map((styleObj) => (
+                  <div
+                    key={styleObj.label}
+                    className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3.5 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-1.5">
+                      <span className="inline-block rounded-full bg-[#1C1917] px-2.5 py-0.5 text-[10px] font-medium text-[#FAF9F6]">
+                        {styleObj.label}
+                      </span>
+                      <p className="text-xs text-[#44403C] leading-relaxed">
+                        {styleObj.text}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setArtworkDescription(styleObj.text)}
+                      className="w-full rounded-full border border-[#9A3412] bg-white py-1.5 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                    >
+                      一鍵套用此風格
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 作品簡介輸入框 + 自動萃取主色票與標籤 */}
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="studio-description-input"
+                  className="block font-medium text-[#1C1917]"
+                >
+                  作品策展簡介（選填，可透過上方 AI 一鍵生成）
+                </label>
+                <textarea
+                  id="studio-description-input"
+                  rows={3}
+                  value={artworkDescription}
+                  onChange={(e) => setArtworkDescription(e.target.value)}
+                  placeholder="描述作品的靈感來源、筆觸層次或適合懸掛的居家與商辦空間氛圍..."
+                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-3.5 py-2.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] text-[#57534E]">主色票：</span>
+                  {extractedColors.map((hex) => (
+                    <span
+                      key={hex}
+                      title={hex}
+                      className="inline-flex items-center gap-1 rounded-full bg-white border border-[#E7E5E4] px-2 py-0.5 font-mono text-[10px] text-[#1C1917]"
+                    >
+                      <span
+                        className="h-3 w-3 rounded-full border border-black/15"
+                        style={{ backgroundColor: hex }}
+                      />
+                      {hex}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-[#57534E]">風格標籤：</span>
+                  {extractedStyleTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-white border border-[#E7E5E4] px-2.5 py-0.5 text-[10px] text-[#57534E]"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -805,22 +1108,81 @@ export function StudioClient({
             )}
           </section>
 
+          {/* AI 影像修圖與自動細節圖快捷工具列 */}
+          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <p className="text-xs font-semibold text-[#1C1917]">
+                四、作品高畫質圖資上傳與 AI 保真影像助手
+              </p>
+              <p className="text-[11px] text-[#57534E]">
+                純前端 HTML5 Canvas 校正角度與消除室內黃光（絕不重繪原畫），並可自動偵測筆觸與落款生成細節特寫。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowPhotoEnhancer(true)}
+                className="rounded-full border border-[#1C1917] bg-white px-4 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-white transition-colors cursor-pointer"
+              >
+                ✨ AI 角度與光源修圖
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowDetailGenerator(true)}
+                className="rounded-full bg-[#9A3412] px-4 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer"
+              >
+                🔍 AI 自動生成細節特寫
+              </button>
+            </div>
+          </div>
+
           {/* 整合 R2 ImageUploader */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <ImageUploader
+              key={`main-${mainUploaderKey}`}
               category="artworks/main"
               multiple={false}
               maxFiles={1}
+              initialImages={mainImages}
               onChange={setMainImages}
             />
             <ImageUploader
+              key={`detail-${detailUploaderKey}`}
               category="artworks/details"
               multiple={true}
               maxFiles={6}
               label="細節 / 背面 / 藝術家簽名照上傳"
+              initialImages={detailImages}
               onChange={setDetailImages}
             />
           </div>
+
+          {/* AI 光源與角度修圖器彈窗 */}
+          {showPhotoEnhancer && (
+            <AiPhotoEnhancer
+              sourceImageUrl={mainImages[0]?.url}
+              onClose={() => setShowPhotoEnhancer(false)}
+              onApplyEnhanced={(uploaded) => {
+                setMainImages([uploaded]);
+                setMainUploaderKey((k) => k + 1);
+              }}
+            />
+          )}
+
+          {/* AI 自動生成畫作細節圖彈窗 */}
+          {showDetailGenerator && (
+            <AiDetailGenerator
+              sourceImageUrl={mainImages[0]?.url}
+              title={title}
+              medium={medium}
+              onClose={() => setShowDetailGenerator(false)}
+              onAddDetails={(items) => {
+                setDetailImages((prev) => [...prev, ...items]);
+                setDetailUploaderKey((k) => k + 1);
+              }}
+            />
+          )}
 
           {listingError && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">

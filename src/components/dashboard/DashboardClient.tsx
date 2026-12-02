@@ -7,6 +7,7 @@ import {
   ImageUploader,
   type UploadedImageItem,
 } from "@/components/ui/ImageUploader";
+import { PayoutCalculatorCard } from "@/components/seller/PayoutCalculatorCard";
 import type {
   DashboardCollectionItemDTO,
   DashboardPortalData,
@@ -333,13 +334,6 @@ export function DashboardClient({
 
   // Relist 即時分潤試算
   const relistPriceNum = Math.max(0, Number(relistPrice) || 0);
-  const relistPlatformFee = Math.round(relistPriceNum * 0.15);
-  const relistRoyaltyRate = relistTarget?.artwork.is_anonymous ? 0 : 0.08;
-  const relistRoyaltyFee = Math.round(relistPriceNum * relistRoyaltyRate);
-  const relistNetPayout = Math.max(
-    0,
-    relistPriceNum - relistPlatformFee - relistRoyaltyFee
-  );
 
   // Swap 候選清單（依合約額度上限過濾）
   const eligibleSwapArtworks: ArtworkDTO[] = useMemo(() => {
@@ -1153,30 +1147,12 @@ export function DashboardClient({
                   className="w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-base font-semibold text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
                 />
 
-                {/* 即時分潤試算表 */}
-                <div className="grid grid-cols-3 gap-3 rounded-lg bg-[#FAF9F6] border border-[#E7E5E4] p-3 text-xs">
-                  <div>
-                    <p className="text-[11px] text-[#78716C]">平台服務費 (15%)</p>
-                    <p className="font-medium text-[#57534E] mt-0.5">
-                      - {formatNTD(relistPlatformFee)}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[11px] text-[#78716C]">
-                      原創藝術家追續權版稅 (
-                      {Math.round(relistRoyaltyRate * 100)}%)
-                    </p>
-                    <p className="font-medium text-[#9A3412] mt-0.5">
-                      - {formatNTD(relistRoyaltyFee)}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[11px] text-[#78716C]">預估實得淨額</p>
-                    <p className="font-semibold text-sm text-emerald-800 mt-0.5">
-                      {formatNTD(relistNetPayout)}
-                    </p>
-                  </div>
-                </div>
+                {/* 共用即時分潤與版稅試算元件 */}
+                <PayoutCalculatorCard
+                  price={relistPriceNum}
+                  listingType="Platform_Relist"
+                  hasLinkedArtist={!relistTarget.artwork.is_anonymous}
+                />
               </div>
 
               {/* 2. 最新品況說明 */}
