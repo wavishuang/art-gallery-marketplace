@@ -153,11 +153,12 @@ model Artworks {
   created_at           DateTime           @default(now())
   updated_at           DateTime           @updatedAt
 
-  artist             Artists_Directory?   @relation(fields: [artist_id], references: [artist_id], onDelete: SetNull)
-  listings           Listings[]
-  provenance_history Provenance_History[]
-  watchlists         Artwork_Watchlists[]
-  rental_item_logs   Rental_Item_Logs[]
+  artist              Artists_Directory?    @relation(fields: [artist_id], references: [artist_id], onDelete: SetNull)
+  listings            Listings[]
+  provenance_history  Provenance_History[]
+  watchlists          Artwork_Watchlists[]
+  rental_item_logs    Rental_Item_Logs[]
+  exhibition_artworks Exhibition_Artworks[]
 
   @@index([artist_id])
   @@index([current_status])
@@ -291,4 +292,55 @@ model Rental_Item_Logs {
   @@index([artwork_id])
   @@index([swap_status])
   @@map("Rental_Item_Logs")
+}
+
+// ==========================================
+// 8. Curated_Exhibitions (精選策展 — 含非必填實體展覽資訊)
+// ==========================================
+
+model Curated_Exhibitions {
+  exhibition_id           String    @id // 例如 EXH-2026-0001
+  title                   String
+  subtitle                String?
+  curator_name            String?
+  description             String?   @db.Text
+  cover_image_url         String?
+  is_published            Boolean   @default(true)
+  // 非必填實體展覽資訊 (Optional Physical Exhibition)
+  has_physical_exhibition Boolean   @default(false)
+  venue_name              String?
+  venue_address           String?
+  start_date              DateTime?
+  end_date                DateTime?
+  opening_hours           String?
+  admission_info          String?
+  created_at              DateTime  @default(now())
+  updated_at              DateTime  @updatedAt
+
+  exhibition_artworks Exhibition_Artworks[]
+
+  @@index([is_published])
+  @@index([has_physical_exhibition])
+  @@map("Curated_Exhibitions")
+}
+
+// ==========================================
+// 9. Exhibition_Artworks (策展與作品關聯表)
+// ==========================================
+
+model Exhibition_Artworks {
+  id              String   @id @default(cuid())
+  exhibition_id   String
+  artwork_id      String
+  sort_order      Int      @default(0)
+  curatorial_note String?  @db.Text
+  created_at      DateTime @default(now())
+
+  exhibition Curated_Exhibitions @relation(fields: [exhibition_id], references: [exhibition_id], onDelete: Cascade)
+  artwork    Artworks            @relation(fields: [artwork_id], references: [artwork_id], onDelete: Restrict)
+
+  @@unique([exhibition_id, artwork_id])
+  @@index([exhibition_id])
+  @@index([artwork_id])
+  @@map("Exhibition_Artworks")
 }

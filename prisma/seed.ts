@@ -24,6 +24,8 @@ async function main() {
   console.log("🌱 開始寫入 Art Gallery Marketplace 測試假資料...");
 
   // 依照外鍵依賴順序清除舊測試資料，確保可重複執行 (idempotent)
+  await prisma.exhibition_Artworks.deleteMany();
+  await prisma.curated_Exhibitions.deleteMany();
   await prisma.rental_Item_Logs.deleteMany();
   await prisma.rental_Contracts.deleteMany();
   await prisma.artwork_Watchlists.deleteMany();
@@ -791,6 +793,69 @@ async function main() {
   });
 
   console.log("✅ 已建立 2 筆租賃合約與 3 筆租賃明細（含 48H 優先買斷觸發狀態）");
+
+  // =====================================================
+  // 8. Curated_Exhibitions (2 檔精選策展：虛實整合實體展 + 純線上特展)
+  // =====================================================
+  await prisma.curated_Exhibitions.create({
+    data: {
+      exhibition_id: "EXH-2026-0001",
+      title: "靜水、山嵐與留白之間 — 2026 亞洲當代光影特展",
+      subtitle: "虛實整合特展 · 線上同步典藏與台北實體空間鑑賞",
+      curator_name: "策展人 林靜宜 (Ching-Yi Lin)",
+      description:
+        "本次策展以東方美學中的「間（Ma）」與自然光影為核心，匯集林澄川、蘇沐晴等台灣當代藝術家之油畫與礦物水墨代表作。觀眾除了可於線上透過 2.5× 筆觸放大鏡與等比例虛擬試掛體驗作品，亦可親臨台北松菸實體展館近距離感受原作肌理與空間呼吸。",
+      cover_image_url:
+        "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=1600",
+      is_published: true,
+      has_physical_exhibition: true,
+      venue_name: "墨境當代藝廊・松菸一館",
+      venue_address: "台北市信義區光復南路 133 號 2 樓",
+      start_date: new Date("2026-11-15T00:00:00Z"),
+      end_date: new Date("2027-01-31T23:59:59Z"),
+      opening_hours: "週二至週日 11:00–19:00（週一休館）",
+      admission_info: "免費參觀 · 週末 14:00 提供預約專人導覽",
+      exhibition_artworks: {
+        create: [
+          { artwork_id: "ART-2026-00001", sort_order: 1 },
+          { artwork_id: "ART-2026-00002", sort_order: 2 },
+          { artwork_id: "ART-2026-00004", sort_order: 3 },
+          { artwork_id: "ART-2026-00007", sort_order: 4 },
+        ],
+      },
+    },
+  });
+
+  await prisma.curated_Exhibitions.create({
+    data: {
+      exhibition_id: "EXH-2026-0002",
+      title: "日常裡的真跡 — 居家租賃與藏家二級流通精選",
+      subtitle: "純線上策展 · 支援單件月租、年度換畫與透明二級收藏",
+      curator_name: "墨境畫廊策展團隊",
+      description:
+        "專為現代居家與設計事務所策劃的線上特展，精選多件可彈性月租、以租代買 100% 折抵的原創與限量作品，並特別納入附有完整流轉履歷的藏家二級釋出與 1980 年代佚名老畫廊油畫，讓收藏從容走入日常空間。",
+      cover_image_url:
+        "https://images.unsplash.com/photo-1579783928621-7a13d66a62d1?w=1600",
+      is_published: true,
+      has_physical_exhibition: false,
+      venue_name: null,
+      venue_address: null,
+      start_date: null,
+      end_date: null,
+      opening_hours: null,
+      admission_info: null,
+      exhibition_artworks: {
+        create: [
+          { artwork_id: "ART-2026-00003", sort_order: 1 },
+          { artwork_id: "ART-2026-00006", sort_order: 2 },
+          { artwork_id: "ART-2026-00008", sort_order: 3 },
+          { artwork_id: "ART-2026-00009", sort_order: 4 },
+        ],
+      },
+    },
+  });
+
+  console.log("✅ 已建立 2 檔精選策展（1 檔虛實整合實體展 + 1 檔純線上特展）");
   console.log("🎉 Seed 測試假資料寫入完成！");
 }
 

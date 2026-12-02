@@ -7,7 +7,7 @@ import { useStorefront } from "@/components/providers/StorefrontProvider";
 import { formatNTD } from "@/types/artwork";
 
 const SECONDARY_LINKS = [
-  { id: "home", label: "精選策展", href: "/" },
+  { id: "exhibitions", label: "精選策展", href: "/exhibitions" },
   { id: "explore", label: "探索所有作品", href: "/explore" },
   { id: "rental", label: "藝術租賃與換畫", href: "/explore?rentable=1" },
   { id: "artists", label: "亞洲藝術家名錄", href: "/#artists" },
@@ -23,7 +23,7 @@ function SecondaryNavLinks() {
   const watchlist = searchParams.get("watchlist");
 
   const getIsActive = (id: (typeof SECONDARY_LINKS)[number]["id"]) => {
-    if (id === "home") return pathname === "/";
+    if (id === "exhibitions") return pathname.startsWith("/exhibitions");
     if (id === "rental") return pathname === "/explore" && rentable === "1";
     if (id === "relist")
       return pathname === "/explore" && source === "Platform_Relist";

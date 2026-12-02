@@ -9,13 +9,14 @@ import type {
   AdminReviewItemDTO,
   AdminSellerRowDTO,
 } from "@/lib/admin";
+import { AdminExhibitionsTab } from "@/components/admin/AdminExhibitionsTab";
 import {
   formatDateZh,
   formatDimensions,
   formatNTD,
 } from "@/types/artwork";
 
-type AdminTab = "verification" | "rofr" | "kyc" | "ledger";
+type AdminTab = "verification" | "exhibitions" | "rofr" | "kyc" | "ledger";
 
 function getBadgeStyle(badge: "Artist" | "Gallery_Dealer" | "Collector") {
   if (badge === "Artist") {
@@ -517,6 +518,11 @@ export function AdminClient({
             count: liveUnderReviewCount,
           },
           {
+            id: "exhibitions" as const,
+            label: "精選策展管理（含實體展訊）",
+            count: initialData.exhibitions.length,
+          },
+          {
             id: "rofr" as const,
             label: "ROFR 48H 與換畫物流調度",
             count: rentalOps.length,
@@ -751,6 +757,17 @@ export function AdminClient({
             </div>
           )}
         </section>
+      )}
+
+      {/* ====================================================== */}
+      {/* 模組 2B：精選策展管理（含非必填實體展覽資訊） */}
+      {/* ====================================================== */}
+      {activeTab === "exhibitions" && (
+        <AdminExhibitionsTab
+          initialExhibitions={initialData.exhibitions}
+          artworkOptions={initialData.artworkOptions}
+          onNotify={(tone, text) => setBanner({ tone, text })}
+        />
       )}
 
       {/* ====================================================== */}

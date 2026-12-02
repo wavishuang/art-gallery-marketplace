@@ -24,6 +24,11 @@ export function Footer() {
           </h3>
           <ul className="space-y-2">
             <li>
+              <Link href="/exhibitions" className="hover:text-[#1C1917]">
+                精選策展（線上／實體展）
+              </Link>
+            </li>
+            <li>
               <Link href="/explore" className="hover:text-[#1C1917]">
                 探索所有作品
               </Link>

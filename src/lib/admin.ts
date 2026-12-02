@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getAllArtworksForStorefront } from "@/lib/artworks";
+import { getAllExhibitions, type ExhibitionDTO } from "@/lib/exhibitions";
 import type { ArtworkDTO } from "@/types/artwork";
 
 export interface AdminReviewItemDTO {
@@ -78,6 +79,8 @@ export interface AdminCenterData {
   sellers: AdminSellerRowDTO[];
   financialLedger: FinancialLedgerRowDTO[];
   disputeSampleArtworks: ArtworkDTO[];
+  exhibitions: ExhibitionDTO[];
+  artworkOptions: ArtworkDTO[];
 }
 
 const SELLER_LABELS: Record<string, string> = {
@@ -94,17 +97,19 @@ const SELLER_LABELS: Record<string, string> = {
 
 export async function getAdminCenterData(): Promise<AdminCenterData> {
   const allArtworks = await getAllArtworksForStorefront();
-  const [listings, contracts, rentalLogs, watches] = await Promise.all([
-    prisma.listings.findMany({ orderBy: { created_at: "desc" } }),
-    prisma.rental_Contracts.findMany({ orderBy: { created_at: "desc" } }),
-    prisma.rental_Item_Logs.findMany({
-      include: { contract: true },
-      orderBy: { created_at: "desc" },
-    }),
-    prisma.artwork_Watchlists.findMany({
-      select: { artwork_id: true, notify_on_rent_return: true },
-    }),
-  ]);
+  const [listings, contracts, rentalLogs, watches, exhibitions] =
+    await Promise.all([
+      prisma.listings.findMany({ orderBy: { created_at: "desc" } }),
+      prisma.rental_Contracts.findMany({ orderBy: { created_at: "desc" } }),
+      prisma.rental_Item_Logs.findMany({
+        include: { contract: true },
+        orderBy: { created_at: "desc" },
+      }),
+      prisma.artwork_Watchlists.findMany({
+        select: { artwork_id: true, notify_on_rent_return: true },
+      }),
+      getAllExhibitions({ includeUnpublished: true }),
+    ]);
 
   const artworkMap = new Map<string, ArtworkDTO>();
   for (const aw of allArtworks) {
@@ -339,5 +344,7 @@ export async function getAdminCenterData(): Promise<AdminCenterData> {
     sellers,
     financialLedger,
     disputeSampleArtworks: allArtworks.slice(0, 4),
+    exhibitions,
+    artworkOptions: allArtworks,
   };
 }

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
+import { ExhibitionCard } from "@/components/exhibitions/ExhibitionCard";
 import {
   getAllArtworksForStorefront,
   getArtistsWithArtworkCounts,
 } from "@/lib/artworks";
+import { getAllExhibitions } from "@/lib/exhibitions";
 
 export const dynamic = "force-dynamic";
 
@@ -63,9 +65,10 @@ const TRUST_PILLARS = [
 ];
 
 export default async function HomePage() {
-  const [artworks, artists] = await Promise.all([
+  const [artworks, artists, exhibitions] = await Promise.all([
     getAllArtworksForStorefront(),
     getArtistsWithArtworkCounts(),
+    getAllExhibitions(),
   ]);
 
   const weeklyAvailable = artworks
@@ -80,6 +83,37 @@ export default async function HomePage() {
     <main>
       {/* 1. 策展人巨幅主視覺 */}
       <HeroBanner />
+
+      {/* 1.5 當期精選策展（虛實整合實體展 & 純線上特展） */}
+      {exhibitions.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+                CURATED EXHIBITIONS · ONLINE & PHYSICAL
+              </p>
+              <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
+                當期精選策展
+              </h2>
+              <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
+                涵蓋台北實體畫廊同步展出特展與純線上策展，線上鑑賞亦可預約現場導覽。
+              </p>
+            </div>
+            <Link
+              href="/exhibitions"
+              className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
+            >
+              檢視全部精選策展 →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {exhibitions.slice(0, 2).map((exh) => (
+              <ExhibitionCard key={exh.exhibition_id} exhibition={exh} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 2. 依風格與空間快速探索入口 */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
