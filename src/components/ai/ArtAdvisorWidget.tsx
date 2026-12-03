@@ -263,30 +263,6 @@ export function ArtAdvisorWidget() {
 
   return (
     <>
-      {/* 右下角極簡東方美學懸浮啟動鈕（抽屜關閉時顯示） */}
-      {!isAiDrawerOpen && (
-        <button
-          type="button"
-          onClick={() => setIsAiDrawerOpen(true)}
-          aria-label="開啟 AI 線上協助與尋找畫作右側抽屜"
-          aria-controls="ai-advisor-drawer"
-          className="print:hidden fixed bottom-5 right-4 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#1C1917] text-[#FAF9F6] px-4 sm:px-5 py-3 text-xs sm:text-sm font-medium shadow-[0_14px_34px_rgba(28,25,23,0.28)] border border-stone-700/60 hover:bg-[#9A3412] hover:border-[#9A3412] transition-all duration-200 cursor-pointer"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
-          </span>
-          <span className="tracking-wide whitespace-nowrap">
-            ✨ AI 線上協助 / 尋找畫作
-          </span>
-          {aiRecommendation && (
-            <span className="inline-flex items-center rounded-full bg-[#9A3412] px-2 py-0.5 text-[10px] font-semibold text-white">
-              已篩選 {aiRecommendation.artworkIds.length}
-            </span>
-          )}
-        </button>
-      )}
-
       {/* 半透明背景遮罩：桌機採輕透遮罩保留左側畫作預覽，點擊即可關閉 */}
       <div
         aria-hidden="true"
