@@ -323,13 +323,21 @@ export async function runLocalFallbackAdvisor(params: {
     queryArgs.onlyAvailable = true;
   }
 
-  // 5. 解析喬遷／賀禮／COA 意圖
+  // 5. 解析風格／題材關鍵字（抽象、風景、北歐極簡、山水、花卉）
+  if (/抽象|abstract/.test(lower)) queryArgs.styleTag = "抽象";
+  else if (/風景|海景|山水|自然|海岸|港|landscape/.test(lower))
+    queryArgs.styleTag = "風景";
+  else if (/北歐|極簡|留白|侘寂|minimal/.test(lower))
+    queryArgs.styleTag = "極簡";
+  else if (/花|靜物|植物|floral/.test(lower)) queryArgs.styleTag = "花";
+
+  // 6. 解析喬遷／賀禮／COA 意圖
   const wantsGift = /喬遷|送禮|賀禮|禮物|證書|coa/.test(lower);
   if (wantsGift) {
     queryArgs.onlyAvailable = true;
   }
 
-  // 6. 解析色調關鍵字
+  // 7. 解析色調關鍵字
   const colorMatch = /(藍|綠|青瓷|紅|橘|暖|金|白|黑|墨|灰)/.exec(text);
   if (colorMatch) {
     queryArgs.colorKeyword = colorMatch[1];

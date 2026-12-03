@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
+import { AiFilterStatusBar } from "@/components/ai/AiFilterStatusBar";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import {
   EASTERN_COLOR_SWATCHES,
@@ -63,7 +64,14 @@ export function ExploreClient({
   artworks,
   initialFilters,
 }: ExploreClientProps) {
-  const { watchlistIds, getWatchCount } = useStorefront();
+  const {
+    watchlistIds,
+    getWatchCount,
+    aiRecommendation,
+    clearAiRecommendation,
+    isAiDrawerOpen,
+    setIsAiDrawerOpen,
+  } = useStorefront();
 
   // 搜尋與排序
   const [searchQuery, setSearchQuery] = useState(initialFilters.q ?? "");
@@ -136,9 +144,31 @@ export function ExploreClient({
     setPriceRange("all");
     setRentRange("all");
     setSortBy("curated");
+    clearAiRecommendation();
   };
 
+  const aiRankById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (aiRecommendation) {
+      aiRecommendation.artworkIds.forEach((id, idx) => {
+        map.set(id, idx + 1);
+      });
+    }
+    return map;
+  }, [aiRecommendation]);
+
   const filteredArtworks = useMemo(() => {
+    // 當 AI 推薦篩選啟用時，優先與 AI 推薦清單即時連動（過濾並依 AI 推薦順序列出）
+    if (aiRecommendation && aiRecommendation.artworkIds.length > 0) {
+      const byId = new Map(artworks.map((aw) => [aw.artwork_id, aw]));
+      const aiMatched: ArtworkDTO[] = [];
+      for (const id of aiRecommendation.artworkIds) {
+        const found = byId.get(id);
+        if (found) aiMatched.push(found);
+      }
+      return aiMatched;
+    }
+
     const q = searchQuery.trim().toLowerCase();
 
     const matched = artworks.filter((aw) => {
@@ -263,6 +293,7 @@ export function ExploreClient({
     return sorted;
   }, [
     artworks,
+    aiRecommendation,
     searchQuery,
     onlyWatchlist,
     watchlistIds,
@@ -299,35 +330,57 @@ export function ExploreClient({
     (rentRange !== "all" ? 1 : 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-      {/* 頁首策展說明與排序列 */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E7E5E4]">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
-            MULTI-DIMENSIONAL DISCOVERY
-          </p>
-          <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1">
-            探索亞洲當代作品與典藏檔案
-          </h1>
-          <p className="text-xs sm:text-sm text-[#57534E] mt-1">
-            共篩選出{" "}
-            <strong className="font-semibold text-[#1C1917]">
-              {filteredArtworks.length}
-            </strong>{" "}
-            件作品（全館建檔 {artworks.length} 件）
-          </p>
-        </div>
+    <div
+      className={`transition-[padding] duration-300 ease-out ${
+        isAiDrawerOpen ? "md:pr-[420px] lg:pr-[440px]" : ""
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        {/* AI 推薦篩選狀態列（即時連動） */}
+        {aiRecommendation && (
+          <div className="mb-6">
+            <AiFilterStatusBar
+              matchedCount={filteredArtworks.length}
+              totalCatalogCount={artworks.length}
+            />
+          </div>
+        )}
 
-        <div className="flex flex-wrap items-center gap-3">
-          {activeFilterCount > 0 && (
+        {/* 頁首策展說明與排序列 */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E7E5E4]">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+              MULTI-DIMENSIONAL DISCOVERY
+            </p>
+            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1">
+              探索亞洲當代作品與典藏檔案
+            </h1>
+            <p className="text-xs sm:text-sm text-[#57534E] mt-1">
+              共篩選出{" "}
+              <strong className="font-semibold text-[#1C1917]">
+                {filteredArtworks.length}
+              </strong>{" "}
+              件作品（全館建檔 {artworks.length} 件）
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={resetAllFilters}
-              className="rounded-full border border-[#E7E5E4] bg-white px-3.5 py-1.5 text-xs text-[#9A3412] hover:border-[#9A3412] transition-colors cursor-pointer"
+              onClick={() => setIsAiDrawerOpen(true)}
+              className="rounded-full border border-[#9A3412]/35 bg-[#9A3412]/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
             >
-              重設篩選 ({activeFilterCount})
+              ✨ AI 線上協助 / 尋找畫作
             </button>
-          )}
+            {(activeFilterCount > 0 || aiRecommendation) && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="rounded-full border border-[#E7E5E4] bg-white px-3.5 py-1.5 text-xs text-[#9A3412] hover:border-[#9A3412] transition-colors cursor-pointer"
+              >
+                重設篩選 ({activeFilterCount + (aiRecommendation ? 1 : 0)})
+              </button>
+            )}
           <label className="flex items-center gap-2 text-xs text-[#57534E]">
             <span>排序：</span>
             <select
@@ -654,13 +707,26 @@ export function ExploreClient({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-              {filteredArtworks.map((artwork) => (
-                <ArtworkCard key={artwork.artwork_id} artwork={artwork} />
-              ))}
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-6 transition-all duration-300 ${
+                isAiDrawerOpen ? "xl:grid-cols-2" : "xl:grid-cols-3"
+              }`}
+            >
+              {filteredArtworks.map((artwork) => {
+                const rank = aiRankById.get(artwork.artwork_id);
+                return (
+                  <ArtworkCard
+                    key={artwork.artwork_id}
+                    artwork={artwork}
+                    highlighted={Boolean(rank)}
+                    highlightRank={rank}
+                  />
+                );
+              })}
             </div>
           )}
         </section>
+      </div>
       </div>
     </div>
   );

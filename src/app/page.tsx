@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HeroBanner } from "@/components/home/HeroBanner";
-import { ArtworkCard } from "@/components/artwork/ArtworkCard";
+import { HomeGalleryShowcase } from "@/components/home/HomeGalleryShowcase";
 import { ExhibitionCard } from "@/components/exhibitions/ExhibitionCard";
 import {
   getAllArtworksForStorefront,
@@ -71,156 +71,88 @@ export default async function HomePage() {
     getAllExhibitions(),
   ]);
 
-  const weeklyAvailable = artworks
-    .filter((a) => a.current_status === "Available")
-    .slice(0, 4);
-
-  const popularTracked = [...artworks]
-    .sort((a, b) => b.watchlistCount - a.watchlistCount)
-    .slice(0, 4);
-
   return (
     <main>
-      {/* 1. 策展人巨幅主視覺 */}
-      <HeroBanner />
+      <HomeGalleryShowcase artworks={artworks}>
+        {/* 1. 策展人巨幅主視覺 */}
+        <HeroBanner />
 
-      {/* 1.5 當期精選策展（虛實整合實體展 & 純線上特展） */}
-      {exhibitions.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
-                CURATED EXHIBITIONS · ONLINE & PHYSICAL
-              </p>
-              <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
-                當期精選策展
-              </h2>
-              <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
-                涵蓋台北實體畫廊同步展出特展與純線上策展，線上鑑賞亦可預約現場導覽。
-              </p>
-            </div>
-            <Link
-              href="/exhibitions"
-              className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
-            >
-              檢視全部精選策展 →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {exhibitions.slice(0, 2).map((exh) => (
-              <ExhibitionCard key={exh.exhibition_id} exhibition={exh} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 2. 依風格與空間快速探索入口 */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
-              CURATED DISCOVERY
-            </p>
-            <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
-              依風格與空間快速探索
-            </h2>
-          </div>
-          <Link
-            href="/explore"
-            className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
-          >
-            開啟多維度篩選器 →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CURATED_SPACES.map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="group relative rounded-xl overflow-hidden bg-white border border-[#E7E5E4] hover:border-[#1C1917]/40 transition-all"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-stone-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+        {/* 1.5 當期精選策展（虛實整合實體展 & 純線上特展） */}
+        {exhibitions.length > 0 && (
+          <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+                  CURATED EXHIBITIONS · ONLINE & PHYSICAL
+                </p>
+                <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
+                  當期精選策展
+                </h2>
+                <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
+                  涵蓋台北實體畫廊同步展出特展與純線上策展，線上鑑賞亦可預約現場導覽。
+                </p>
               </div>
-              <div className="p-4">
-                <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917] group-hover:text-[#9A3412] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[#57534E] mt-1">{item.subtitle}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. 本週新上架精選 */}
-      <section className="border-t border-[#E7E5E4] bg-white/60">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
-                NEW ARRIVALS · AVAILABLE NOW
-              </p>
-              <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
-                本週新上架精選
-              </h2>
-              <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
-                涵蓋原創藝術家直售、簽約畫廊限量版畫與藏家二級釋出，全數附帶完整來源紀錄。
-              </p>
+              <Link
+                href="/exhibitions"
+                className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
+              >
+                檢視全部精選策展 →
+              </Link>
             </div>
-            <Link
-              href="/explore?status=Available"
-              className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
-            >
-              檢視全部可購買作品 →
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {weeklyAvailable.map((artwork) => (
-              <ArtworkCard key={artwork.artwork_id} artwork={artwork} />
-            ))}
-          </div>
-        </div>
-      </section>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {exhibitions.slice(0, 2).map((exh) => (
+                <ExhibitionCard key={exh.exhibition_id} exhibition={exh} />
+              ))}
+            </div>
+          </section>
+        )}
 
-      {/* 4. 高人氣追蹤典藏榜 */}
-      <section className="border-t border-[#E7E5E4]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        {/* 2. 依風格與空間快速探索入口 */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
-                MOST WATCHED · PERMANENT ARCHIVE
+                CURATED DISCOVERY
               </p>
               <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
-                高人氣追蹤典藏榜
+                依風格與空間快速探索
               </h2>
-              <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
-                即使作品處於出租中或已進入私人藏家收藏庫，您仍可追蹤永久檔案，第一時間接收歸還或再次展售通知。
-              </p>
             </div>
             <Link
               href="/explore"
               className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
             >
-              探索全部 10 件典藏 →
+              開啟多維度篩選器 →
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {popularTracked.map((artwork) => (
-              <ArtworkCard key={artwork.artwork_id} artwork={artwork} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CURATED_SPACES.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group relative rounded-xl overflow-hidden bg-white border border-[#E7E5E4] hover:border-[#1C1917]/40 transition-all"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-stone-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917] group-hover:text-[#9A3412] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#57534E] mt-1">{item.subtitle}</p>
+                </div>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </HomeGalleryShowcase>
 
       {/* 5. 亞洲藝術家名錄精選 */}
       <section id="artists" className="border-t border-[#E7E5E4] bg-white">

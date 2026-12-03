@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useStorefront } from "@/components/providers/StorefrontProvider";
 
 interface HeroSlide {
   id: "exhibition" | "rental";
@@ -54,6 +55,7 @@ const SLIDES: HeroSlide[] = [
 ];
 
 export function HeroBanner() {
+  const { openAiDrawerWithPrompt } = useStorefront();
   const [activeIndex, setActiveIndex] = useState(0);
   const slide = SLIDES[activeIndex];
 
@@ -92,18 +94,26 @@ export function HeroBanner() {
               {slide.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => openAiDrawerWithPrompt()}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9A3412] px-6 py-3 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer shadow-xs"
+              >
+                <span className="h-2 w-2 rounded-full bg-amber-300" />
+                <span>AI 線上協助 / 尋找畫作</span>
+              </button>
               <Link
                 href={slide.primaryCta.href}
-                className="inline-flex items-center justify-center rounded-full bg-[#9A3412] px-6 py-3 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors"
+                className="inline-flex items-center justify-center rounded-full border border-[#1C1917] px-5 py-3 text-sm font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-white transition-colors"
               >
                 {slide.primaryCta.label}
               </Link>
               <Link
                 href={slide.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-full border border-[#1C1917] px-6 py-3 text-sm font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-white transition-colors"
+                className="inline-flex items-center justify-center text-xs font-medium text-[#57534E] hover:text-[#9A3412] underline underline-offset-4 transition-colors px-1 py-2"
               >
-                {slide.secondaryCta.label}
+                {slide.secondaryCta.label} →
               </Link>
             </div>
 

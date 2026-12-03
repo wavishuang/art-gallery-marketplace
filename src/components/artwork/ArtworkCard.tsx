@@ -13,9 +13,15 @@ import { useStorefront } from "@/components/providers/StorefrontProvider";
 
 interface ArtworkCardProps {
   artwork: ArtworkDTO;
+  highlighted?: boolean;
+  highlightRank?: number;
 }
 
-export function ArtworkCard({ artwork }: ArtworkCardProps) {
+export function ArtworkCard({
+  artwork,
+  highlighted = false,
+  highlightRank,
+}: ArtworkCardProps) {
   const { watchlistIds, toggleWatchlist, getWatchCount } = useStorefront();
   const [busy, setBusy] = useState(false);
 
@@ -50,7 +56,13 @@ export function ArtworkCard({ artwork }: ArtworkCardProps) {
       : "bg-[#1C1917]/5 text-[#1C1917] border-[#E7E5E4]";
 
   return (
-    <article className="group flex flex-col bg-white border border-[#E7E5E4] rounded-xl overflow-hidden transition-all duration-300 hover:border-[#D6D3D1] hover:shadow-[0_12px_32px_rgba(28,25,23,0.06)]">
+    <article
+      className={`group flex flex-col bg-white rounded-xl overflow-hidden transition-all duration-300 ${
+        highlighted
+          ? "border border-[#9A3412]/60 ring-2 ring-[#9A3412]/25 shadow-[0_14px_34px_rgba(154,52,18,0.12)]"
+          : "border border-[#E7E5E4] hover:border-[#D6D3D1] hover:shadow-[0_12px_32px_rgba(28,25,23,0.06)]"
+      }`}
+    >
       {/* 作品展牆影像區 */}
       <Link
         href={`/artwork/${artwork.artwork_id}`}
@@ -110,6 +122,16 @@ export function ArtworkCard({ artwork }: ArtworkCardProps) {
         >
           <span className="text-sm leading-none">{isWatching ? "♥" : "♡"}</span>
         </button>
+
+        {/* 左下角 AI 推薦高亮標章 */}
+        {highlighted && (
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#9A3412] px-2.5 py-1 text-[10px] font-semibold text-[#FAF9F6] shadow-md">
+            <span>✨ AI 顧問推薦</span>
+            {highlightRank ? (
+              <span className="font-mono opacity-90">#{highlightRank}</span>
+            ) : null}
+          </span>
+        )}
       </Link>
 
       {/* 作品策展資訊區 */}

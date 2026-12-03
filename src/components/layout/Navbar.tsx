@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import { formatNTD } from "@/types/artwork";
 
@@ -61,18 +61,18 @@ function SecondaryNavLinks() {
 }
 
 export function Navbar() {
-  const router = useRouter();
   const {
     watchlistIds,
     cartItems,
     isCartOpen,
     setIsCartOpen,
+    isAiDrawerOpen,
+    setIsAiDrawerOpen,
+    aiRecommendation,
     removeFromCart,
   } = useStorefront();
 
-  const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [checkoutAgreed, setCheckoutAgreed] = useState(true);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -106,14 +106,10 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) {
-      router.push("/explore");
-      return;
-    }
-    router.push(`/explore?q=${encodeURIComponent(q)}`);
+  const handleOpenAiDrawer = () => {
+    setMenuOpen(false);
+    setIsCartOpen(false);
+    setIsAiDrawerOpen(true);
   };
 
   const cartSubtotal = cartItems.reduce(
@@ -144,55 +140,25 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* 中央：全域搜尋框（桌面版） */}
-          <form
-            onSubmit={handleSearch}
-            className="hidden md:flex flex-1 max-w-xl items-center relative"
+          {/* 中央：AI 線上協助 / 尋找畫作抽屜觸發欄（桌面版） */}
+          <button
+            type="button"
+            onClick={handleOpenAiDrawer}
+            aria-expanded={isAiDrawerOpen}
+            aria-controls="ai-advisor-drawer"
+            className={`hidden md:flex flex-1 max-w-xl items-center justify-between gap-3 rounded-full border pl-4 pr-1.5 py-1.5 text-left transition-all cursor-pointer group ${
+              aiRecommendation
+                ? "border-[#9A3412]/50 bg-[#9A3412]/[0.04] hover:border-[#9A3412]"
+                : "border-[#E7E5E4] bg-white hover:border-[#1C1917]/50 shadow-2xs"
+            }`}
           >
-            <svg
-              className="w-4 h-4 text-[#57534E] absolute left-3.5 pointer-events-none"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={1.6}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋作品名稱、藝術家、水墨、油畫或編號..."
-              className="w-full rounded-full border border-[#E7E5E4] bg-white pl-10 pr-20 py-2 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:outline-none transition-colors"
-            />
-            <button
-              type="submit"
-              className="absolute right-1.5 rounded-full bg-[#1C1917] px-3.5 py-1 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors"
-            >
-              搜尋
-            </button>
-          </form>
-
-          {/* 右側功能區 */}
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
-            {/* 手機版搜尋切換按鈕 */}
-            <button
-              type="button"
-              onClick={() => setMobileSearchOpen((v) => !v)}
-              aria-label="展開搜尋欄"
-              className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-[#1C1917] hover:bg-white transition-colors cursor-pointer"
-            >
+            <span className="flex items-center gap-2.5 min-w-0">
               <svg
-                className="w-4 h-4"
+                className="w-4 h-4 text-[#9A3412] shrink-0"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                strokeWidth={1.8}
+                strokeWidth={1.7}
                 aria-hidden="true"
               >
                 <path
@@ -201,6 +167,42 @@ export function Navbar() {
                   d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
+              <span className="text-sm text-[#78716C] group-hover:text-[#1C1917] truncate transition-colors">
+                {aiRecommendation
+                  ? `AI 篩選中：「${aiRecommendation.queryLabel}」`
+                  : "描述風格、色調、空間或預算，請 AI 顧問為您尋找畫作..."}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] group-hover:bg-[#9A3412] px-3.5 py-1.5 text-xs font-medium text-[#FAF9F6] transition-colors shrink-0 whitespace-nowrap">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              {aiRecommendation
+                ? `AI 推薦 (${aiRecommendation.artworkIds.length})`
+                : "AI 線上協助 / 尋找畫作"}
+            </span>
+          </button>
+
+          {/* 右側功能區 */}
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            {/* 手機版 AI 線上協助 / 尋找畫作按鈕 */}
+            <button
+              type="button"
+              onClick={handleOpenAiDrawer}
+              aria-label="開啟 AI 線上協助與尋找畫作抽屜"
+              aria-expanded={isAiDrawerOpen}
+              aria-controls="ai-advisor-drawer"
+              className={`md:hidden inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                aiRecommendation
+                  ? "border-[#9A3412] bg-[#9A3412] text-white"
+                  : "border-[#E7E5E4] bg-white text-[#1C1917] hover:border-[#9A3412]"
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />
+              <span>
+                {aiRecommendation
+                  ? `AI (${aiRecommendation.artworkIds.length})`
+                  : "AI 尋畫"}
+              </span>
             </button>
 
             {/* 我的追蹤清單 */}
@@ -349,33 +351,6 @@ export function Navbar() {
             </div>
           </div>
         </div>
-
-        {/* 手機版展開搜尋列 */}
-        {mobileSearchOpen && (
-          <div className="md:hidden border-t border-[#E7E5E4] bg-white px-3 py-2.5">
-            <form
-              onSubmit={(e) => {
-                handleSearch(e);
-                setMobileSearchOpen(false);
-              }}
-              className="flex items-center gap-2"
-            >
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜尋作品名稱、藝術家、媒材..."
-                className="flex-1 min-w-0 rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-[#1C1917] px-4 py-2 text-xs font-medium text-[#FAF9F6] shrink-0"
-              >
-                搜尋
-              </button>
-            </form>
-          </div>
-        )}
 
         {/* 下層：分類快速導覽 */}
         <nav

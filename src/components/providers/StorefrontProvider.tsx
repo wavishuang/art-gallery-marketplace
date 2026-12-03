@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import type { AdvisorArtworkCardDTO } from "@/lib/ai-advisor";
 
 export interface CartItem {
   artwork_id: string;
@@ -20,6 +21,15 @@ export interface CartItem {
   shippingFee?: number;
 }
 
+export interface AiRecommendationFilter {
+  queryLabel: string;
+  curationNote: string;
+  artworkIds: string[];
+  artworks: AdvisorArtworkCardDTO[];
+  mode?: "gemini" | "fallback";
+  updatedSeq: number;
+}
+
 interface StorefrontContextValue {
   watchlistIds: string[];
   interestIds: string[];
@@ -27,6 +37,16 @@ interface StorefrontContextValue {
   cartItems: CartItem[];
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
+  isAiDrawerOpen: boolean;
+  setIsAiDrawerOpen: (open: boolean) => void;
+  pendingAiPrompt: string | null;
+  openAiDrawerWithPrompt: (prompt?: string) => void;
+  clearPendingAiPrompt: () => void;
+  aiRecommendation: AiRecommendationFilter | null;
+  applyAiRecommendation: (
+    rec: Omit<AiRecommendationFilter, "updatedSeq">
+  ) => void;
+  clearAiRecommendation: () => void;
   toggleWatchlist: (artworkId: string) => Promise<{
     watching: boolean;
     totalWatchCount: number;
@@ -57,6 +77,12 @@ export function StorefrontProvider({
   );
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // AI 線上藝術顧問右側抽屜與主頁即時連動篩選狀態
+  const [isAiDrawerOpen, setIsAiDrawerOpen] = useState(false);
+  const [pendingAiPrompt, setPendingAiPrompt] = useState<string | null>(null);
+  const [aiRecommendation, setAiRecommendation] =
+    useState<AiRecommendationFilter | null>(null);
 
   // 初始化載入 Supabase 追蹤清單與本地購物車
   useEffect(() => {
@@ -108,6 +134,32 @@ export function StorefrontProvider({
     } catch {
       // ignore
     }
+  }, []);
+
+  const openAiDrawerWithPrompt = useCallback((prompt?: string) => {
+    setIsCartOpen(false);
+    if (prompt && prompt.trim()) {
+      setPendingAiPrompt(prompt.trim());
+    }
+    setIsAiDrawerOpen(true);
+  }, []);
+
+  const clearPendingAiPrompt = useCallback(() => {
+    setPendingAiPrompt(null);
+  }, []);
+
+  const applyAiRecommendation = useCallback(
+    (rec: Omit<AiRecommendationFilter, "updatedSeq">) => {
+      setAiRecommendation((prev) => ({
+        ...rec,
+        updatedSeq: (prev?.updatedSeq ?? 0) + 1,
+      }));
+    },
+    []
+  );
+
+  const clearAiRecommendation = useCallback(() => {
+    setAiRecommendation(null);
   }, []);
 
   const toggleWatchlist = useCallback(async (artworkId: string) => {
@@ -179,22 +231,20 @@ export function StorefrontProvider({
     []
   );
 
-  const addToCart = useCallback(
-    (item: CartItem) => {
-      setCartItems((prev) => {
-        const filtered = prev.filter((c) => c.artwork_id !== item.artwork_id);
-        const next = [...filtered, item];
-        try {
-          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
-        } catch {
-          // ignore
-        }
-        return next;
-      });
-      setIsCartOpen(true);
-    },
-    []
-  );
+  const addToCart = useCallback((item: CartItem) => {
+    setCartItems((prev) => {
+      const filtered = prev.filter((c) => c.artwork_id !== item.artwork_id);
+      const next = [...filtered, item];
+      try {
+        window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    setIsAiDrawerOpen(false);
+    setIsCartOpen(true);
+  }, []);
 
   const removeFromCart = useCallback(
     (artworkId: string) => {
@@ -223,6 +273,14 @@ export function StorefrontProvider({
         cartItems,
         isCartOpen,
         setIsCartOpen,
+        isAiDrawerOpen,
+        setIsAiDrawerOpen,
+        pendingAiPrompt,
+        openAiDrawerWithPrompt,
+        clearPendingAiPrompt,
+        aiRecommendation,
+        applyAiRecommendation,
+        clearAiRecommendation,
         toggleWatchlist,
         submitInterest,
         addToCart,
