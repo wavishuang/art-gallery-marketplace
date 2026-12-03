@@ -10,6 +10,9 @@ export interface LegalSectionItem {
 
 interface LegalDocumentLayoutProps {
   currentPath:
+    | "/return-policy"
+    | "/terms-of-service"
+    | "/privacy-policy"
     | "/policies/returns-and-claims"
     | "/policies/terms-of-service"
     | "/policies/privacy-policy"
@@ -27,23 +30,36 @@ interface LegalDocumentLayoutProps {
 
 const LEGAL_NAV_LINKS = [
   {
-    href: "/policies/returns-and-claims" as const,
-    label: "退換貨與理賠政策",
-    en: "Returns & Claims",
+    href: "/return-policy" as const,
+    aliases: [
+      "/return-policy",
+      "/policies/returns-and-claims",
+    ] as readonly string[],
+    label: "退換貨政策",
+    en: "Return & Claims Policy",
   },
   {
-    href: "/policies/terms-of-service" as const,
-    label: "使用者服務條款",
-    en: "Terms of Service",
-  },
-  {
-    href: "/policies/privacy-policy" as const,
-    label: "隱私權與資料保護政策",
+    href: "/privacy-policy" as const,
+    aliases: [
+      "/privacy-policy",
+      "/policies/privacy-policy",
+    ] as readonly string[],
+    label: "隱私權政策",
     en: "Privacy Policy",
   },
   {
+    href: "/terms-of-service" as const,
+    aliases: [
+      "/terms-of-service",
+      "/policies/terms-of-service",
+    ] as readonly string[],
+    label: "使用條款",
+    en: "Terms of Service",
+  },
+  {
     href: "/contact" as const,
-    label: "聯絡我們與藝術顧問預約",
+    aliases: ["/contact"] as readonly string[],
+    label: "聯絡方式",
     en: "Contact & Advisory",
   },
 ];
@@ -171,7 +187,7 @@ export function LegalDocumentLayout({
               </p>
               <ul className="space-y-1.5 text-xs">
                 {LEGAL_NAV_LINKS.map((item) => {
-                  const isActive = item.href === currentPath;
+                  const isActive = item.aliases.includes(currentPath);
                   return (
                     <li key={item.href}>
                       <Link
@@ -244,28 +260,28 @@ export function LegalDocumentLayout({
               </p>
               <div className="print:hidden pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[#1C1917] font-medium">
                 <Link
-                  href="/policies/returns-and-claims"
+                  href="/return-policy"
                   className="hover:text-[#9A3412] underline underline-offset-4"
                 >
-                  退換貨與理賠政策
+                  退換貨政策
                 </Link>
                 <Link
-                  href="/policies/terms-of-service"
-                  className="hover:text-[#9A3412] underline underline-offset-4"
-                >
-                  使用者服務條款
-                </Link>
-                <Link
-                  href="/policies/privacy-policy"
+                  href="/privacy-policy"
                   className="hover:text-[#9A3412] underline underline-offset-4"
                 >
                   隱私權政策
                 </Link>
                 <Link
+                  href="/terms-of-service"
+                  className="hover:text-[#9A3412] underline underline-offset-4"
+                >
+                  使用條款
+                </Link>
+                <Link
                   href="/contact"
                   className="hover:text-[#9A3412] underline underline-offset-4"
                 >
-                  聯絡我們
+                  聯絡方式
                 </Link>
               </div>
             </div>

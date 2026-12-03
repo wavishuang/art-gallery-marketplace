@@ -17,7 +17,7 @@ export function Footer() {
             亞洲當代商業畫廊開放平台，串聯原創藝術家直售、藏家透明二級流通、永久履歷存證與企業居家藝術租賃換畫。
           </p>
           <p className="text-[11px] leading-relaxed text-[#78716C] pt-1">
-            14 天鑑賞期資金託管 (Escrow) · COA 親簽真品保證 · 防撞木箱與全額藝術品運輸險 · 二級轉售 8% 追續權版稅
+            14 天鑑賞期資金託管 (Escrow) · 銀行匯款人工核帳託管 · COA 親簽真品保證 · 二級轉售 8% 追續權版稅
           </p>
         </div>
 
@@ -67,23 +67,15 @@ export function Footer() {
           <ul className="space-y-2">
             <li>
               <Link
-                href="/policies/returns-and-claims"
+                href="/return-policy"
                 className="hover:text-[#9A3412] transition-colors"
               >
-                退換貨與理賠政策
+                退換貨政策
               </Link>
             </li>
             <li>
               <Link
-                href="/policies/terms-of-service"
-                className="hover:text-[#9A3412] transition-colors"
-              >
-                使用者服務條款
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/privacy-policy"
+                href="/privacy-policy"
                 className="hover:text-[#9A3412] transition-colors"
               >
                 隱私權政策
@@ -91,10 +83,18 @@ export function Footer() {
             </li>
             <li>
               <Link
+                href="/terms-of-service"
+                className="hover:text-[#9A3412] transition-colors"
+              >
+                使用條款
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/contact"
                 className="hover:text-[#9A3412] transition-colors"
               >
-                聯絡我們
+                聯絡方式
               </Link>
             </li>
           </ul>
@@ -105,6 +105,11 @@ export function Footer() {
             會員與平台入口
           </h3>
           <ul className="space-y-2">
+            <li>
+              <Link href="/checkout" className="hover:text-[#9A3412] transition-colors">
+                銀行匯款託管結帳 (/checkout)
+              </Link>
+            </li>
             <li>
               <Link href="/dashboard" className="hover:text-[#9A3412] transition-colors">
                 買家／藏家整合個人中心 (/dashboard)
@@ -117,20 +122,12 @@ export function Footer() {
             </li>
             <li>
               <Link href="/admin" className="hover:text-[#9A3412] transition-colors">
-                Admin 審核與風控中心 (/admin)
+                Admin 審核與核帳中心 (/admin)
               </Link>
             </li>
             <li>
               <Link href="/test-upload" className="hover:text-[#9A3412] transition-colors">
                 Cloudflare R2 圖資上傳中心
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/artwork/ART-2026-00004"
-                className="hover:text-[#9A3412] transition-colors"
-              >
-                範例：出租中 48H 優先買斷
               </Link>
             </li>
           </ul>
@@ -145,25 +142,16 @@ export function Footer() {
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5"
           >
             <Link
-              href="/policies/returns-and-claims"
+              href="/return-policy"
               className="hover:text-[#1C1917] transition-colors"
             >
-              退換貨與理賠政策
+              退換貨政策
             </Link>
             <span aria-hidden="true" className="text-[#D6D3D1]">
               ·
             </span>
             <Link
-              href="/policies/terms-of-service"
-              className="hover:text-[#1C1917] transition-colors"
-            >
-              使用者服務條款
-            </Link>
-            <span aria-hidden="true" className="text-[#D6D3D1]">
-              ·
-            </span>
-            <Link
-              href="/policies/privacy-policy"
+              href="/privacy-policy"
               className="hover:text-[#1C1917] transition-colors"
             >
               隱私權政策
@@ -172,10 +160,19 @@ export function Footer() {
               ·
             </span>
             <Link
+              href="/terms-of-service"
+              className="hover:text-[#1C1917] transition-colors"
+            >
+              使用條款
+            </Link>
+            <span aria-hidden="true" className="text-[#D6D3D1]">
+              ·
+            </span>
+            <Link
               href="/contact"
               className="hover:text-[#1C1917] transition-colors"
             >
-              聯絡我們
+              聯絡方式
             </Link>
           </nav>
         </div>

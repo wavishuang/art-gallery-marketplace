@@ -477,7 +477,7 @@ export function AdminExhibitionsTab({
                   htmlFor="exh-admission"
                   className="block font-medium text-[#1C1917]"
                 >
-                  入場資訊／參觀方式（選填）
+                  入場資訊／展覽補充說明（選填）
                 </label>
                 <input
                   id="exh-admission"

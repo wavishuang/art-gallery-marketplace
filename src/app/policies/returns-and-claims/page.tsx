@@ -388,14 +388,23 @@ export default function ReturnsAndClaimsPage() {
 
           <li className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-1.5">
             <span className="font-mono text-xs font-semibold text-[#9A3412]">
-              STEP 03 · 原路刷退與理賠撥款
+              STEP 03 · 人工核帳託管退款與原路刷退
             </span>
             <p className="font-semibold text-[#1C1917]">5–7 個工作日入帳</p>
             <p className="text-xs text-[#57534E] leading-relaxed">
-              仲裁成立或退貨檢驗無損後，款項將透過原支付通道（Stripe／藍新金流／綠界科技）原路退回原信用卡或匯款帳戶；實際入帳時間視發卡銀行結帳週期而定。
+              仲裁成立或退貨檢驗無損後：採「銀行匯款（人工核帳託管）」訂單者，由財務專員核對原匯款帳戶後，於 5 個工作日內自專案託管帳戶原額匯回買家指定帳戶（免收平台退款手續費）；線上刷卡訂單則透過原支付通道（Stripe／藍新／綠界）原路刷退。
             </p>
           </li>
         </ol>
+
+        <div className="rounded-xl border border-[#9A3412]/25 bg-[#9A3412]/[0.03] p-4 text-xs text-[#57534E] leading-relaxed space-y-1">
+          <p className="font-semibold text-[#1C1917]">
+            銀行匯款人工核帳與逾時釋出退款規範
+          </p>
+          <p>
+            買家於結帳頁選擇「銀行匯款（人工核帳託管）」後，系統將鎖定畫作保留 24 小時（<code className="font-mono">Reserved</code>）。若逾時未完成匯款，訂單將自動取消並釋出畫作；若買家因誤轉或金額短溢導致核帳未通過，請提供匯款憑證與原轉出帳號，財務專員將於 3–5 個工作日內全額退還至原匯款帳戶。
+          </p>
+        </div>
       </section>
     </LegalDocumentLayout>
   );

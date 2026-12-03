@@ -10,6 +10,7 @@ import {
 import { PayoutCalculatorCard } from "@/components/seller/PayoutCalculatorCard";
 import { AiPhotoEnhancer } from "@/components/seller/AiPhotoEnhancer";
 import { AiDetailGenerator } from "@/components/seller/AiDetailGenerator";
+import { useStorefront } from "@/components/providers/StorefrontProvider";
 import type {
   DescriptionStylesResult,
   PricingSuggestionResult,
@@ -92,6 +93,7 @@ export function StudioClient({
   initialData: StudioPortalData;
 }) {
   const router = useRouter();
+  const { openAiDrawerWithPrompt } = useStorefront();
   const [activeTab, setActiveTab] = useState<StudioTab>("listing");
   const [sellerId, setSellerId] = useState<string>("seller-artist-lin");
 
@@ -158,6 +160,11 @@ export function StudioClient({
   const [aiPricingLoading, setAiPricingLoading] = useState(false);
   const [aiPricingResult, setAiPricingResult] =
     useState<PricingSuggestionResult | null>(null);
+  const [extractedSpaces, setExtractedSpaces] = useState<string[]>([
+    "現代客廳主牆",
+    "北歐留白空間",
+    "商辦接待大廳",
+  ]);
   const [showPhotoEnhancer, setShowPhotoEnhancer] = useState(false);
   const [showDetailGenerator, setShowDetailGenerator] = useState(false);
 
@@ -319,10 +326,35 @@ export function StudioClient({
         if (data.style_tags.length > 0) {
           setExtractedStyleTags(data.style_tags);
         }
+        if (data.subject_tags && data.subject_tags.length > 0) {
+          const w = Number(widthCm) || 120;
+          const inferredSpaces =
+            w >= 110
+              ? ["大坪數客廳主牆", "企業接待大廳", "北歐簡約空間"]
+              : w >= 75
+              ? ["居家沙發主牆", "人文書房", "精品會客室"]
+              : ["玄關端景牆", "茶室與臥室", "北歐溫潤小宅"];
+          setExtractedSpaces(inferredSpaces);
+        }
       }
     } finally {
       setAiDescLoading(false);
     }
+  };
+
+  const handleAiPriceAndDescCombo = async () => {
+    await Promise.all([handleAiSuggestPricing(), handleAiGenerateDescription()]);
+  };
+
+  const handleOpenAiChatRefine = () => {
+    const prompt = `我正在上架一件當代藝術作品，請協助我微調細節標籤與簡介文案：作品名稱「${
+      title.trim() || "未命名新作"
+    }」、媒材「${medium}」、尺寸「${heightCm}×${widthCm} cm」、目前主色票 ${extractedColors.join(
+      " / "
+    )}、風格標籤 ${extractedStyleTags.join(
+      "、"
+    )}、適合空間 ${extractedSpaces.join("、")}。請給我更精準的風格流派標籤與空間搭配建議。`;
+    openAiDrawerWithPrompt(prompt);
   };
 
   // =====================================
@@ -549,10 +581,134 @@ export function StudioClient({
             </button>
           </div>
 
-          {/* 創作者與作品基本規格 */}
+          {/* ===================================================== */}
+          {/* 一、作品主圖上傳（置於最上方）與 AI 輔助工具列 */}
+          {/* ===================================================== */}
+          <section className="rounded-2xl border border-[#9A3412]/30 bg-white p-6 space-y-5 shadow-xs">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E7E5E4] pb-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#9A3412] px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                    STEP 1 · 優先上傳主圖
+                  </span>
+                  <span className="text-[11px] text-[#78716C]">
+                    上傳後立即解鎖 AI 修圖、建議售價、簡介與細節標籤
+                  </span>
+                </div>
+                <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+                  一、作品主圖上傳與 AI 智慧輔助工具
+                </h3>
+                <p className="text-xs text-[#57534E]">
+                  先上傳作品主圖即可一鍵進行「透視角度與光源白平衡修圖（嚴格保留原畫筆觸不重繪）」、「AI 建議售價與簡介」及「AI 細節標籤辨識」。
+                </p>
+              </div>
+            </div>
+
+            {/* 主圖與細節圖上傳區（置頂呈現） */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <ImageUploader
+                key={`main-${mainUploaderKey}`}
+                category="artworks/main"
+                multiple={false}
+                maxFiles={1}
+                label="作品主圖上傳（優先上傳以啟動 AI 助手）"
+                initialImages={mainImages}
+                onChange={setMainImages}
+              />
+              <ImageUploader
+                key={`detail-${detailUploaderKey}`}
+                category="artworks/details"
+                multiple={true}
+                maxFiles={6}
+                label="細節 / 背面 / 藝術家簽名照上傳（可由 AI 自動切圖）"
+                initialImages={detailImages}
+                onChange={setDetailImages}
+              />
+            </div>
+
+            {/* AI 輔助功能觸發面板 */}
+            <div className="rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[#1C1917]">
+                  ✨ AI 上架輔助工具箱
+                  {mainImages.length > 0 ? (
+                    <span className="ml-2 rounded-full bg-emerald-100 text-emerald-900 px-2.5 py-0.5 text-[10px] font-medium">
+                      ✓ 已偵測主圖，可直接一鍵分析
+                    </span>
+                  ) : (
+                    <span className="ml-2 text-[11px] font-normal text-[#78716C]">
+                      （上傳主圖後效果最精準，亦可先試用估價與文案生成）
+                    </span>
+                  )}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowPhotoEnhancer(true)}
+                  className="rounded-xl border border-[#1C1917] bg-white px-3.5 py-2.5 text-left hover:bg-[#1C1917] hover:text-[#FAF9F6] transition-colors cursor-pointer group"
+                >
+                  <span className="block text-xs font-semibold">
+                    ✨ AI 照片修圖
+                  </span>
+                  <span className="block text-[10px] text-[#78716C] group-hover:text-stone-300 mt-0.5">
+                    透視校正＋光源白平衡（不重繪原畫）
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={aiPricingLoading || aiDescLoading}
+                  onClick={handleAiPriceAndDescCombo}
+                  className="rounded-xl border border-[#9A3412] bg-[#9A3412] text-white px-3.5 py-2.5 text-left hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  <span className="block text-xs font-semibold">
+                    {aiPricingLoading || aiDescLoading
+                      ? "✨ AI 分析生成中..."
+                      : "💰 AI 建議售價與簡介"}
+                  </span>
+                  <span className="block text-[10px] text-amber-100/90 mt-0.5">
+                    依尺寸媒材生成定價區間與 3 風格草稿
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowDetailGenerator(true);
+                    void handleAiGenerateDescription();
+                  }}
+                  className="rounded-xl border border-[#9A3412]/40 bg-white px-3.5 py-2.5 text-left text-[#9A3412] hover:bg-[#9A3412]/10 transition-colors cursor-pointer"
+                >
+                  <span className="block text-xs font-semibold">
+                    🔍 AI 細節生成與標籤
+                  </span>
+                  <span className="block text-[10px] text-[#78716C] mt-0.5">
+                    筆觸特寫＋風格流派／主色調／適合空間
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleOpenAiChatRefine}
+                  className="rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-left text-[#1C1917] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors cursor-pointer"
+                >
+                  <span className="block text-xs font-semibold">
+                    💬 線上 AI 助理微調
+                  </span>
+                  <span className="block text-[10px] text-[#78716C] mt-0.5">
+                    開啟右側對話抽屜即時討論標籤與定價
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* 二、創作者與作品基本規格 */}
           <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5">
             <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917] border-b border-[#E7E5E4] pb-3">
-              一、創作者歸屬與作品實體規格
+              二、創作者歸屬與作品實體規格
             </h3>
 
             {/* 創作者設定區 */}
@@ -748,7 +904,7 @@ export function StudioClient({
           {/* 銷售與租賃策略設定 */}
           <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 text-xs">
             <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917] border-b border-[#E7E5E4] pb-3">
-              二、銷售定價與租賃遇求購策略
+              三、銷售定價、AI 建議售價與即時賣家淨收益試算
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -962,7 +1118,7 @@ export function StudioClient({
           <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E4] pb-3">
               <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
-                三、作品簡介（AI 輔助撰寫）、品況報告與來源存證
+                四、作品簡介、AI 細節標籤（風格／色調／空間）與來源存證
               </h3>
               <button
                 type="button"
@@ -1032,33 +1188,61 @@ export function StudioClient({
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-3.5 py-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] text-[#57534E]">主色票：</span>
-                  {extractedColors.map((hex) => (
-                    <span
-                      key={hex}
-                      title={hex}
-                      className="inline-flex items-center gap-1 rounded-full bg-white border border-[#E7E5E4] px-2 py-0.5 font-mono text-[10px] text-[#1C1917]"
-                    >
-                      <span
-                        className="h-3 w-3 rounded-full border border-black/15"
-                        style={{ backgroundColor: hex }}
-                      />
-                      {hex}
-                    </span>
-                  ))}
+              <div className="space-y-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-[#1C1917]">
+                    AI 自動辨識細節標籤（風格流派 · 主色調 · 適合空間）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleOpenAiChatRefine}
+                    className="rounded-full border border-[#9A3412]/35 bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                  >
+                    💬 開啟線上 AI 助理微調標籤 →
+                  </button>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] text-[#57534E]">風格標籤：</span>
-                  {extractedStyleTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white border border-[#E7E5E4] px-2.5 py-0.5 text-[10px] text-[#57534E]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] text-[#57534E]">主色調：</span>
+                    {extractedColors.map((hex) => (
+                      <span
+                        key={hex}
+                        title={hex}
+                        className="inline-flex items-center gap-1 rounded-full bg-white border border-[#E7E5E4] px-2 py-0.5 font-mono text-[10px] text-[#1C1917]"
+                      >
+                        <span
+                          className="h-3 w-3 rounded-full border border-black/15"
+                          style={{ backgroundColor: hex }}
+                        />
+                        {hex}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] text-[#57534E]">風格流派：</span>
+                    {extractedStyleTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-white border border-[#E7E5E4] px-2.5 py-0.5 text-[10px] text-[#1C1917]"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] text-[#57534E]">適合空間：</span>
+                    {extractedSpaces.map((space) => (
+                      <span
+                        key={space}
+                        className="rounded-full bg-[#9A3412]/10 border border-[#9A3412]/25 px-2.5 py-0.5 text-[10px] font-medium text-[#9A3412]"
+                      >
+                        🏠 {space}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1121,56 +1305,6 @@ export function StudioClient({
               </label>
             )}
           </section>
-
-          {/* AI 影像修圖與自動細節圖快捷工具列 */}
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-0.5">
-              <p className="text-xs font-semibold text-[#1C1917]">
-                四、作品高畫質圖資上傳與 AI 保真影像助手
-              </p>
-              <p className="text-[11px] text-[#57534E]">
-                純前端 HTML5 Canvas 校正角度與消除室內黃光（絕不重繪原畫），並可自動偵測筆觸與落款生成細節特寫。
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setShowPhotoEnhancer(true)}
-                className="rounded-full border border-[#1C1917] bg-white px-4 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-white transition-colors cursor-pointer"
-              >
-                ✨ AI 角度與光源修圖
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowDetailGenerator(true)}
-                className="rounded-full bg-[#9A3412] px-4 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer"
-              >
-                🔍 AI 自動生成細節特寫
-              </button>
-            </div>
-          </div>
-
-          {/* 整合 R2 ImageUploader */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <ImageUploader
-              key={`main-${mainUploaderKey}`}
-              category="artworks/main"
-              multiple={false}
-              maxFiles={1}
-              initialImages={mainImages}
-              onChange={setMainImages}
-            />
-            <ImageUploader
-              key={`detail-${detailUploaderKey}`}
-              category="artworks/details"
-              multiple={true}
-              maxFiles={6}
-              label="細節 / 背面 / 藝術家簽名照上傳"
-              initialImages={detailImages}
-              onChange={setDetailImages}
-            />
-          </div>
 
           {/* AI 光源與角度修圖器彈窗 */}
           {showPhotoEnhancer && (
