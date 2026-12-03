@@ -35,10 +35,23 @@ enum RentedBuyoutPolicy {
 enum ArtworkStatus {
   Available
   Reserved
+  Sold
   Rented_Out
   In_Collection
   Under_Review
   Damaged_Archived
+}
+
+enum OrderStatus {
+  pending_payment
+  verifying
+  paid
+  cancelled
+}
+
+enum PaymentMethod {
+  bank_transfer
+  credit_card
 }
 
 enum SellerBadge {
@@ -159,6 +172,7 @@ model Artworks {
   watchlists          Artwork_Watchlists[]
   rental_item_logs    Rental_Item_Logs[]
   exhibition_artworks Exhibition_Artworks[]
+  orders              Orders[]
 
   @@index([artist_id])
   @@index([current_status])
@@ -343,4 +357,41 @@ model Exhibition_Artworks {
   @@index([exhibition_id])
   @@index([artwork_id])
   @@map("Exhibition_Artworks")
+}
+
+// ==========================================
+// 10. Orders (買賣訂單與銀行匯款人工核帳託管)
+// ==========================================
+
+model Orders {
+  order_id               String        @id // 例如 ORD-2026-84102
+  artwork_id             String
+  buyer_user_id          String        @default("buyer-alice-01")
+  buyer_name             String
+  buyer_email            String
+  buyer_phone            String?
+  shipping_address       String
+  shipping_label         String
+  artwork_price          Decimal       @db.Decimal(12, 2)
+  shipping_fee           Decimal       @default(0) @db.Decimal(12, 2)
+  total_amount           Decimal       @db.Decimal(12, 2)
+  payment_method         PaymentMethod @default(bank_transfer)
+  status                 OrderStatus   @default(pending_payment)
+  payment_deadline       DateTime
+  remittance_last_five   String?
+  remittance_reported_at DateTime?
+  remittance_note        String?       @db.Text
+  admin_review_note      String?       @db.Text
+  paid_at                DateTime?
+  cancelled_at           DateTime?
+  created_at             DateTime      @default(now())
+  updated_at             DateTime      @updatedAt
+
+  artwork Artworks @relation(fields: [artwork_id], references: [artwork_id], onDelete: Restrict)
+
+  @@index([artwork_id])
+  @@index([buyer_user_id])
+  @@index([status])
+  @@index([payment_deadline])
+  @@map("Orders")
 }

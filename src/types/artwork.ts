@@ -87,6 +87,7 @@ export interface ArtworkDTO {
   current_status:
     | "Available"
     | "Reserved"
+    | "Sold"
     | "Rented_Out"
     | "In_Collection"
     | "Under_Review"

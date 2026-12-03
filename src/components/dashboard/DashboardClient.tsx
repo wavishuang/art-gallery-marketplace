@@ -8,6 +8,12 @@ import {
   type UploadedImageItem,
 } from "@/components/ui/ImageUploader";
 import { PayoutCalculatorCard } from "@/components/seller/PayoutCalculatorCard";
+import { RemittanceReportCard } from "@/components/orders/RemittanceReportCard";
+import {
+  formatDateTimeZh,
+  getOrderStatusMeta,
+  type OrderDTO,
+} from "@/lib/bank-info";
 import type {
   DashboardCollectionItemDTO,
   DashboardPortalData,
@@ -114,11 +120,13 @@ function computeRofrRemaining(expiresIso: string | null): string {
 
 export function DashboardClient({
   initialData,
+  initialTab = "watchlist",
 }: {
   initialData: DashboardPortalData;
+  initialTab?: DashboardTab;
 }) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<DashboardTab>("watchlist");
+  const [activeTab, setActiveTab] = useState<DashboardTab>(initialTab);
   const [personaId, setPersonaId] = useState<string>("demo-all");
   const [watchSubTab, setWatchSubTab] = useState<"available" | "archive">(
     "available"
@@ -127,6 +135,9 @@ export function DashboardClient({
   // 本地可變狀態以便即時回饋
   const [watchItems, setWatchItems] = useState<DashboardWatchItemDTO[]>(
     initialData.watchItems
+  );
+  const [bankOrders, setBankOrders] = useState<OrderDTO[]>(
+    initialData.orders
   );
   const [toast, setToast] = useState<string | null>(null);
 
@@ -437,7 +448,7 @@ export function DashboardClient({
             id: "orders" as const,
             label: "買賣訂單與開箱存證",
             sub: "Orders & Video Proof",
-            count: DEMO_ORDERS.length,
+            count: bankOrders.length + DEMO_ORDERS.length,
           },
         ].map((tab) => {
           const active = activeTab === tab.id;
@@ -939,20 +950,154 @@ export function DashboardClient({
       )}
 
       {/* ===================================================== */}
-      {/* 模組 4：買賣訂單與開箱存證 (Orders & Video Proof) */}
+      {/* 模組 4：我的訂單（銀行匯款回報＋買賣託管與開箱存證） */}
       {/* ===================================================== */}
       {activeTab === "orders" && (
-        <section className="space-y-6">
-          <div>
-            <h2 className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
-              買賣訂單進度與 14 天鑑賞期開箱存證
-            </h2>
-            <p className="text-xs text-[#57534E] mt-1">
-              開箱請拍攝一鏡到底存證照片或影片並上傳至 Cloudflare R2，確保 14 天鑑賞期資金託管權益與物流保障。
-            </p>
+        <section className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
+                我的訂單：銀行匯款回報與 14 天鑑賞期託管
+              </h2>
+              <p className="text-xs text-[#57534E] mt-1">
+                銀行匯款訂單請於 24 小時內完成轉帳並回報「匯款帳號後五碼」；管理員核帳通過後即轉為已售出並啟動防撞木箱託管出貨。
+              </p>
+            </div>
+            <Link
+              href="/checkout"
+              className="rounded-full bg-[#9A3412] px-4 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] transition-colors self-start sm:self-auto"
+            >
+              🏦 前往銀行匯款結帳 →
+            </Link>
           </div>
 
-          <div className="space-y-6">
+          {/* 真實資料庫銀行匯款託管訂單列表 */}
+          <div className="space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A3412]">
+                即時銀行匯款託管訂單（PostgreSQL 即時同步 · {bankOrders.length} 筆）
+              </h3>
+            </div>
+
+            {bankOrders.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#E7E5E4] bg-white p-8 text-center space-y-3">
+                <p className="text-sm text-[#57534E]">
+                  目前尚無銀行匯款託管訂單。您可以選擇任意可購買畫作前往結帳，體驗 24 小時保留與回報後五碼流程。
+                </p>
+                <Link
+                  href="/checkout"
+                  className="inline-block rounded-full bg-[#1C1917] px-5 py-2 text-xs font-medium text-white hover:bg-[#9A3412]"
+                >
+                  立即前往結帳頁
+                </Link>
+              </div>
+            ) : (
+              bankOrders.map((order) => {
+                const statusMeta = getOrderStatusMeta(order.status);
+                const uploadedProofs =
+                  unboxingPhotosByOrder[order.order_id] ?? [];
+                return (
+                  <article
+                    key={order.order_id}
+                    className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 shadow-xs"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E5E4]">
+                      <div className="flex items-center gap-4 min-w-0">
+                        {order.artwork.primary_image_url && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={order.artwork.primary_image_url}
+                            alt={order.artwork.title}
+                            className="h-16 w-16 rounded-xl object-cover bg-stone-100 shrink-0"
+                          />
+                        )}
+                        <div className="min-w-0 space-y-0.5">
+                          <p className="font-mono text-xs text-[#78716C]">
+                            {order.order_id} · {order.artwork_id} ·{" "}
+                            {formatDateTimeZh(order.created_at)}
+                          </p>
+                          <Link
+                            href={`/checkout/complete/${encodeURIComponent(
+                              order.order_id
+                            )}`}
+                            className="font-serif-gallery text-base font-semibold text-[#1C1917] hover:text-[#9A3412] block truncate"
+                          >
+                            {order.artwork.title}
+                          </Link>
+                          <p className="text-xs text-[#57534E]">
+                            {order.artwork.artist_name} · 應付{" "}
+                            <strong className="text-[#1C1917]">
+                              {formatNTD(order.total_amount)}
+                            </strong>{" "}
+                            （{order.shipping_label}）
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <span
+                          className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusMeta.badgeClass}`}
+                        >
+                          {statusMeta.shortLabel}
+                        </span>
+                        <Link
+                          href={`/checkout/complete/${encodeURIComponent(
+                            order.order_id
+                          )}`}
+                          className="rounded-full border border-[#E7E5E4] px-3.5 py-1.5 text-xs text-[#57534E] hover:border-[#1C1917] hover:text-[#1C1917]"
+                        >
+                          查看訂單詳情 →
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* 銀行匯款資訊＋回報後五碼表單／核帳狀態卡 */}
+                    <RemittanceReportCard
+                      order={order}
+                      compact={true}
+                      onUpdated={(updated) => {
+                        setBankOrders((prev) =>
+                          prev.map((o) =>
+                            o.order_id === updated.order_id ? updated : o
+                          )
+                        );
+                        setToast(
+                          `訂單 ${updated.order_id} 已回報匯款帳號後五碼（${updated.remittance_last_five}），進入待管理員人工核帳狀態。`
+                        );
+                        router.refresh();
+                      }}
+                    />
+
+                    {/* 核帳通過 (paid) 後顯示 14 天託管出貨與開箱存證上傳 */}
+                    {order.status === "paid" && (
+                      <div className="pt-2 border-t border-[#E7E5E4]">
+                        <ImageUploader
+                          category="proofs/packaging"
+                          artworkId={order.artwork_id}
+                          multiple={true}
+                          maxFiles={4}
+                          label="一鏡到底開箱存證影片／照片上傳"
+                          helperText="收到作品拆封時請錄製開箱存證，確保 14 天鑑賞期資金託管與全額運輸險權益。"
+                          initialImages={uploadedProofs}
+                          onChange={(imgs) =>
+                            setUnboxingPhotosByOrder((prev) => ({
+                              ...prev,
+                              [order.order_id]: imgs,
+                            }))
+                          }
+                        />
+                      </div>
+                    )}
+                  </article>
+                );
+              })
+            )}
+          </div>
+
+          <div className="space-y-6 pt-4 border-t border-[#E7E5E4]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#78716C]">
+              歷史鑑賞期示範訂單（14 天託管開箱存證範例）
+            </h3>
             {DEMO_ORDERS.map((order) => {
               const isReturned = returnedOrderIds.includes(order.orderId);
               const uploadedProofs = unboxingPhotosByOrder[order.orderId] ?? [];

@@ -10,13 +10,20 @@ import type {
   AdminSellerRowDTO,
 } from "@/lib/admin";
 import { AdminExhibitionsTab } from "@/components/admin/AdminExhibitionsTab";
+import { AdminOrdersTab } from "@/components/admin/AdminOrdersTab";
 import {
   formatDateZh,
   formatDimensions,
   formatNTD,
 } from "@/types/artwork";
 
-type AdminTab = "verification" | "exhibitions" | "rofr" | "kyc" | "ledger";
+type AdminTab =
+  | "orders"
+  | "verification"
+  | "exhibitions"
+  | "rofr"
+  | "kyc"
+  | "ledger";
 
 function getBadgeStyle(badge: "Artist" | "Gallery_Dealer" | "Collector") {
   if (badge === "Artist") {
@@ -43,7 +50,7 @@ export function AdminClient({
   initialData: AdminCenterData;
 }) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AdminTab>("verification");
+  const [activeTab, setActiveTab] = useState<AdminTab>("orders");
 
   const [reviewQueue, setReviewQueue] = useState<AdminReviewItemDTO[]>(
     initialData.reviewQueue
@@ -80,6 +87,12 @@ export function AdminClient({
   );
   const [disputeNote, setDisputeNote] = useState(
     "經比對賣家出貨裝箱照與買家開箱存證，確認畫框右下角於物流過程受損，啟動藝術品運輸險理賠。"
+  );
+
+  const [pendingOrdersCount, setPendingOrdersCount] = useState<number>(
+    initialData.orders.filter(
+      (o) => o.status === "verifying" || o.status === "pending_payment"
+    ).length
   );
 
   // 動態 KPI
@@ -513,6 +526,11 @@ export function AdminClient({
       >
         {[
           {
+            id: "orders" as const,
+            label: "🏦 待核帳訂單（銀行匯款託管）",
+            count: pendingOrdersCount,
+          },
+          {
             id: "verification" as const,
             label: "上架與防掉包實拍比對審核",
             count: liveUnderReviewCount,
@@ -564,6 +582,17 @@ export function AdminClient({
           );
         })}
       </nav>
+
+      {/* ====================================================== */}
+      {/* 模組 0：待核帳訂單與銀行匯款人工對帳中心 */}
+      {/* ====================================================== */}
+      {activeTab === "orders" && (
+        <AdminOrdersTab
+          initialOrders={initialData.orders}
+          onNotify={(tone, text) => setBanner({ tone, text })}
+          onOrdersCountChange={setPendingOrdersCount}
+        />
+      )}
 
       {/* ====================================================== */}
       {/* 模組 2：作品上架與「二次展售實拍照防掉包比對」審核台 */}

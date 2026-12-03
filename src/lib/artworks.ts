@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { releaseExpiredBankOrders } from "@/lib/orders";
 import type {
   ActiveRentalDTO,
   ArtistExhibition,
@@ -44,6 +45,12 @@ function toNumberOrNull(val: unknown): number | null {
 }
 
 export async function getAllArtworksForStorefront(): Promise<ArtworkDTO[]> {
+  try {
+    await releaseExpiredBankOrders();
+  } catch {
+    // 靜默容錯，不阻塞主畫廊讀取
+  }
+
   const rows = await prisma.artworks.findMany({
     include: {
       artist: true,
@@ -173,6 +180,12 @@ export async function getAllArtworksForStorefront(): Promise<ArtworkDTO[]> {
 export async function getArtworkDetailById(
   artworkId: string
 ): Promise<ArtworkDetailDTO | null> {
+  try {
+    await releaseExpiredBankOrders();
+  } catch {
+    // 靜默容錯
+  }
+
   const row = await prisma.artworks.findUnique({
     where: { artwork_id: artworkId },
     include: {

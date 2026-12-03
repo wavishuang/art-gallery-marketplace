@@ -91,6 +91,17 @@ export function ArtworkCard({
                 : "出租展示中 · 可排隊"}
             </span>
           )}
+          {artwork.current_status === "Reserved" && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-700/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-amber-50">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-200" />
+              保留中 · 待匯款核帳
+            </span>
+          )}
+          {artwork.current_status === "Sold" && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#9A3412]/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-[#FAF9F6]">
+              已售出 · 託管出貨中
+            </span>
+          )}
           {artwork.current_status === "In_Collection" && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#1C1917]/85 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-[#FAF9F6]">
               私人收藏中（永久保留頁）
@@ -239,9 +250,36 @@ export function ArtworkCard({
             </div>
           )}
 
+          {artwork.current_status === "Reserved" && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium text-amber-800">
+                🔒 買家保留中（24H 內匯款）
+              </span>
+              <span className="text-[11px] text-[#57534E] shrink-0">
+                ♡ {watchCount} 人追蹤
+              </span>
+            </div>
+          )}
+
+          {artwork.current_status === "Sold" && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium text-[#9A3412]">
+                已售出 · 14 天託管出貨中
+              </span>
+              <Link
+                href={`/artwork/${artwork.artwork_id}`}
+                className="inline-flex items-center gap-1 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] px-2.5 py-1 text-[11px] font-medium text-[#9A3412] hover:border-[#9A3412] transition-colors"
+              >
+                🔔 追蹤永久檔案
+              </Link>
+            </div>
+          )}
+
           {artwork.current_status !== "Available" &&
             artwork.current_status !== "Rented_Out" &&
-            artwork.current_status !== "In_Collection" && (
+            artwork.current_status !== "In_Collection" &&
+            artwork.current_status !== "Reserved" &&
+            artwork.current_status !== "Sold" && (
               <div className="flex items-center justify-between text-xs text-[#57534E]">
                 <span>狀態：{artwork.current_status}</span>
                 <span>♡ {watchCount} 人追蹤</span>

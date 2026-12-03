@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { getAllArtworksForStorefront } from "@/lib/artworks";
 import { getAllExhibitions, type ExhibitionDTO } from "@/lib/exhibitions";
+import { getOrdersList } from "@/lib/orders";
+import type { OrderDTO } from "@/lib/bank-info";
 import type { ArtworkDTO } from "@/types/artwork";
 
 export interface AdminReviewItemDTO {
@@ -81,6 +83,7 @@ export interface AdminCenterData {
   disputeSampleArtworks: ArtworkDTO[];
   exhibitions: ExhibitionDTO[];
   artworkOptions: ArtworkDTO[];
+  orders: OrderDTO[];
 }
 
 const SELLER_LABELS: Record<string, string> = {
@@ -97,7 +100,7 @@ const SELLER_LABELS: Record<string, string> = {
 
 export async function getAdminCenterData(): Promise<AdminCenterData> {
   const allArtworks = await getAllArtworksForStorefront();
-  const [listings, contracts, rentalLogs, watches, exhibitions] =
+  const [listings, contracts, rentalLogs, watches, exhibitions, orders] =
     await Promise.all([
       prisma.listings.findMany({ orderBy: { created_at: "desc" } }),
       prisma.rental_Contracts.findMany({ orderBy: { created_at: "desc" } }),
@@ -109,6 +112,7 @@ export async function getAdminCenterData(): Promise<AdminCenterData> {
         select: { artwork_id: true, notify_on_rent_return: true },
       }),
       getAllExhibitions({ includeUnpublished: true }),
+      getOrdersList(),
     ]);
 
   const artworkMap = new Map<string, ArtworkDTO>();
@@ -346,5 +350,6 @@ export async function getAdminCenterData(): Promise<AdminCenterData> {
     disputeSampleArtworks: allArtworks.slice(0, 4),
     exhibitions,
     artworkOptions: allArtworks,
+    orders,
   };
 }

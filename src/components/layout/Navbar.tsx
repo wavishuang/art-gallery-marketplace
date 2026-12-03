@@ -512,16 +512,29 @@ export function Navbar() {
                     （含 14 天鑑賞期資金託管與一鏡到底開箱存證規定）。
                   </span>
                 </label>
-                <button
-                  type="button"
-                  disabled={!checkoutAgreed}
-                  onClick={() => {
-                    setIsCartOpen(false);
-                  }}
-                  className="w-full rounded-full bg-[#9A3412] py-3 text-sm font-medium text-white hover:bg-[#7C2D12] disabled:opacity-50 transition-colors cursor-pointer"
-                >
-                  進入 14 天鑑賞期託管結帳（預覽模式）
-                </button>
+                {checkoutAgreed ? (
+                  <Link
+                    href={
+                      cartItems[0]?.artwork_id
+                        ? `/checkout?artworkId=${encodeURIComponent(
+                            cartItems[0].artwork_id
+                          )}`
+                        : "/checkout"
+                    }
+                    onClick={() => setIsCartOpen(false)}
+                    className="block w-full text-center rounded-full bg-[#9A3412] py-3 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors"
+                  >
+                    前往銀行匯款託管結帳（保留 24H）
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full rounded-full bg-[#9A3412] py-3 text-sm font-medium text-white opacity-50 cursor-not-allowed"
+                  >
+                    請先勾選同意條款後前往結帳
+                  </button>
+                )}
               </div>
             )}
           </div>

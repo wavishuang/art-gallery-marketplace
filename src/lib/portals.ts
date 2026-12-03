@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getAllArtworksForStorefront } from "@/lib/artworks";
+import { getOrdersList } from "@/lib/orders";
+import type { OrderDTO } from "@/lib/bank-info";
 import type { ArtworkDTO, ProvenanceDTO } from "@/types/artwork";
 
 export interface DashboardWatchItemDTO {
@@ -55,6 +57,7 @@ export interface DashboardPortalData {
   collectionItems: DashboardCollectionItemDTO[];
   rentalContracts: DashboardRentalContractDTO[];
   availableSwapCandidates: ArtworkDTO[];
+  orders: OrderDTO[];
 }
 
 export interface StudioArtistOption {
@@ -80,7 +83,7 @@ export interface StudioPortalData {
 
 export async function getDashboardPortalData(): Promise<DashboardPortalData> {
   const allArtworks = await getAllArtworksForStorefront();
-  const [watches, contracts, provenanceAll] = await Promise.all([
+  const [watches, contracts, provenanceAll, orders] = await Promise.all([
     prisma.artwork_Watchlists.findMany({
       orderBy: { created_at: "desc" },
     }),
@@ -95,6 +98,7 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
     prisma.provenance_History.findMany({
       orderBy: { event_date: "desc" },
     }),
+    getOrdersList(),
   ]);
   const interestsAll = watches.filter((w) => w.has_expressed_interest);
 
@@ -202,6 +206,7 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
     collectionItems,
     rentalContracts,
     availableSwapCandidates,
+    orders,
   };
 }
 

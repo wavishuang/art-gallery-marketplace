@@ -244,14 +244,22 @@ export function ArtworkDecisionPanel({ artwork }: ArtworkDecisionPanelProps) {
                 </p>
               </div>
 
-              {/* 主要購買按鈕 */}
-              <button
-                type="button"
-                onClick={handleBuyNow}
-                className="w-full rounded-full bg-[#9A3412] py-3.5 px-6 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors shadow-xs cursor-pointer"
-              >
-                立即購買（14天鑑賞期託管）
-              </button>
+              {/* 主要購買按鈕（直接前往銀行匯款結帳＋加入購物袋） */}
+              <div className="space-y-2.5">
+                <Link
+                  href={`/checkout?artworkId=${encodeURIComponent(artwork.artwork_id)}`}
+                  className="block w-full text-center rounded-full bg-[#9A3412] py-3.5 px-6 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors shadow-xs"
+                >
+                  🏦 立即銀行匯款結帳（鎖定保留 24H）
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="w-full rounded-full border border-[#1C1917] bg-white py-2.5 px-6 text-xs font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF9F6] transition-colors cursor-pointer"
+                >
+                  加入典藏購物袋（14 天鑑賞期託管）
+                </button>
+              </div>
 
               {/* 若支援租賃：同步顯示彈性月租與以租代買折抵試算 */}
               {artwork.is_rentable && artwork.monthly_rent_price && (
@@ -330,6 +338,68 @@ export function ArtworkDecisionPanel({ artwork }: ArtworkDecisionPanelProps) {
               >
                 {isWatching ? "♥ 已追蹤價格與動態" : "♡ 追蹤價格與動態"}（
                 {watchCount} 人追蹤）
+              </button>
+            </div>
+          )}
+
+          {/* 狀態 1.5：Reserved（保留中 — 待買家匯款與管理員人工核帳，避免重複下單） */}
+          {artwork.current_status === "Reserved" && (
+            <div className="space-y-4">
+              <div className="rounded-xl bg-amber-50/90 border border-amber-300 p-4 space-y-2">
+                <p className="text-xs font-semibold text-amber-950">
+                  🔒 作品目前保留中（Reserved · 待匯款核帳）
+                </p>
+                <p className="text-xs text-amber-900/90 leading-relaxed">
+                  已有藏家完成銀行匯款託管下單，系統已鎖定此原創孤品避免重複購買。若原買家於 24 小時內未完成匯款或核帳未通過，系統將自動釋出恢復為可購買狀態。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleToggleWatch}
+                disabled={busyWatch}
+                className={`w-full rounded-full border py-3 px-5 text-xs font-medium transition-colors cursor-pointer ${
+                  isWatching
+                    ? "border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]"
+                    : "border-[#1C1917] bg-[#1C1917] text-[#FAF9F6] hover:bg-[#9A3412] hover:border-[#9A3412]"
+                }`}
+              >
+                {isWatching
+                  ? `♥ 已加入釋出候補追蹤（${watchCount} 人追蹤）`
+                  : `🔔 逾時釋出時立即通知我（${watchCount} 人追蹤）`}
+              </button>
+              <Link
+                href="/dashboard?tab=orders"
+                className="block text-center text-xs text-[#9A3412] hover:underline underline-offset-4"
+              >
+                若您是保留買家，請前往「我的訂單」回報匯款帳號後五碼 →
+              </Link>
+            </div>
+          )}
+
+          {/* 狀態 1.8：Sold（已售出 — 核帳通過進入 14 天託管與待出貨流程） */}
+          {artwork.current_status === "Sold" && (
+            <div className="space-y-4">
+              <div className="rounded-xl bg-[#9A3412]/[0.06] border border-[#9A3412]/30 p-4 space-y-2">
+                <p className="text-xs font-semibold text-[#9A3412]">
+                  ✓ 已售出（Sold · 核帳完成進入 14 天託管出貨）
+                </p>
+                <p className="text-xs text-[#57534E] leading-relaxed">
+                  本作品已完成銀行匯款人工核帳與收款確認，目前正進行防撞木箱包裝與專車出貨。墨境畫廊將永久保留本作品數位檔案與流轉履歷。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleToggleWatch}
+                disabled={busyWatch}
+                className={`w-full rounded-full border py-3 px-5 text-xs font-medium transition-colors cursor-pointer ${
+                  isWatching
+                    ? "border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]"
+                    : "border-[#1C1917] bg-white text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF9F6]"
+                }`}
+              >
+                {isWatching
+                  ? `♥ 已追蹤永久檔案（${watchCount} 人追蹤）`
+                  : `🔔 追蹤作品：未來二級轉售時通知我（${watchCount} 人追蹤）`}
               </button>
             </div>
           )}
@@ -492,6 +562,8 @@ export function ArtworkDecisionPanel({ artwork }: ArtworkDecisionPanelProps) {
 
           {/* 其他狀態（Under_Review 等） */}
           {artwork.current_status !== "Available" &&
+            artwork.current_status !== "Reserved" &&
+            artwork.current_status !== "Sold" &&
             artwork.current_status !== "Rented_Out" &&
             artwork.current_status !== "In_Collection" && (
               <div className="space-y-3">
