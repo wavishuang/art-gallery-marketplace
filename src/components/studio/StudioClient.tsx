@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/ImageUploader";
 import { PayoutCalculatorCard } from "@/components/seller/PayoutCalculatorCard";
 import { AiPhotoEnhancer } from "@/components/seller/AiPhotoEnhancer";
-import { AiDetailGenerator } from "@/components/seller/AiDetailGenerator";
+import { StudioPhotoAndDetailsSection } from "@/components/seller/StudioPhotoAndDetailsSection";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import type {
   DescriptionStylesResult,
@@ -150,8 +150,6 @@ export function StudioClient({
 
   const [mainImages, setMainImages] = useState<UploadedImageItem[]>([]);
   const [detailImages, setDetailImages] = useState<UploadedImageItem[]>([]);
-  const [mainUploaderKey, setMainUploaderKey] = useState(1);
-  const [detailUploaderKey, setDetailUploaderKey] = useState(1);
 
   // AI 智慧上架助手狀態
   const [aiDescLoading, setAiDescLoading] = useState(false);
@@ -166,7 +164,6 @@ export function StudioClient({
     "商辦接待大廳",
   ]);
   const [showPhotoEnhancer, setShowPhotoEnhancer] = useState(false);
-  const [showDetailGenerator, setShowDetailGenerator] = useState(false);
 
   const [submittingListing, setSubmittingListing] = useState(false);
   const [listingError, setListingError] = useState<string | null>(null);
@@ -582,128 +579,19 @@ export function StudioClient({
           </div>
 
           {/* ===================================================== */}
-          {/* 一、作品主圖上傳（置於最上方）與 AI 輔助工具列 */}
+          {/* 一、作品主圖上傳（橫幅滿版＋AI 自動判斷修圖與還原＋對話微調）
+                  與其正下方的「AI 自動生成細節特寫（3–5 張＋左右 Slider＋增刪＋對話指定）」 */}
           {/* ===================================================== */}
-          <section className="rounded-2xl border border-[#9A3412]/30 bg-white p-6 space-y-5 shadow-xs">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E7E5E4] pb-4">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#9A3412] px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                    STEP 1 · 優先上傳主圖
-                  </span>
-                  <span className="text-[11px] text-[#78716C]">
-                    上傳後立即解鎖 AI 修圖、建議售價、簡介與細節標籤
-                  </span>
-                </div>
-                <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
-                  一、作品主圖上傳與 AI 智慧輔助工具
-                </h3>
-                <p className="text-xs text-[#57534E]">
-                  先上傳作品主圖即可一鍵進行「透視角度與光源白平衡修圖（嚴格保留原畫筆觸不重繪）」、「AI 建議售價與簡介」及「AI 細節標籤辨識」。
-                </p>
-              </div>
-            </div>
-
-            {/* 主圖與細節圖上傳區（置頂呈現） */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <ImageUploader
-                key={`main-${mainUploaderKey}`}
-                category="artworks/main"
-                multiple={false}
-                maxFiles={1}
-                label="作品主圖上傳（優先上傳以啟動 AI 助手）"
-                initialImages={mainImages}
-                onChange={setMainImages}
-              />
-              <ImageUploader
-                key={`detail-${detailUploaderKey}`}
-                category="artworks/details"
-                multiple={true}
-                maxFiles={6}
-                label="細節 / 背面 / 藝術家簽名照上傳（可由 AI 自動切圖）"
-                initialImages={detailImages}
-                onChange={setDetailImages}
-              />
-            </div>
-
-            {/* AI 輔助功能觸發面板 */}
-            <div className="rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 sm:p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#1C1917]">
-                  ✨ AI 上架輔助工具箱
-                  {mainImages.length > 0 ? (
-                    <span className="ml-2 rounded-full bg-emerald-100 text-emerald-900 px-2.5 py-0.5 text-[10px] font-medium">
-                      ✓ 已偵測主圖，可直接一鍵分析
-                    </span>
-                  ) : (
-                    <span className="ml-2 text-[11px] font-normal text-[#78716C]">
-                      （上傳主圖後效果最精準，亦可先試用估價與文案生成）
-                    </span>
-                  )}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setShowPhotoEnhancer(true)}
-                  className="rounded-xl border border-[#1C1917] bg-white px-3.5 py-2.5 text-left hover:bg-[#1C1917] hover:text-[#FAF9F6] transition-colors cursor-pointer group"
-                >
-                  <span className="block text-xs font-semibold">
-                    ✨ AI 照片修圖
-                  </span>
-                  <span className="block text-[10px] text-[#78716C] group-hover:text-stone-300 mt-0.5">
-                    透視校正＋光源白平衡（不重繪原畫）
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={aiPricingLoading || aiDescLoading}
-                  onClick={handleAiPriceAndDescCombo}
-                  className="rounded-xl border border-[#9A3412] bg-[#9A3412] text-white px-3.5 py-2.5 text-left hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer"
-                >
-                  <span className="block text-xs font-semibold">
-                    {aiPricingLoading || aiDescLoading
-                      ? "✨ AI 分析生成中..."
-                      : "💰 AI 建議售價與簡介"}
-                  </span>
-                  <span className="block text-[10px] text-amber-100/90 mt-0.5">
-                    依尺寸媒材生成定價區間與 3 風格草稿
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowDetailGenerator(true);
-                    void handleAiGenerateDescription();
-                  }}
-                  className="rounded-xl border border-[#9A3412]/40 bg-white px-3.5 py-2.5 text-left text-[#9A3412] hover:bg-[#9A3412]/10 transition-colors cursor-pointer"
-                >
-                  <span className="block text-xs font-semibold">
-                    🔍 AI 細節生成與標籤
-                  </span>
-                  <span className="block text-[10px] text-[#78716C] mt-0.5">
-                    筆觸特寫＋風格流派／主色調／適合空間
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleOpenAiChatRefine}
-                  className="rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-left text-[#1C1917] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors cursor-pointer"
-                >
-                  <span className="block text-xs font-semibold">
-                    💬 線上 AI 助理微調
-                  </span>
-                  <span className="block text-[10px] text-[#78716C] mt-0.5">
-                    開啟右側對話抽屜即時討論標籤與定價
-                  </span>
-                </button>
-              </div>
-            </div>
-          </section>
+          <StudioPhotoAndDetailsSection
+            title={title}
+            medium={medium}
+            mainImages={mainImages}
+            onMainImagesChange={setMainImages}
+            onDetailImagesChange={setDetailImages}
+            onOpenManualEnhancer={() => setShowPhotoEnhancer(true)}
+            onTriggerPricingAndDesc={handleAiPriceAndDescCombo}
+            aiComboLoading={aiPricingLoading || aiDescLoading}
+          />
 
           {/* 二、創作者與作品基本規格 */}
           <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5">
@@ -1313,21 +1201,6 @@ export function StudioClient({
               onClose={() => setShowPhotoEnhancer(false)}
               onApplyEnhanced={(uploaded) => {
                 setMainImages([uploaded]);
-                setMainUploaderKey((k) => k + 1);
-              }}
-            />
-          )}
-
-          {/* AI 自動生成畫作細節圖彈窗 */}
-          {showDetailGenerator && (
-            <AiDetailGenerator
-              sourceImageUrl={mainImages[0]?.url}
-              title={title}
-              medium={medium}
-              onClose={() => setShowDetailGenerator(false)}
-              onAddDetails={(items) => {
-                setDetailImages((prev) => [...prev, ...items]);
-                setDetailUploaderKey((k) => k + 1);
               }}
             />
           )}

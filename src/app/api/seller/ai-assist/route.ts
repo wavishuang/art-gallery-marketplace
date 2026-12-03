@@ -19,6 +19,7 @@ interface AssistRequestBody {
   imageUrl?: string;
   imageBase64?: string;
   imageMimeType?: string;
+  customInstruction?: string;
 }
 
 export interface DescriptionStylesResult {
@@ -425,31 +426,123 @@ async function handleSuggestPricing(
 }
 
 // ======================================================
-// Action 3: detect_detail_crops
+// Action 3: detect_detail_crops（支援自動 4 張特寫＋對話指令自訂特寫）
 // ======================================================
+function inferCustomCropFallback(instruction: string): DetailCropBox {
+  const t = instruction.trim();
+  if (/左上/.test(t)) {
+    return {
+      label: "左上角構圖與留白特寫",
+      description: `依您指示「${t}」聚焦畫面左上角區域與邊緣光影層次。`,
+      x: 0.06,
+      y: 0.06,
+      width: 0.36,
+      height: 0.36,
+    };
+  }
+  if (/右上/.test(t)) {
+    return {
+      label: "右上角光影與細節特寫",
+      description: `依您指示「${t}」鎖定畫面右上方筆觸與留白過渡。`,
+      x: 0.56,
+      y: 0.06,
+      width: 0.36,
+      height: 0.36,
+    };
+  }
+  if (/左下/.test(t)) {
+    return {
+      label: "左下角邊緣與肌理特寫",
+      description: `依您指示「${t}」特寫左下方畫布邊角與顏料層次。`,
+      x: 0.06,
+      y: 0.56,
+      width: 0.36,
+      height: 0.36,
+    };
+  }
+  if (/右下|簽名|落款/.test(t)) {
+    return {
+      label: "右下角簽名落款特寫",
+      description: `依您指示「${t}」精準放大右下方藝術家親筆落款與印記細節。`,
+      x: 0.62,
+      y: 0.64,
+      width: 0.32,
+      height: 0.3,
+    };
+  }
+  if (/邊框|畫框|裝裱|外框/.test(t)) {
+    return {
+      label: "畫框邊角與裝裱工藝特寫",
+      description: `依您指示「${t}」呈現畫作邊緣與裝裱接合細節。`,
+      x: 0.02,
+      y: 0.28,
+      width: 0.32,
+      height: 0.42,
+    };
+  }
+  if (/上方|頂部|天空|山嵐/.test(t)) {
+    return {
+      label: "畫面上方層次與氛圍特寫",
+      description: `依您指示「${t}」聚焦畫面上半部遠景與暈染細節。`,
+      x: 0.3,
+      y: 0.08,
+      width: 0.4,
+      height: 0.34,
+    };
+  }
+  if (/下方|底部|前景/.test(t)) {
+    return {
+      label: "畫面下方前景質感特寫",
+      description: `依您指示「${t}」放大下方前景筆觸與色彩沉澱。`,
+      x: 0.3,
+      y: 0.56,
+      width: 0.4,
+      height: 0.36,
+    };
+  }
+  return {
+    label: "中央核心筆觸厚塗特寫",
+    description: `依您指示「${t}」放大畫面正中央主體筆觸與顏料肌理。`,
+    x: 0.32,
+    y: 0.3,
+    width: 0.36,
+    height: 0.36,
+  };
+}
+
 async function handleDetectDetailCrops(
   body: AssistRequestBody
 ): Promise<DetailCropsResult> {
+  const customInstruction = body.customInstruction?.trim() ?? "";
+
   const defaultCrops: DetailCropBox[] = [
     {
-      label: "局部筆觸肌理",
-      description: "中央偏上主體區域，展現厚塗顏料層次與筆觸方向。",
-      x: 0.24,
-      y: 0.18,
+      label: "局部筆觸厚塗肌理",
+      description: "中央偏上主體區域，展現厚塗顏料堆疊與筆觸方向。",
+      x: 0.22,
+      y: 0.16,
       width: 0.36,
       height: 0.36,
     },
     {
-      label: "色彩層次焦點",
-      description: "中段視覺核心光影交會處，呈現色彩過渡與細膩留白。",
-      x: 0.42,
-      y: 0.38,
-      width: 0.38,
-      height: 0.38,
+      label: "視覺核心色彩焦點",
+      description: "中段主體光影交會處，呈現色彩層次過渡與空間張力。",
+      x: 0.4,
+      y: 0.34,
+      width: 0.36,
+      height: 0.36,
+    },
+    {
+      label: "留白光影與暈染層次",
+      description: "左上至中左區域，捕捉宣紙或畫布紋理與細膩光影。",
+      x: 0.08,
+      y: 0.42,
+      width: 0.34,
+      height: 0.34,
     },
     {
       label: "落款簽名與邊角細節",
-      description: "右下角常見藝術家親筆落款與畫框接合細節區域。",
+      description: "右下角常見藝術家親筆落款、年代標記與邊角裝裱細節。",
       x: 0.62,
       y: 0.64,
       width: 0.32,
@@ -464,6 +557,51 @@ async function handleDetectDetailCrops(
     imageUrl: body.imageUrl,
   });
 
+  if (customInstruction) {
+    const customFallback = inferCustomCropFallback(customInstruction);
+    if (!apiKey || !inlineImg) {
+      return { crops: [customFallback], mode: "fallback" };
+    }
+
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+      const prompt = `你是專業藝術品細節攝影策展人。創作者希望新增一張特定部位的細節特寫，指令為：「${customInstruction}」。
+請觀察這張畫作主圖，回傳 1 個最精準對應創作者需求的標準化裁切座標框（x, y 為 0~1 左上角比例，width, height 為 0.22~0.48，確保 x+width<=1 且 y+height<=1）。
+請嚴格只回傳以下 JSON：
+{
+  "crops": [
+    { "label": "4-10字繁體中文特寫標題", "description": "15-30字繁體中文說明為何裁切此區", "x": 0.3, "y": 0.3, "width": 0.35, "height": 0.35 }
+  ]
+}`;
+      const res = await ai.models.generateContent({
+        model,
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: prompt }, { inlineData: inlineImg }],
+          },
+        ],
+        config: { temperature: 0.3 },
+      });
+      const parsed = extractJsonObject<{ crops?: Partial<DetailCropBox>[] }>(
+        res.text ?? ""
+      );
+      if (parsed?.crops && parsed.crops.length > 0) {
+        return {
+          crops: [clampCropBox(parsed.crops[0], customFallback)],
+          mode: "gemini",
+        };
+      }
+    } catch (err) {
+      console.warn(
+        "[ai-assist custom detail crop] fallback:",
+        err instanceof Error ? err.message : err
+      );
+    }
+    return { crops: [customFallback], mode: "fallback" };
+  }
+
   if (!apiKey || !inlineImg) {
     return { crops: defaultCrops, mode: "fallback" };
   }
@@ -471,18 +609,20 @@ async function handleDetectDetailCrops(
   try {
     const ai = new GoogleGenAI({ apiKey });
     const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
-    const prompt = `你是專業藝術品攝影與細節策展專家。請分析這張畫作主圖，找出 3 個最適合放大特寫展示給藏家的裁切區域：
-1. 局部筆觸肌理（顏料厚度或水墨暈染最具質感處）
-2. 色彩層次焦點（構圖主體或光影張力核心）
-3. 落款簽名細節（若看得到簽名請精準框出，否則框出最具代表性的邊角裝裱／細節處）
+    const prompt = `你是專業藝術品攝影與細節策展專家。請分析這張畫作主圖，找出 4 個最適合放大特寫展示給藏家的裁切區域：
+1. 局部筆觸厚塗肌理（顏料厚度或水墨暈染最具質感處）
+2. 視覺核心色彩焦點（構圖主體或光影張力核心）
+3. 留白光影與暈染層次（畫面細膩過渡與媒材紋理處）
+4. 落款簽名與邊角細節（若看得到簽名請精準框出，否則框出最具代表性的邊角裝裱／細節處）
 
-座標規範：x, y 為左上角相對比例（0 到 1），width, height 為裁切框相對寬高（建議 0.25 到 0.45 之間），確保 x + width <= 1 且 y + height <= 1。
+座標規範：x, y 為左上角相對比例（0 到 1），width, height 為裁切框相對寬高（建議 0.25 到 0.42 之間），確保 x + width <= 1 且 y + height <= 1。
 請嚴格只回傳以下 JSON：
 {
   "crops": [
-    { "label": "局部筆觸肌理", "description": "簡短繁體中文說明", "x": 0.2, "y": 0.2, "width": 0.35, "height": 0.35 },
-    { "label": "色彩層次焦點", "description": "簡短繁體中文說明", "x": 0.45, "y": 0.35, "width": 0.35, "height": 0.35 },
-    { "label": "落款簽名細節", "description": "簡短繁體中文說明", "x": 0.65, "y": 0.68, "width": 0.3, "height": 0.28 }
+    { "label": "局部筆觸厚塗肌理", "description": "簡短繁體中文說明", "x": 0.2, "y": 0.18, "width": 0.35, "height": 0.35 },
+    { "label": "視覺核心色彩焦點", "description": "簡短繁體中文說明", "x": 0.42, "y": 0.34, "width": 0.35, "height": 0.35 },
+    { "label": "留白光影與暈染層次", "description": "簡短繁體中文說明", "x": 0.08, "y": 0.42, "width": 0.34, "height": 0.34 },
+    { "label": "落款簽名與邊角細節", "description": "簡短繁體中文說明", "x": 0.62, "y": 0.64, "width": 0.32, "height": 0.3 }
   ]
 }`;
 
@@ -505,9 +645,13 @@ async function handleDetectDetailCrops(
       return { crops: defaultCrops, mode: "fallback" };
     }
 
+    const count = Math.min(5, Math.max(3, parsed.crops.length));
     return {
-      crops: [0, 1, 2].map((idx) =>
-        clampCropBox(parsed.crops![idx], defaultCrops[idx])
+      crops: Array.from({ length: count }, (_, idx) =>
+        clampCropBox(
+          parsed.crops![idx],
+          defaultCrops[idx] ?? defaultCrops[defaultCrops.length - 1]
+        )
       ),
       mode: "gemini",
     };
