@@ -9,6 +9,7 @@ import {
   CHECKOUT_SHIPPING_OPTIONS,
   type OrderDTO,
 } from "@/lib/bank-info";
+import { getAppEnvConfig } from "@/lib/app-env";
 import {
   formatDimensions,
   formatNTD,
@@ -394,11 +395,19 @@ export function CheckoutClient({
                   </div>
                 </label>
 
-                <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 opacity-65">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#78716C]">
+                <div
+                  className={`rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 ${
+                    getAppEnvConfig().enablePaidPaymentGateway
+                      ? "opacity-95"
+                      : "opacity-65"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#78716C]">
                     <span>💳 線上信用卡／分期刷卡（Stripe / 藍新金流）</span>
-                    <span className="rounded-full border border-[#D6D3D1] px-2 py-0.5 text-[10px]">
-                      金流審查上線中
+                    <span className="rounded-full border border-[#D6D3D1] px-2.5 py-0.5 text-[10px]">
+                      {getAppEnvConfig().enablePaidPaymentGateway
+                        ? `${getAppEnvConfig().label} · 付費金流串接就緒`
+                        : `${getAppEnvConfig().label} · 將於 UAT 付費版開放`}
                     </span>
                   </div>
                 </div>

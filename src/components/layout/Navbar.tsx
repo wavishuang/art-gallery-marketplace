@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { getAppEnvConfig } from "@/lib/app-env";
 import { formatNTD } from "@/types/artwork";
 
 const SECONDARY_LINKS = [
@@ -131,8 +132,19 @@ export function Navbar() {
               墨
             </span>
             <div className="leading-tight">
-              <span className="block font-serif-gallery text-sm sm:text-lg font-semibold tracking-[0.08em] sm:tracking-[0.12em] text-[#1C1917] whitespace-nowrap">
-                墨境畫廊
+              <span className="flex items-center gap-1.5 font-serif-gallery text-sm sm:text-lg font-semibold tracking-[0.08em] sm:tracking-[0.12em] text-[#1C1917] whitespace-nowrap">
+                <span>墨境畫廊</span>
+                {getAppEnvConfig().showStorefrontBadge && (
+                  <span
+                    title={getAppEnvConfig().description}
+                    className={`hidden sm:inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-sans text-[10px] font-semibold tracking-normal ${getAppEnvConfig().lightBadgeClass}`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${getAppEnvConfig().dotClass}`}
+                    />
+                    {getAppEnvConfig().shortLabel}
+                  </span>
+                )}
               </span>
               <span className="hidden sm:block text-[10px] uppercase tracking-[0.26em] text-[#57534E]">
                 MOJING GALLERY
