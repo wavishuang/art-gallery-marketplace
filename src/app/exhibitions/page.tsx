@@ -39,7 +39,7 @@ export default async function ExhibitionsPage() {
               目前尚無公開發佈之精選策展
             </p>
             <p className="text-xs text-[#57534E]">
-              管理員可於 /admin 策展管理頁籤新增線上或虛實整合展覽。
+              策展團隊將於近期發佈全新線上與實體展覽檔期，敬請期待。
             </p>
           </div>
         ) : (

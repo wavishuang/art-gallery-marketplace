@@ -249,7 +249,7 @@ export function Navbar() {
               )}
             </button>
 
-            {/* 會員中心 / Admin 入口 */}
+            {/* 會員中心入口 */}
             <div ref={menuContainerRef} className="relative z-50">
               <button
                 type="button"
@@ -265,8 +265,7 @@ export function Navbar() {
                     : "border-[#E7E5E4] bg-white text-[#1C1917] hover:border-[#1C1917]"
                 }`}
               >
-                <span className="sm:hidden">會員 / 管理</span>
-                <span className="hidden sm:inline">會員中心 / Admin</span>
+                <span>會員中心</span>
                 <svg
                   className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 ${
                     menuOpen ? "rotate-180 text-[#FAF9F6]" : "text-[#57534E]"
@@ -288,7 +287,7 @@ export function Navbar() {
               {menuOpen && (
                 <div
                   role="menu"
-                  aria-label="會員中心與管理後台選單"
+                  aria-label="會員中心選單"
                   className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-[#E7E5E4] bg-white py-2 shadow-2xl z-50 text-xs"
                 >
                   <div className="px-4 py-2 border-b border-[#E7E5E4]">
@@ -320,18 +319,6 @@ export function Navbar() {
                       <span className="block">賣家工作台（藝術家 / 畫廊 / 藏家）</span>
                       <span className="block text-[10px] font-normal text-[#78716C] mt-0.5">
                         雙軌上架精靈 · 裝箱存證 · 版稅收益
-                      </span>
-                    </Link>
-
-                    <Link
-                      href="/admin"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2.5 text-[#9A3412] font-semibold bg-[#FAF9F6]/70 hover:bg-[#FAF9F6] border-t border-[#E7E5E4] mt-1 transition-colors"
-                    >
-                      <span className="block">🛡️ Admin 平台管理員審核台</span>
-                      <span className="block text-[10px] font-normal text-[#78716C] mt-0.5">
-                        防掉包比對 · ROFR 48H · 分潤報表
                       </span>
                     </Link>
                   </div>

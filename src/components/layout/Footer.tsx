@@ -121,11 +121,6 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/admin" className="hover:text-[#9A3412] transition-colors">
-                Admin 審核與核帳中心 (/admin)
-              </Link>
-            </li>
-            <li>
               <Link href="/test-upload" className="hover:text-[#9A3412] transition-colors">
                 Cloudflare R2 圖資上傳中心
               </Link>
