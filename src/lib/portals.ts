@@ -3,6 +3,27 @@ import { getAllArtworksForStorefront } from "@/lib/artworks";
 import { getOrdersList } from "@/lib/orders";
 import type { OrderDTO } from "@/lib/bank-info";
 import type { ArtworkDTO, ProvenanceDTO } from "@/types/artwork";
+import type { Prisma } from "@prisma/client";
+
+type WatchRow = Prisma.Artwork_WatchlistsGetPayload<Record<string, never>>;
+type ProvenanceRow = Prisma.Provenance_HistoryGetPayload<Record<string, never>>;
+type RentalLogRow = Prisma.Rental_Item_LogsGetPayload<Record<string, never>>;
+type RentalContractWithLogs = Prisma.Rental_ContractsGetPayload<{
+  include: {
+    rental_item_logs: true;
+  };
+}>;
+type StudioRentalLogRow = Prisma.Rental_Item_LogsGetPayload<{
+  include: {
+    artwork: {
+      select: {
+        artwork_id: true;
+        title: true;
+        current_owner_id: true;
+      };
+    };
+  };
+}>;
 
 export interface DashboardWatchItemDTO {
   watch_id: string;
@@ -83,7 +104,12 @@ export interface StudioPortalData {
 
 export async function getDashboardPortalData(): Promise<DashboardPortalData> {
   const allArtworks = await getAllArtworksForStorefront();
-  const [watches, contracts, provenanceAll, orders] = await Promise.all([
+  const [watches, contracts, provenanceAll, orders]: [
+    WatchRow[],
+    RentalContractWithLogs[],
+    ProvenanceRow[],
+    OrderDTO[],
+  ] = await Promise.all([
     prisma.artwork_Watchlists.findMany({
       orderBy: { created_at: "desc" },
     }),
@@ -100,7 +126,10 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
     }),
     getOrdersList(),
   ]);
-  const interestsAll = watches.filter((w) => w.has_expressed_interest);
+
+  const interestsAll: WatchRow[] = watches.filter(
+    (w: WatchRow) => w.has_expressed_interest
+  );
 
   const artworkMap = new Map<string, ArtworkDTO>();
   for (const aw of allArtworks) {
@@ -108,7 +137,7 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
   }
 
   const watchItems: DashboardWatchItemDTO[] = watches
-    .map((w) => {
+    .map((w: WatchRow): DashboardWatchItemDTO | null => {
       const artwork = artworkMap.get(w.artwork_id);
       if (!artwork) return null;
       return {
@@ -124,31 +153,36 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
         artwork,
       };
     })
-    .filter((x): x is DashboardWatchItemDTO => x !== null);
+    .filter(
+      (x: DashboardWatchItemDTO | null): x is DashboardWatchItemDTO =>
+        x !== null
+    );
 
   // 藏品庫：包含 In_Collection 與正在審核二次展售的藏家作品
-  const collectionArtworks = allArtworks.filter(
-    (a) =>
+  const collectionArtworks: ArtworkDTO[] = allArtworks.filter(
+    (a: ArtworkDTO) =>
       a.current_status === "In_Collection" ||
       (a.current_status === "Under_Review" &&
         a.activeListing?.listing_type === "Platform_Relist")
   );
 
   const collectionItems: DashboardCollectionItemDTO[] = collectionArtworks.map(
-    (artwork) => ({
+    (artwork: ArtworkDTO): DashboardCollectionItemDTO => ({
       artwork,
       provenance_history: provenanceAll
-        .filter((p) => p.artwork_id === artwork.artwork_id)
-        .map((p) => ({
-          history_id: p.history_id,
-          event_date: p.event_date.toISOString(),
-          event_type: p.event_type,
-          owner_display_label: p.owner_display_label,
-          note: p.note,
-        })),
+        .filter((p: ProvenanceRow) => p.artwork_id === artwork.artwork_id)
+        .map(
+          (p: ProvenanceRow): ProvenanceDTO => ({
+            history_id: p.history_id,
+            event_date: p.event_date.toISOString(),
+            event_type: p.event_type,
+            owner_display_label: p.owner_display_label,
+            note: p.note,
+          })
+        ),
       interestMessages: interestsAll
-        .filter((i) => i.artwork_id === artwork.artwork_id)
-        .map((i) => ({
+        .filter((i: WatchRow) => i.artwork_id === artwork.artwork_id)
+        .map((i: WatchRow) => ({
           user_id: i.user_id,
           message: i.interest_message,
           created_at: i.created_at.toISOString(),
@@ -156,49 +190,54 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
     })
   );
 
-  const rentalContracts: DashboardRentalContractDTO[] = contracts.map((c) => ({
-    contract_id: c.contract_id,
-    renter_user_id: c.renter_user_id,
-    plan_type: c.plan_type,
-    tier_artwork_value_limit: Number(c.tier_artwork_value_limit),
-    start_date: c.start_date.toISOString(),
-    end_date: c.end_date ? c.end_date.toISOString() : null,
-    swap_quota_remaining: c.swap_quota_remaining,
-    deposit_amount: Number(c.deposit_amount),
-    status: c.status,
-    logs: c.rental_item_logs
-      .map((l) => {
-        const artwork = artworkMap.get(l.artwork_id);
-        if (!artwork) return null;
-        return {
-          log_id: l.log_id,
-          contract_id: l.contract_id,
-          artwork_id: l.artwork_id,
-          rent_start_date: l.rent_start_date.toISOString(),
-          expected_return_date: l.expected_return_date
-            ? l.expected_return_date.toISOString()
-            : null,
-          actual_return_date: l.actual_return_date
-            ? l.actual_return_date.toISOString()
-            : null,
-          cumulative_rent_paid: Number(l.cumulative_rent_paid),
-          buyout_credit_rate: Number(l.buyout_credit_rate),
-          rofr_notice_sent_at: l.rofr_notice_sent_at
-            ? l.rofr_notice_sent_at.toISOString()
-            : null,
-          rofr_expires_at: l.rofr_expires_at
-            ? l.rofr_expires_at.toISOString()
-            : null,
-          swap_status: String(l.swap_status),
-          packing_proof_photos: l.packing_proof_photos,
-          artwork,
-        };
-      })
-      .filter((x): x is DashboardRentalLogDTO => x !== null),
-  }));
+  const rentalContracts: DashboardRentalContractDTO[] = contracts.map(
+    (c: RentalContractWithLogs): DashboardRentalContractDTO => ({
+      contract_id: c.contract_id,
+      renter_user_id: c.renter_user_id,
+      plan_type: c.plan_type,
+      tier_artwork_value_limit: Number(c.tier_artwork_value_limit),
+      start_date: c.start_date.toISOString(),
+      end_date: c.end_date ? c.end_date.toISOString() : null,
+      swap_quota_remaining: c.swap_quota_remaining,
+      deposit_amount: Number(c.deposit_amount),
+      status: c.status,
+      logs: c.rental_item_logs
+        .map((l: RentalLogRow): DashboardRentalLogDTO | null => {
+          const artwork = artworkMap.get(l.artwork_id);
+          if (!artwork) return null;
+          return {
+            log_id: l.log_id,
+            contract_id: l.contract_id,
+            artwork_id: l.artwork_id,
+            rent_start_date: l.rent_start_date.toISOString(),
+            expected_return_date: l.expected_return_date
+              ? l.expected_return_date.toISOString()
+              : null,
+            actual_return_date: l.actual_return_date
+              ? l.actual_return_date.toISOString()
+              : null,
+            cumulative_rent_paid: Number(l.cumulative_rent_paid),
+            buyout_credit_rate: Number(l.buyout_credit_rate),
+            rofr_notice_sent_at: l.rofr_notice_sent_at
+              ? l.rofr_notice_sent_at.toISOString()
+              : null,
+            rofr_expires_at: l.rofr_expires_at
+              ? l.rofr_expires_at.toISOString()
+              : null,
+            swap_status: String(l.swap_status),
+            packing_proof_photos: l.packing_proof_photos,
+            artwork,
+          };
+        })
+        .filter(
+          (x: DashboardRentalLogDTO | null): x is DashboardRentalLogDTO =>
+            x !== null
+        ),
+    })
+  );
 
-  const availableSwapCandidates = allArtworks.filter(
-    (a) => a.current_status === "Available" && a.is_rentable
+  const availableSwapCandidates: ArtworkDTO[] = allArtworks.filter(
+    (a: ArtworkDTO) => a.current_status === "Available" && a.is_rentable
   );
 
   return {
@@ -211,7 +250,11 @@ export async function getDashboardPortalData(): Promise<DashboardPortalData> {
 }
 
 export async function getStudioPortalData(): Promise<StudioPortalData> {
-  const [artworks, artists, logs] = await Promise.all([
+  const [artworks, artists, logs]: [
+    ArtworkDTO[],
+    StudioArtistOption[],
+    StudioRentalLogRow[],
+  ] = await Promise.all([
     getAllArtworksForStorefront(),
     prisma.artists_Directory.findMany({
       select: {
@@ -239,7 +282,7 @@ export async function getStudioPortalData(): Promise<StudioPortalData> {
   return {
     artworks,
     artists,
-    rentalLogs: logs.map((l) => ({
+    rentalLogs: logs.map((l: StudioRentalLogRow) => ({
       log_id: l.log_id,
       artwork_id: l.artwork_id,
       artwork_title: l.artwork.title,
