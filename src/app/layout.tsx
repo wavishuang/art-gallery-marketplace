@@ -1,8 +1,10 @@
+import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ArtAdvisorWidget } from "@/components/ai/ArtAdvisorWidget";
 
 export const viewport: Viewport = {
@@ -85,6 +87,9 @@ export default function RootLayout({
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />
+          <Suspense fallback={null}>
+            <MobileBottomNav />
+          </Suspense>
           <ArtAdvisorWidget />
         </StorefrontProvider>
       </body>

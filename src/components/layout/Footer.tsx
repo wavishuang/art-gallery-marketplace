@@ -22,7 +22,7 @@ const PHASE_2_ROADMAP = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#0B3D36] bg-[#0B3D36] text-[#E8E6E1] mt-24">
+    <footer className="border-t border-[#0B3D36] bg-[#0B3D36] text-[#E8E6E1] mt-16 sm:mt-24 pb-16 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
         {/* 品牌識別與核心定位（深墨綠底反白雲白 Logo） */}
         <div className="lg:col-span-4 space-y-4">
