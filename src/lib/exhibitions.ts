@@ -113,9 +113,9 @@ export function buildGoogleMapsUrl(
 function normalizeBrandText(value: string | null): string | null {
   if (!value) return value;
   return value
-    .replace(/墨境畫廊/g, "墨白朱青 ARTINTO ")
-    .replace(/墨境當代藝廊/g, "墨白朱青 ARTINTO 空間藝廊")
-    .replace(/墨境/g, "墨白朱青 ARTINTO")
+    .replace(/\u58a8\u5883\u756b\u5eca/g, "墨白朱青 ARTINTO ")
+    .replace(/\u58a8\u5883\u7576\u4ee3\u85dd\u5eca/g, "墨白朱青 ARTINTO 空間藝廊")
+    .replace(/\u58a8\u5883/g, "墨白朱青 ARTINTO")
     .replace(/\s{2,}/g, " ")
     .trim();
 }

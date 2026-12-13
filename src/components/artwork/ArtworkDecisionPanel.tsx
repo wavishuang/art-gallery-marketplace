@@ -305,15 +305,15 @@ export function ArtworkDecisionPanel({ artwork }: ArtworkDecisionPanelProps) {
             </div>
           )}
 
-          {/* 狀態 1.8：Sold（已售出 — 核帳通過進入 14 天託管與待出貨流程） */}
+          {/* 狀態 1.8：Sold（已售出 — 核帳通過進入 7 天履約託管與待出貨流程） */}
           {artwork.current_status === "Sold" && (
             <div className="space-y-4">
               <div className="rounded-xl bg-[#C63D2F]/[0.06] border border-[#C63D2F]/30 p-4 space-y-2">
                 <p className="text-xs font-semibold text-[#C63D2F]">
-                  ✓ 已售出（Sold · 核帳完成進入 14 天託管出貨）
+                  ✓ 已售出（Sold · 核帳完成進入 7 天履約託管出貨）
                 </p>
                 <p className="text-xs text-[#5C6360] leading-relaxed">
-                  本作品已完成銀行匯款人工核帳與收款確認，目前正進行防撞木箱包裝與專車出貨。墨白朱青 ARTINTO將永久保留本作品數位檔案與流轉履歷。
+                  本作品已完成銀行匯款人工核帳與收款確認，目前正以標準防護包材盒（S/M/L）安排藝術專車出貨。墨白朱青（ARTINTO）將永久保留本作品數位檔案與流轉履歷。
                 </p>
               </div>
               <button

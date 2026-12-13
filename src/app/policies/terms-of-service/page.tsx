@@ -3,9 +3,10 @@ import Link from "next/link";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 
 export const metadata: Metadata = {
-  title: "使用者服務條款 | 墨白朱青｜ARTINTO",
+  title:
+    "使用者服務條款 | 墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery）",
   description:
-    "墨白朱青 ARTINTO雙軌賣家生態與 KYC 實名規範、作品永久數位身分證（Artwork_ID）、14 天資金託管與二級轉售 8% 追續權版稅分潤，以及藝術租賃、以租代買與 48 小時優先買斷（ROFR）條款。",
+    "墨白朱青（ARTINTO）雙軌賣家生態與 KYC 實名規範、作品永久數位身分證（Artwork_ID）、7 天鑑賞期履約託管（Escrow）與二級轉售 8% 追續權版稅分潤條款。",
 };
 
 const SECTIONS = [
@@ -23,7 +24,7 @@ export default function TermsOfServicePage() {
       documentCode="DOC-LEGAL-02 · TERMS OF SERVICE"
       eyebrow="平台服務契約"
       title="使用者服務條款"
-      subtitle="歡迎使用墨白朱青｜ARTINTO（以下稱「本平台」）。當您註冊會員、購買典藏、參與藝術租賃或上架銷售作品時，即視為您已詳閱、瞭解並同意受本條款及相關政策之約束。"
+      subtitle="歡迎使用墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery，以下稱「本平台」）。當您註冊會員、購買典藏、提交空間專案詢價或上架展售作品時，即視為您已詳閱、瞭解並同意受本條款及相關政策之約束。"
       lastUpdated="2026 年 12 月"
       sections={SECTIONS}
       calloutTitle="關鍵商業規則一覽（透明費率與創作者永續生態）"
@@ -177,9 +178,9 @@ export default function TermsOfServicePage() {
         </div>
 
         <p className="text-sm leading-relaxed text-[#5C6360]">
-          本平台所有交易款項均透過合規第三方金流（Stripe／藍新金流／綠界科技）進入{" "}
-          <strong className="text-[#1E1E20]">14 天鑑賞期資金託管機制</strong>
-          。買家簽收作品滿 14 日且無未決退貨或品況爭議時，系統即自動依以下公開費率結構進行分帳結算：
+          墨白朱青（ARTINTO）所有交易款項均透過專案銀行託管帳戶或合規第三方金流進入{" "}
+          <strong className="text-[#0B3D36]">7 天鑑賞期履約託管（Escrow）</strong>
+          。買家簽收作品滿 7 日且無未決退貨或品況爭議時，系統即自動依以下公開費率結構進行分帳結算：
         </p>
 
         <div className="overflow-x-auto -mx-2 px-2">
@@ -232,7 +233,7 @@ export default function TermsOfServicePage() {
         </div>
 
         <p className="text-xs text-[#5C6360] leading-relaxed">
-          ※ 上述比例均以「作品成交未含運費金額」為計算基準；平台服務費已包含金流手續費、數位檔案永久託管、基本行銷曝光及 14 天鑑賞期爭議仲裁服務。二級轉售之{" "}
+          ※ 上述比例均以「作品成交未含運費金額」為計算基準；平台服務費已包含金流手續費、數位檔案永久託管、基本策展曝光及 7 天鑑賞期爭議仲裁服務。二級轉售之{" "}
           <strong className="text-[#C63D2F]">8% 追續權版稅（Resale Royalty，設定彈性區間為 5%～10%）</strong>
           將由系統於結算日自動撥入原創藝術家之 KYC 驗證帳戶。
         </p>

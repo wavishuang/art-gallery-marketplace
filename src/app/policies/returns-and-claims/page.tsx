@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 
 export const metadata: Metadata = {
-  title: "退換貨與理賠政策 | 墨白朱青｜ARTINTO",
+  title:
+    "退換貨與理賠政策 | 墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery）",
   description:
-    "墨白朱青 ARTINTO 14 天鑑賞期退貨責任矩陣、雙向裝箱與一鏡到底開箱錄影存證規定（Video Proof Policy），以及藝術品租賃四級損壞與遺失理賠標準。",
+    "墨白朱青｜空間美學線上藝廊（Artinto）7 天鑑賞期履約託管退貨責任矩陣、雙向裝箱與一鏡到底開箱錄影存證規定（Video Proof Policy），以及藝術品租賃四級損壞與遺失理賠標準。",
 };
 
 const SECTIONS = [
-  { id: "return-matrix", number: "01", title: "買賣 14 天鑑賞期與退貨責任矩陣" },
+  { id: "return-matrix", number: "01", title: "買賣 7 天鑑賞期與退貨責任矩陣" },
   { id: "video-proof", number: "02", title: "強制雙向裝箱與開箱錄影存證規定" },
   { id: "rental-tiers", number: "03", title: "租賃期間四級損壞與遺失理賠標準" },
   { id: "claim-process", number: "04", title: "爭議仲裁流程與退款時效" },
@@ -22,16 +23,16 @@ export default function ReturnsAndClaimsPage() {
       documentCode="DOC-LEGAL-01 · RETURNS & CLAIMS"
       eyebrow="退換貨與理賠保障"
       title="退換貨與理賠政策"
-      subtitle="為保障高單價原創藝術品於買賣典藏、二級轉售與藝術租賃期間之雙方權益，本政策明定 14 天鑑賞期資金託管退貨矩陣、強制雙向開箱存證機制及租賃四級損壞保險理賠標準。"
+      subtitle="為保障原創藝術品於空間典藏、二級轉售與藝術租賃期間之雙方權益，墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery）明定 7 天鑑賞期履約託管（Escrow）退貨責任矩陣、強制雙向開箱存證機制及租賃四級損壞保險理賠標準。"
       lastUpdated="2026 年 12 月"
       sections={SECTIONS}
-      calloutTitle="核心保障摘要（高單價藝術品金流託管與開箱存證）"
+      calloutTitle="核心保障摘要（7 天鑑賞期履約託管與開箱存證）"
       calloutBody={
         <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
           <li>
-            所有買斷與二級轉售交易均採{" "}
-            <strong className="text-[#1E1E20]">14 天鑑賞期資金託管（Escrow）</strong>
-            ，買家確認收貨無誤且屆滿 14 日後，平台始將款項撥付予賣家。
+            所有原創買斷與二級轉售交易均採{" "}
+            <strong className="text-[#0B3D36]">7 天鑑賞期履約託管（Escrow）</strong>
+            ，買家確認收貨無誤且屆滿 7 日後，平台始將款項撥付予賣家。
           </li>
           <li>
             為杜絕運送損壞與掉包爭議，賣家出貨前須上傳防護包裝照，買家簽收後須於拆封時錄製{" "}
@@ -39,33 +40,40 @@ export default function ReturnsAndClaimsPage() {
             ；無開箱錄影恕不受理運送途中損壞之保險理賠申請。
           </li>
           <li>
-            藝術租賃方案均內含基礎「展示意外險」與「失竊險」保障，自然耗損免責（NT$ 0）。
+            如有鑑賞期退換貨或開箱存證需求，請聯繫專屬客服信箱{" "}
+            <a
+              href="mailto:concierge@artinto.art"
+              className="font-mono font-semibold text-[#C63D2F] underline underline-offset-2"
+            >
+              concierge@artinto.art
+            </a>
+            。
           </li>
         </ul>
       }
     >
-      {/* 第一章：買賣 14 天鑑賞期與退貨責任矩陣 */}
+      {/* 第一章：買賣 7 天鑑賞期與退貨責任矩陣 */}
       <section
         id="return-matrix"
         className="scroll-mt-28 rounded-2xl border border-[#DDDAD3] bg-white p-6 sm:p-8 space-y-5"
       >
         <div className="border-b border-[#DDDAD3] pb-4">
           <span className="font-mono text-xs text-[#C63D2F]">SECTION 01</span>
-          <h2 className="font-serif-gallery text-xl sm:text-2xl font-semibold text-[#1E1E20] mt-1">
-            買賣 14 天鑑賞期與退貨責任矩陣
+          <h2 className="font-serif-gallery text-xl sm:text-2xl font-semibold text-[#0B3D36] mt-1">
+            買賣 7 天鑑賞期與退貨責任矩陣
           </h2>
         </div>
 
         <p className="text-sm leading-relaxed text-[#5C6360]">
-          凡透過墨白朱青 ARTINTO（以下稱「本平台」）完成之一級直售及二級藏家轉售買斷交易，買家自藝術專車或指定物流簽收次日起算{" "}
-          <strong className="text-[#1E1E20]">14 個日曆天</strong>{" "}
-          內享有鑑賞期保障。依退貨與爭議事由不同，運費、運輸險與退款責任歸屬如下表所示：
+          凡透過墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery，以下稱「本平台」）完成之一級直售及二級藏家轉售買斷交易，買家自藝術專車或指定物流簽收次日起算{" "}
+          <strong className="text-[#0B3D36]">7 個日曆天</strong>{" "}
+          內享有符合台灣《消費者保護法》規範之鑑賞期履約託管保障。依退貨與爭議事由不同，運費、運輸險與退款責任歸屬如下表所示：
         </p>
 
         <div className="overflow-x-auto -mx-2 px-2">
           <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b-2 border-[#0B3D36] bg-[#F7F5EF] text-[#1E1E20]">
+              <tr className="border-b-2 border-[#0B3D36] bg-[#F7F5EF] text-[#0B3D36]">
                 <th className="py-3 px-3.5 font-semibold w-[22%]">退貨／爭議情境</th>
                 <th className="py-3 px-3.5 font-semibold w-[22%]">適用條件與認定標準</th>
                 <th className="py-3 px-3.5 font-semibold w-[24%]">運費與運輸險負擔</th>
@@ -75,10 +83,10 @@ export default function ReturnsAndClaimsPage() {
             <tbody className="divide-y divide-[#DDDAD3] text-[#5C6360]">
               <tr className="align-top">
                 <td className="py-4 px-3.5 font-semibold text-[#1E1E20]">
-                  1. 簽收後 14 日內無理由退貨
+                  1. 簽收後 7 日內無理由退貨
                 </td>
                 <td className="py-4 px-3.5 leading-relaxed">
-                  個人風格偏好、居家尺寸或光線不符等非作品瑕疵因素，於簽收後 14 日內於個人中心提出申請。
+                  個人風格偏好、居家尺寸或光線不符等非作品瑕疵因素，於簽收後 7 日內於個人中心提出申請。
                 </td>
                 <td className="py-4 px-3.5 leading-relaxed">
                   <strong className="text-[#1E1E20]">買家負擔</strong>

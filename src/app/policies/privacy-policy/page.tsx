@@ -3,9 +3,10 @@ import Link from "next/link";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 
 export const metadata: Metadata = {
-  title: "隱私權與資料保護政策 | 墨白朱青｜ARTINTO",
+  title:
+    "隱私權與資料保護政策 | 墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery）",
   description:
-    "墨白朱青 ARTINTO個人資料蒐集與 PCI-DSS 金流安全、賣家 KYC 加密保護、藏家流轉履歷匿名化機制、AI 藝術顧問與 Cloudflare R2 圖片儲存規範，以及 Cookie 與資料當事人權利。",
+    "墨白朱青｜空間美學線上藝廊（Artinto）個人資料蒐集與 PCI-DSS 金流安全、賣家 KYC 加密保護、藏家流轉履歷匿名化機制、AI 藝術顧問與 Cloudflare R2 圖片儲存規範。",
 };
 
 const SECTIONS = [
@@ -22,7 +23,7 @@ export default function PrivacyPolicyPage() {
       documentCode="DOC-LEGAL-03 · PRIVACY & DATA PROTECTION"
       eyebrow="隱私權與資安合規"
       title="隱私權與資料保護政策"
-      subtitle="墨白朱青｜ARTINTO 高度重視藝術家、藏家與企業租戶之個人隱私與資產機密。本政策詳述我們如何蒐集、加密儲存、去識別化呈現與保護您的個人資料、金流交易資訊及上傳圖片。"
+      subtitle="墨白朱青｜空間美學線上藝廊（Artinto｜Online Spatial Art Gallery）高度重視藝術家、藏家與空間設計夥伴之個人隱私與資產機密。本政策詳述我們如何蒐集、加密儲存、去識別化呈現與保護您的個人資料、金流交易資訊及上傳圖片。"
       lastUpdated="2026 年 12 月"
       sections={SECTIONS}
       calloutTitle="隱私保護核心承諾"
@@ -74,7 +75,7 @@ export default function PrivacyPolicyPage() {
               2. PCI-DSS 第三方金流託管扣款
             </h3>
             <p className="text-[#5C6360] leading-relaxed">
-              線上刷卡買斷、14 天鑑賞期資金託管、月租自動扣款與租賃保證金預授權，均透過符合{" "}
+              銀行匯款託管、線上刷卡買斷、7 天鑑賞期履約託管（Escrow）與專案款項處理，均透過符合{" "}
               <strong className="text-[#1E1E20]">PCI-DSS 國際支付卡產業資料安全標準</strong>{" "}
               之合作金流機構（Stripe、藍新金流 NewebPay、綠界科技 ECPay）加密代幣化（Tokenization）處理，本平台伺服器{" "}
               <strong className="text-[#C63D2F]">絕不儲存您的完整卡號與安全碼</strong>。
@@ -222,10 +223,10 @@ export default function PrivacyPolicyPage() {
             <strong className="text-[#1E1E20]">法定保留例外說明與聯繫窗口：</strong>
             當您申請刪除帳號時，我們將於完成身分核對後 15 個工作日內移除您的可識別個人資料；惟依中華民國《商業會計法》、《稅捐稽徵法》與洗錢防制規定須法定保存之交易帳務憑證（保存 5–10 年），以及已完成完全去識別化處理之公開作品流轉履歷紀錄（<code className="font-mono">Provenance_History</code>），不在此限。如需行使資料權利，請來信{" "}
             <a
-              href="mailto:support@ARTINTO-gallery.example"
+              href="mailto:concierge@artinto.art"
               className="text-[#C63D2F] font-medium underline underline-offset-4"
             >
-              support@ARTINTO-gallery.example
+              concierge@artinto.art
             </a>{" "}
             或透過{" "}
             <Link

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "銀行匯款託管結帳 | 墨白朱青｜ARTINTO",
   description:
-    "墨白朱青 ARTINTO 14 天鑑賞期資金託管結帳：支援銀行匯款（人工核帳託管），下單即為您專屬保留原創孤品 24 小時。",
+    "墨白朱青｜ARTINTO 7 天鑑賞期履約託管（Escrow）結帳：支援銀行匯款（人工核帳託管），下單即為您專屬保留原創孤品 24 小時。",
 };
 
 interface CheckoutPageProps {

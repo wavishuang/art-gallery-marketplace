@@ -157,7 +157,7 @@ export function PayoutCalculatorCard({
       )}
 
       <p className="text-[11px] text-[#5C6360] leading-relaxed">
-        * 款項採 14 天鑑賞期資金託管（Escrow）機制，買家安全簽收且滿 14 天鑑賞期無異議後，系統將於 2 個營業日內自動撥款至您已通過 KYC 實名認證的收款帳戶。
+        * 款項採 7 天鑑賞期履約託管（Escrow）機制，買家安全簽收且滿 7 天鑑賞期無異議後，系統將於 2 個營業日內自動撥款至您已通過 KYC 實名認證的收款帳戶。
       </p>
     </div>
   );

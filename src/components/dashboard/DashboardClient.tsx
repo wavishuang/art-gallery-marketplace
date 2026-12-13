@@ -91,7 +91,7 @@ const DEMO_ORDERS = [
     imageUrl:
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900",
     amount: 118000,
-    stage: 3, // 1:託管中, 2:已出貨, 3:14天鑑賞期倒數
+    stage: 3, // 1:託管中, 2:已出貨, 3:7 天鑑賞期倒數
     escrowDaysRemaining: 9,
     carrier: "墨白朱青專車藝術物流 · 單號 TW-ART-883421",
   },
@@ -378,7 +378,7 @@ export function DashboardClient({
             買家／藏家整合個人中心
           </h1>
           <p className="text-xs sm:text-sm text-[#5C6360]">
-            一站管理畫作需求追蹤池、已買斷私人藏品與一鍵再次展售、租賃換畫空間及 14 天鑑賞期開箱存證。
+            一站管理畫作需求追蹤池、已買斷私人藏品與一鍵再次展售、租賃換畫空間及 7 天鑑賞期開箱存證。
           </p>
         </div>
 
@@ -957,7 +957,7 @@ export function DashboardClient({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h2 className="font-serif-gallery text-xl font-semibold text-[#1E1E20]">
-                我的訂單：銀行匯款回報與 14 天鑑賞期託管
+                我的訂單：銀行匯款回報與 7 天鑑賞期履約託管（Escrow）
               </h2>
               <p className="text-xs text-[#5C6360] mt-1">
                 銀行匯款訂單請於 24 小時內完成轉帳並回報「匯款帳號後五碼」；管理員核帳通過後即轉為已售出並啟動防撞木箱託管出貨。
@@ -1068,7 +1068,7 @@ export function DashboardClient({
                       }}
                     />
 
-                    {/* 核帳通過 (paid) 後顯示 14 天託管出貨與開箱存證上傳 */}
+                    {/* 核帳通過 (paid) 後顯示 7 天履約託管出貨與開箱存證上傳 */}
                     {order.status === "paid" && (
                       <div className="pt-2 border-t border-[#DDDAD3]">
                         <ImageUploader
@@ -1077,7 +1077,7 @@ export function DashboardClient({
                           multiple={true}
                           maxFiles={4}
                           label="一鏡到底開箱存證影片／照片上傳"
-                          helperText="收到作品拆封時請錄製開箱存證，確保 14 天鑑賞期資金託管與全額運輸險權益。"
+                          helperText="收到作品拆封時請錄製開箱存證，確保 7 天鑑賞期履約託管（Escrow）與全額運輸險權益。"
                           initialImages={uploadedProofs}
                           onChange={(imgs) =>
                             setUnboxingPhotosByOrder((prev) => ({
@@ -1096,7 +1096,7 @@ export function DashboardClient({
 
           <div className="space-y-6 pt-4 border-t border-[#DDDAD3]">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5C6360]">
-              歷史鑑賞期示範訂單（14 天託管開箱存證範例）
+              歷史鑑賞期示範訂單（7 天履約託管開箱存證範例）
             </h3>
             {DEMO_ORDERS.map((order) => {
               const isReturned = returnedOrderIds.includes(order.orderId);
@@ -1144,14 +1144,14 @@ export function DashboardClient({
                     </div>
                   </div>
 
-                  {/* 三階段進度條：託管中 -> 已出貨 -> 14 天鑑賞期倒數 */}
+                  {/* 三階段進度條：託管中 -> 已出貨 -> 7 天鑑賞期倒數 */}
                   <div className="grid grid-cols-3 gap-3 text-xs">
                     {[
                       { step: 1, title: "1. 資金託管中", desc: "Escrow 安全鎖定" },
                       { step: 2, title: "2. 藝術專車已出貨", desc: order.carrier },
                       {
                         step: 3,
-                        title: `3. 14 天鑑賞期倒數`,
+                        title: `3. 7 天鑑賞期倒數`,
                         desc:
                           order.stage >= 3
                             ? `剩餘 ${order.escrowDaysRemaining} 天確認撥款`
@@ -1187,7 +1187,7 @@ export function DashboardClient({
                       multiple={true}
                       maxFiles={4}
                       label="一鏡到底開箱存證影片／照片上傳"
-                      helperText="請拍攝未拆封木箱外觀、拆封過程與作品正反面細節，作為 14 天鑑賞期與全額運輸險存證。"
+                      helperText="請拍攝未拆封木箱外觀、拆封過程與作品正反面細節，作為 7 天鑑賞期與全額運輸險存證。"
                       checklist={[
                         "未拆封木箱與外箱封條外觀",
                         "一鏡到底拆封與作品正反面細節",
@@ -1564,13 +1564,13 @@ export function DashboardClient({
       )}
 
       {/* ===================================================== */}
-      {/* 彈窗 D：14 天鑑賞期退貨申請 */}
+      {/* 彈窗 D：7 天鑑賞期退貨申請 */}
       {/* ===================================================== */}
       {returnOrderId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
           <div className="w-full max-w-md rounded-2xl border border-[#DDDAD3] bg-white p-6 shadow-2xl space-y-4">
             <h3 className="font-serif-gallery text-lg font-semibold text-[#1E1E20]">
-              申請 14 天鑑賞期退貨 ({returnOrderId})
+              申請 7 天鑑賞期退貨 ({returnOrderId})
             </h3>
             <p className="text-xs text-[#5C6360]">
               平台將暫停託管撥款並通知專業藝術專車到府收件。請選擇退貨原因：
@@ -1599,7 +1599,7 @@ export function DashboardClient({
                 onClick={() => {
                   setReturnedOrderIds((prev) => [...prev, returnOrderId]);
                   setToast(
-                    `已送出訂單 ${returnOrderId} 之 14 天鑑賞期退貨申請（原因：${returnReason}），託管款項已凍結保障。`
+                    `已送出訂單 ${returnOrderId} 之 7 天鑑賞期退貨申請（原因：${returnReason}），託管款項已凍結保障。`
                   );
                   setReturnOrderId(null);
                 }}

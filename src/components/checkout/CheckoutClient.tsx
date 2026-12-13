@@ -158,7 +158,7 @@ export function CheckoutClient({
           ESCROW CHECKOUT · BANK TRANSFER RECONCILIATION
         </p>
         <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20]">
-          典藏作品結帳與 14 天鑑賞期託管
+          典藏作品結帳與 7 天鑑賞期履約託管（Escrow）
         </h1>
         <p className="text-xs sm:text-sm text-[#5C6360]">
           送出訂單後系統將即時鎖定該件原創孤品為「保留中（Reserved）」24 小時，確保不會被重複下單。
@@ -451,7 +451,7 @@ export function CheckoutClient({
                 </p>
                 <p>1. 送出訂單 → 畫作鎖定為「保留中 (Reserved)」24 小時。</p>
                 <p>2. 完成轉帳並回報「匯款帳號後五碼」→ 進入人工核帳。</p>
-                <p>3. 管理員確認收款 → 畫作標記為已售出，啟動 14 天鑑賞期託管出貨。</p>
+                <p>3. 管理員確認收款 → 畫作標記為已售出，啟動 7 天鑑賞期履約託管（Escrow）與標準防護出貨。</p>
               </div>
 
               <label className="flex items-start gap-2.5 text-xs text-[#5C6360] cursor-pointer">

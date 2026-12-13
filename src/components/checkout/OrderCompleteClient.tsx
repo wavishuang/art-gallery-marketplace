@@ -39,7 +39,7 @@ export function OrderCompleteClient({
             : order.status === "verifying"
             ? "已收到您的匯款後五碼，待管理員人工核帳"
             : order.status === "paid"
-            ? "收款核帳通過！進入 14 天鑑賞期託管與出貨"
+            ? "收款核帳通過！進入 7 天鑑賞期履約託管（Escrow）與出貨"
             : "此訂單已取消，畫作已釋出"}
         </h1>
 

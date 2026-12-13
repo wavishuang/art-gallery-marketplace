@@ -22,7 +22,7 @@ export default function ContactPage() {
       documentCode="DOC-SERVICE-04 · CONTACT & ADVISORY"
       eyebrow="藝術顧問與客服中心"
       title="聯絡我們與藝術顧問預約"
-      subtitle="無論您需要 14 天鑑賞期開箱存證協助、企業空間年度換畫提案、藝術家與畫廊入駐洽談，或希望預約台北私人展間親臨鑑賞真跡，請透過以下分流表單或專屬信箱與我們聯繫。"
+      subtitle="無論您需要 7 天鑑賞期履約託管與開箱存證協助、企業與住宅空間軟裝選畫專案、藝術家風格委託洽談，或希望預約台北私人展間親臨鑑賞原創作品，請透過以下分流表單或專屬信箱與我們聯繫。"
       lastUpdated="2026 年 12 月"
       sections={SECTIONS}
       calloutTitle="服務時效承諾（SLA）與急件指引"
@@ -76,7 +76,7 @@ export default function ContactPage() {
                 訂單、開箱存證與理賠專窗
               </h3>
               <p className="text-xs text-[#5C6360] leading-relaxed">
-                處理 14 天鑑賞期退貨、開箱錄影存證審核、藝術物流排程、金流託管釋放與個資權利申請。
+                處理 7 天鑑賞期履約託管退換貨、開箱錄影存證審核、藝術物流排程、金流託管釋放與個資權利申請。
               </p>
             </div>
             <div className="pt-3 border-t border-[#DDDAD3] space-y-1 text-xs">
@@ -131,12 +131,12 @@ export default function ContactPage() {
             </div>
             <div className="pt-3 border-t border-[#DDDAD3] space-y-1 text-xs">
               <a
-                href="mailto:concierge@artinto.art"
+                href="mailto:curatorial@artinto.art"
                 className="block font-mono font-semibold text-[#0B3D36] hover:text-[#C63D2F] hover:underline break-all"
               >
-                concierge@artinto.art
+                curatorial@artinto.art
               </a>
-              <p className="text-[#5C6360]">受理中：2027 春夏策展檔期與風格委託</p>
+              <p className="text-[#5C6360]">受理中：2027 春夏策展檔期與藝術家風格委託</p>
             </div>
           </div>
         </div>

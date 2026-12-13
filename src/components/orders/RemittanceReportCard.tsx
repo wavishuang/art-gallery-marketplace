@@ -329,7 +329,7 @@ export function RemittanceReportCard({
             {order.remittance_note ? ` · 備註：${order.remittance_note}` : ""}
           </p>
           <p className="text-[11px] text-sky-800">
-            畫作已持續為您鎖定保留中，管理員於後台核對銀行入帳並確認收款後，畫作即轉為您的正式典藏並啟動 14 天鑑賞期託管與出貨排程。
+            畫作已持續為您鎖定保留中，管理員於後台核對銀行入帳並確認收款後，畫作即轉為您的正式典藏並啟動 7 天鑑賞期履約託管（Escrow）與出貨排程。
           </p>
         </div>
       )}
