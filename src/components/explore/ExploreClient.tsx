@@ -347,17 +347,17 @@ export function ExploreClient({
         )}
 
         {/* 頁首策展說明與排序列 */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E7E5E4]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DDDAD3]">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C63D2F] font-medium">
               MULTI-DIMENSIONAL DISCOVERY
             </p>
-            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1">
+            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20] mt-1">
               探索亞洲當代作品與典藏檔案
             </h1>
-            <p className="text-xs sm:text-sm text-[#57534E] mt-1">
+            <p className="text-xs sm:text-sm text-[#5C6360] mt-1">
               共篩選出{" "}
-              <strong className="font-semibold text-[#1C1917]">
+              <strong className="font-semibold text-[#1E1E20]">
                 {filteredArtworks.length}
               </strong>{" "}
               件作品（全館建檔 {artworks.length} 件）
@@ -368,7 +368,7 @@ export function ExploreClient({
             <button
               type="button"
               onClick={() => setIsAiDrawerOpen(true)}
-              className="rounded-full border border-[#9A3412]/35 bg-[#9A3412]/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+              className="rounded-full border border-[#C63D2F]/35 bg-[#C63D2F]/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
             >
               ✨ AI 線上協助 / 尋找畫作
             </button>
@@ -376,19 +376,19 @@ export function ExploreClient({
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="rounded-full border border-[#E7E5E4] bg-white px-3.5 py-1.5 text-xs text-[#9A3412] hover:border-[#9A3412] transition-colors cursor-pointer"
+                className="rounded-full border border-[#DDDAD3] bg-white px-3.5 py-1.5 text-xs text-[#C63D2F] hover:border-[#C63D2F] transition-colors cursor-pointer"
               >
                 重設篩選 ({activeFilterCount + (aiRecommendation ? 1 : 0)})
               </button>
             )}
-          <label className="flex items-center gap-2 text-xs text-[#57534E]">
+          <label className="flex items-center gap-2 text-xs text-[#5C6360]">
             <span>排序：</span>
             <select
               value={sortBy}
               onChange={(e) =>
                 setSortBy(e.target.value as typeof sortBy)
               }
-              className="rounded-full border border-[#E7E5E4] bg-white px-3.5 py-1.5 text-xs text-[#1C1917] focus:border-[#1C1917] focus:outline-none"
+              className="rounded-full border border-[#DDDAD3] bg-white px-3.5 py-1.5 text-xs text-[#1E1E20] focus:border-[#0B3D36] focus:outline-none"
             >
               <option value="curated">策展人推薦</option>
               <option value="popular">人氣追蹤最高</option>
@@ -403,12 +403,12 @@ export function ExploreClient({
       {/* Saatchi Art 雙欄探索架構 */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* 左側結構化篩選面板 */}
-        <aside className="lg:col-span-3 space-y-6 bg-white border border-[#E7E5E4] rounded-2xl p-5 lg:sticky lg:top-32">
+        <aside className="lg:col-span-3 space-y-6 bg-white border border-[#DDDAD3] rounded-2xl p-5 lg:sticky lg:top-32">
           {/* 關鍵字快篩 */}
           <div className="space-y-2">
             <label
               htmlFor="explore-search"
-              className="block text-xs font-semibold text-[#1C1917] tracking-wide"
+              className="block text-xs font-semibold text-[#1E1E20] tracking-wide"
             >
               關鍵字快篩
             </label>
@@ -418,13 +418,13 @@ export function ExploreClient({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="作品名、藝術家、佚名、媒材..."
-              className="w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#1E1E20] placeholder:text-[#A8A29E] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
             />
           </div>
 
           {/* 1. 交易與典藏狀態 */}
-          <div className="pt-4 border-t border-[#E7E5E4] space-y-2.5">
-            <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide">
+          <div className="pt-4 border-t border-[#DDDAD3] space-y-2.5">
+            <h2 className="text-xs font-semibold text-[#1E1E20] tracking-wide">
               交易與典藏狀態
             </h2>
             <label className="flex items-center gap-2.5 text-xs text-[#44403C] cursor-pointer">
@@ -435,7 +435,7 @@ export function ExploreClient({
                   setOnlyAvailable(e.target.checked);
                   if (e.target.checked) setOnlyInCollection(false);
                 }}
-                className="accent-[#9A3412] rounded"
+                className="accent-[#C63D2F] rounded"
               />
               <span>可購買 (Available)</span>
             </label>
@@ -444,7 +444,7 @@ export function ExploreClient({
                 type="checkbox"
                 checked={onlyRentable}
                 onChange={(e) => setOnlyRentable(e.target.checked)}
-                className="accent-[#9A3412] rounded"
+                className="accent-[#C63D2F] rounded"
               />
               <span>可租賃 (月租 / 年租換畫)</span>
             </label>
@@ -456,7 +456,7 @@ export function ExploreClient({
                   setIncludeInCollection(e.target.checked);
                   if (!e.target.checked) setOnlyInCollection(false);
                 }}
-                className="accent-[#9A3412] rounded"
+                className="accent-[#C63D2F] rounded"
               />
               <span>包含私人收藏中 (In_Collection)</span>
             </label>
@@ -465,15 +465,15 @@ export function ExploreClient({
                 type="checkbox"
                 checked={onlyWatchlist}
                 onChange={(e) => setOnlyWatchlist(e.target.checked)}
-                className="accent-[#9A3412] rounded"
+                className="accent-[#C63D2F] rounded"
               />
               <span>♡ 僅顯示我的追蹤清單 ({watchlistIds.length})</span>
             </label>
           </div>
 
           {/* 2. 作品來源身分徽章 */}
-          <div className="pt-4 border-t border-[#E7E5E4] space-y-2.5">
-            <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide">
+          <div className="pt-4 border-t border-[#DDDAD3] space-y-2.5">
+            <h2 className="text-xs font-semibold text-[#1E1E20] tracking-wide">
               作品來源身分徽章
             </h2>
             {[
@@ -491,7 +491,7 @@ export function ExploreClient({
                   onChange={() =>
                     toggleItem(selectedSources, src.id, setSelectedSources)
                   }
-                  className="accent-[#9A3412] rounded"
+                  className="accent-[#C63D2F] rounded"
                 />
                 <span>{src.label}</span>
               </label>
@@ -501,23 +501,23 @@ export function ExploreClient({
                 type="checkbox"
                 checked={onlyWithCoa}
                 onChange={(e) => setOnlyWithCoa(e.target.checked)}
-                className="accent-[#9A3412] rounded"
+                className="accent-[#C63D2F] rounded"
               />
               <span>附真品保證書 (With COA)</span>
             </label>
           </div>
 
           {/* 3. 東方主色調色票選擇器 */}
-          <div className="pt-4 border-t border-[#E7E5E4] space-y-3">
+          <div className="pt-4 border-t border-[#DDDAD3] space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide">
+              <h2 className="text-xs font-semibold text-[#1E1E20] tracking-wide">
                 東方主色調
               </h2>
               {selectedColor && (
                 <button
                   type="button"
                   onClick={() => setSelectedColor(null)}
-                  className="text-[11px] text-[#9A3412] hover:underline cursor-pointer"
+                  className="text-[11px] text-[#C63D2F] hover:underline cursor-pointer"
                 >
                   清除色票
                 </button>
@@ -535,8 +535,8 @@ export function ExploreClient({
                     }
                     className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] transition-all cursor-pointer ${
                       active
-                        ? "border-[#9A3412] bg-[#9A3412]/5 text-[#9A3412] font-medium"
-                        : "border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] hover:border-[#1C1917]/40"
+                        ? "border-[#C63D2F] bg-[#C63D2F]/5 text-[#C63D2F] font-medium"
+                        : "border-[#DDDAD3] bg-[#F7F5EF] text-[#5C6360] hover:border-[#0B3D36]/40"
                     }`}
                   >
                     <span
@@ -551,8 +551,8 @@ export function ExploreClient({
           </div>
 
           {/* 4. 媒材 */}
-          <div className="pt-4 border-t border-[#E7E5E4] space-y-2.5">
-            <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide">
+          <div className="pt-4 border-t border-[#DDDAD3] space-y-2.5">
+            <h2 className="text-xs font-semibold text-[#1E1E20] tracking-wide">
               媒材分類
             </h2>
             <div className="flex flex-wrap gap-1.5">
@@ -567,8 +567,8 @@ export function ExploreClient({
                     }
                     className={`rounded-full px-3 py-1 text-[11px] border transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#1C1917] text-white border-[#1C1917]"
-                        : "bg-[#FAF9F6] text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]"
+                        ? "bg-[#0B3D36] text-white border-[#0B3D36]"
+                        : "bg-[#F7F5EF] text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36]"
                     }`}
                   >
                     {m}
@@ -579,8 +579,8 @@ export function ExploreClient({
           </div>
 
           {/* 5. 尺寸區間與方向 */}
-          <div className="pt-4 border-t border-[#E7E5E4] space-y-3">
-            <h2 className="text-xs font-semibold text-[#1C1917] tracking-wide">
+          <div className="pt-4 border-t border-[#DDDAD3] space-y-3">
+            <h2 className="text-xs font-semibold text-[#1E1E20] tracking-wide">
               尺寸區間
             </h2>
             <div className="grid grid-cols-3 gap-1.5">
@@ -595,14 +595,14 @@ export function ExploreClient({
                     }
                     className={`rounded-lg border px-2 py-2 text-center transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#1C1917] text-white border-[#1C1917]"
-                        : "bg-[#FAF9F6] text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]"
+                        ? "bg-[#0B3D36] text-white border-[#0B3D36]"
+                        : "bg-[#F7F5EF] text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36]"
                     }`}
                   >
                     <span className="block text-xs font-medium">{sz.label}</span>
                     <span
                       className={`block text-[10px] mt-0.5 ${
-                        active ? "text-stone-300" : "text-[#78716C]"
+                        active ? "text-stone-300" : "text-[#5C6360]"
                       }`}
                     >
                       {sz.desc}
@@ -612,7 +612,7 @@ export function ExploreClient({
               })}
             </div>
 
-            <h3 className="text-xs font-semibold text-[#1C1917] tracking-wide pt-1">
+            <h3 className="text-xs font-semibold text-[#1E1E20] tracking-wide pt-1">
               作品方向
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -631,8 +631,8 @@ export function ExploreClient({
                     }
                     className={`rounded-full px-3 py-1 text-[11px] border transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#1C1917] text-white border-[#1C1917]"
-                        : "bg-[#FAF9F6] text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]"
+                        ? "bg-[#0B3D36] text-white border-[#0B3D36]"
+                        : "bg-[#F7F5EF] text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36]"
                     }`}
                   >
                     {ori.label}
@@ -643,11 +643,11 @@ export function ExploreClient({
           </div>
 
           {/* 6. 售價與月租金區間 */}
-          <div className="pt-4 border-t border-[#E7E5E4] space-y-3">
+          <div className="pt-4 border-t border-[#DDDAD3] space-y-3">
             <div className="space-y-1.5">
               <label
                 htmlFor="price-range"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-semibold text-[#1E1E20]"
               >
                 買斷售價區間
               </label>
@@ -655,7 +655,7 @@ export function ExploreClient({
                 id="price-range"
                 value={priceRange}
                 onChange={(e) => setPriceRange(e.target.value)}
-                className="w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#1C1917] focus:outline-none"
+                className="w-full rounded-lg border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#1E1E20] focus:border-[#0B3D36] focus:outline-none"
               >
                 {PRICE_RANGES.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -668,7 +668,7 @@ export function ExploreClient({
             <div className="space-y-1.5">
               <label
                 htmlFor="rent-range"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-semibold text-[#1E1E20]"
               >
                 月租金區間
               </label>
@@ -676,7 +676,7 @@ export function ExploreClient({
                 id="rent-range"
                 value={rentRange}
                 onChange={(e) => setRentRange(e.target.value)}
-                className="w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#1C1917] focus:outline-none"
+                className="w-full rounded-lg border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#1E1E20] focus:border-[#0B3D36] focus:outline-none"
               >
                 {RENT_RANGES.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -691,17 +691,17 @@ export function ExploreClient({
         {/* 右側作品展示網格 */}
         <section className="lg:col-span-9">
           {filteredArtworks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#E7E5E4] bg-white py-20 px-6 text-center space-y-3">
-              <p className="font-serif-gallery text-lg text-[#1C1917]">
+            <div className="rounded-2xl border border-dashed border-[#DDDAD3] bg-white py-20 px-6 text-center space-y-3">
+              <p className="font-serif-gallery text-lg text-[#1E1E20]">
                 查無符合條件的典藏作品
               </p>
-              <p className="text-xs text-[#57534E]">
+              <p className="text-xs text-[#5C6360]">
                 建議放寬色系、尺寸或狀態篩選，即可探索更多原創與二級流通作品。
               </p>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="mt-2 inline-flex rounded-full bg-[#1C1917] px-5 py-2 text-xs font-medium text-white hover:bg-[#9A3412] transition-colors cursor-pointer"
+                className="mt-2 inline-flex rounded-full bg-[#0B3D36] px-5 py-2 text-xs font-medium text-white hover:bg-[#C63D2F] transition-colors cursor-pointer"
               >
                 顯示全部作品
               </button>

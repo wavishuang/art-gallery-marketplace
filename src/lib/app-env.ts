@@ -80,7 +80,7 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
         stage: "PRD",
         label: "PRD 正式版",
         shortLabel: "PRD",
-        description: "墨境當代藝術畫廊正式營運環境",
+        description: "墨白朱青當代藝術畫廊正式營運環境",
         enablePaidPaymentGateway: true,
         showStorefrontBadge: false,
         lightBadgeClass: "border-emerald-300 bg-emerald-50 text-emerald-900",

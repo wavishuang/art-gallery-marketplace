@@ -6,9 +6,10 @@ import { Footer } from "@/components/layout/Footer";
 import { ArtAdvisorWidget } from "@/components/ai/ArtAdvisorWidget";
 
 export const metadata: Metadata = {
-  title: "墨境畫廊 MOJING GALLERY | 亞洲當代商業畫廊、二級流通與藝術租賃市集",
+  title:
+    "墨白朱青｜空間美學線上藝廊 — Artinto｜Online Spatial Art Gallery",
   description:
-    "整合原創藝術家直售、畫廊與藏家透明二級流通、永久作品履歷存證與彈性藝術租賃換畫的亞洲當代藝術市集。",
+    "在留白的日常裡，點亮一抹朱青。Art into quiet spaces. 墨白朱青 ARTINTO 專注於空間美學軟裝選畫（B2B Trade）、原創現貨直購、7 天鑑賞期履約託管與藝術家風格委託。",
 };
 
 export default function RootLayout({
@@ -27,11 +28,11 @@ export default function RootLayout({
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1917]">
+      <body className="antialiased min-h-screen flex flex-col bg-[#F7F5EF] text-[#1E1E20]">
         <StorefrontProvider>
           <Navbar />
           <div className="flex-1">{children}</div>

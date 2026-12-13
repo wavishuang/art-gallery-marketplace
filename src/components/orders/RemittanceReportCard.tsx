@@ -121,16 +121,16 @@ export function RemittanceReportCard({
       {/* 銀行匯款專戶資訊卡片 */}
       {(order.status === "pending_payment" || order.status === "verifying") && (
         <div
-          className={`rounded-2xl border border-[#9A3412]/30 bg-[#FAF9F6] ${
+          className={`rounded-2xl border border-[#C63D2F]/30 bg-[#F7F5EF] ${
             compact ? "p-4" : "p-5 sm:p-6"
           } space-y-4`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E5E4] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDDAD3] pb-3">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A3412] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C63D2F] font-semibold">
                 ESCROW BANK TRANSFER · 14-DAY PROTECTION
               </p>
-              <h3 className="font-serif-gallery text-base sm:text-lg font-semibold text-[#1C1917] mt-0.5">
+              <h3 className="font-serif-gallery text-base sm:text-lg font-semibold text-[#1E1E20] mt-0.5">
                 專屬託管銀行匯款資訊
               </h3>
             </div>
@@ -153,17 +153,17 @@ export function RemittanceReportCard({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl border border-[#E7E5E4] bg-white p-3.5">
-              <p className="text-[11px] text-[#78716C]">收款銀行與代碼</p>
-              <p className="font-semibold text-[#1C1917] mt-1 text-sm">
+            <div className="rounded-xl border border-[#DDDAD3] bg-white p-3.5">
+              <p className="text-[11px] text-[#5C6360]">收款銀行與代碼</p>
+              <p className="font-semibold text-[#1E1E20] mt-1 text-sm">
                 ({BANK_REMITTANCE_INFO.bankCode}) {BANK_REMITTANCE_INFO.bankName}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E7E5E4] bg-white p-3.5 flex items-center justify-between gap-2">
+            <div className="rounded-xl border border-[#DDDAD3] bg-white p-3.5 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] text-[#78716C]">託管匯款帳號</p>
-                <p className="font-mono font-semibold text-[#1C1917] mt-1 text-sm tracking-wider">
+                <p className="text-[11px] text-[#5C6360]">託管匯款帳號</p>
+                <p className="font-mono font-semibold text-[#1E1E20] mt-1 text-sm tracking-wider">
                   {BANK_REMITTANCE_INFO.accountNumber}
                 </p>
               </div>
@@ -175,39 +175,39 @@ export function RemittanceReportCard({
                     BANK_REMITTANCE_INFO.accountNumber.replace(/-/g, "")
                   )
                 }
-                className="rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1 text-[11px] text-[#1C1917] hover:border-[#9A3412] hover:text-[#9A3412] shrink-0 cursor-pointer"
+                className="rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-2.5 py-1 text-[11px] text-[#1E1E20] hover:border-[#C63D2F] hover:text-[#C63D2F] shrink-0 cursor-pointer"
               >
                 {copiedField === "account" ? "✓ 已複製" : "複製帳號"}
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#E7E5E4] bg-white p-3.5">
-              <p className="text-[11px] text-[#78716C]">託管戶名</p>
-              <p className="font-semibold text-[#1C1917] mt-1 text-sm">
+            <div className="rounded-xl border border-[#DDDAD3] bg-white p-3.5">
+              <p className="text-[11px] text-[#5C6360]">託管戶名</p>
+              <p className="font-semibold text-[#1E1E20] mt-1 text-sm">
                 {BANK_REMITTANCE_INFO.accountHolder}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#9A3412]/35 bg-[#9A3412]/[0.04] p-3.5 flex items-center justify-between gap-2">
+            <div className="rounded-xl border border-[#C63D2F]/35 bg-[#C63D2F]/[0.04] p-3.5 flex items-center justify-between gap-2">
               <div>
-                <p className="text-[11px] text-[#9A3412]">應付匯款總金額</p>
-                <p className="font-serif-gallery text-lg font-semibold text-[#9A3412] mt-0.5">
+                <p className="text-[11px] text-[#C63D2F]">應付匯款總金額</p>
+                <p className="font-serif-gallery text-lg font-semibold text-[#C63D2F] mt-0.5">
                   {formatNTD(order.total_amount)}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy("amount", String(order.total_amount))}
-                className="rounded-full border border-[#9A3412]/35 bg-white px-2.5 py-1 text-[11px] text-[#9A3412] hover:bg-[#9A3412] hover:text-white shrink-0 cursor-pointer"
+                className="rounded-full border border-[#C63D2F]/35 bg-white px-2.5 py-1 text-[11px] text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white shrink-0 cursor-pointer"
               >
                 {copiedField === "amount" ? "✓ 已複製" : "複製金額"}
               </button>
             </div>
           </div>
 
-          <p className="text-[11px] text-[#57534E] leading-relaxed">
+          <p className="text-[11px] text-[#5C6360] leading-relaxed">
             匯款截止時間：
-            <strong className="text-[#1C1917]">
+            <strong className="text-[#1E1E20]">
               {formatDateTimeZh(order.payment_deadline)}
             </strong>
             （逾時未完成匯款，系統將自動取消訂單並釋出畫作供其他藏家購買）。
@@ -221,15 +221,15 @@ export function RemittanceReportCard({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className={`rounded-2xl border border-[#E7E5E4] bg-white ${
+          className={`rounded-2xl border border-[#DDDAD3] bg-white ${
             compact ? "p-4" : "p-5 sm:p-6"
           } space-y-4`}
         >
           <div>
-            <h4 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+            <h4 className="font-serif-gallery text-base font-semibold text-[#1E1E20]">
               回報匯款資訊（人工核帳用）
             </h4>
-            <p className="text-xs text-[#57534E] mt-0.5">
+            <p className="text-xs text-[#5C6360] mt-0.5">
               完成轉帳後，請填寫您的「匯款帳號後五碼」與轉帳時間備註，送出後訂單將立即進入人工核帳佇列。
             </p>
           </div>
@@ -238,7 +238,7 @@ export function RemittanceReportCard({
             <div className="space-y-1.5">
               <label
                 htmlFor={`remittance-last-five-${order.order_id}`}
-                className="block font-semibold text-[#1C1917]"
+                className="block font-semibold text-[#1E1E20]"
               >
                 匯款帳號後五碼 *（限 5 碼數字）
               </label>
@@ -255,14 +255,14 @@ export function RemittanceReportCard({
                   if (errorMsg) setErrorMsg(null);
                 }}
                 placeholder="例如：84921"
-                className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 font-mono text-sm tracking-[0.22em] text-[#1C1917] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 font-mono text-sm tracking-[0.22em] text-[#1E1E20] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#A8A29E] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor={`remittance-note-${order.order_id}`}
-                className="block font-semibold text-[#1C1917]"
+                className="block font-semibold text-[#1E1E20]"
               >
                 匯款時間／備註（選填）
               </label>
@@ -272,7 +272,7 @@ export function RemittanceReportCard({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="例如：12/03 21:30 網銀轉帳、匯款人姓名"
-                className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs sm:text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E1E20] placeholder:text-[#A8A29E] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -296,13 +296,13 @@ export function RemittanceReportCard({
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[11px] text-[#78716C]">
-              送出後訂單狀態將轉為 <strong className="text-[#1C1917]">verifying（待人工核帳）</strong>
+            <span className="text-[11px] text-[#5C6360]">
+              送出後訂單狀態將轉為 <strong className="text-[#1E1E20]">verifying（待人工核帳）</strong>
             </span>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-[#9A3412] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-55 transition-colors cursor-pointer"
+              className="rounded-full bg-[#C63D2F] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-55 transition-colors cursor-pointer"
             >
               {submitting ? "送出回報中..." : "送出匯款後五碼"}
             </button>
@@ -364,12 +364,12 @@ export function RemittanceReportCard({
         <div className="rounded-2xl border border-[#D6D3D1] bg-stone-100/80 p-4 sm:p-5 space-y-1.5 text-xs text-[#44403C]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-semibold text-sm">{statusMeta.label}</p>
-            <span className="font-mono text-[11px] text-[#78716C]">
+            <span className="font-mono text-[11px] text-[#5C6360]">
               取消時間：{formatDateTimeZh(order.cancelled_at)}
             </span>
           </div>
           {order.admin_review_note && (
-            <p className="text-xs text-[#57534E] leading-relaxed">
+            <p className="text-xs text-[#5C6360] leading-relaxed">
               說明：{order.admin_review_note}
             </p>
           )}

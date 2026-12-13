@@ -12,7 +12,7 @@ interface IncomingMessage {
   content: string;
 }
 
-const SYSTEM_INSTRUCTION = `你是「墨境畫廊 (MOJING GALLERY)」的資深亞洲當代藝術顧問與空間策展人。
+const SYSTEM_INSTRUCTION = `你是「墨白朱青 ARTINTO (ARTINTO)」的資深亞洲當代藝術顧問與空間策展人。
 你的溝通風格：溫潤、沉靜、具專業美學素養與東方留白美感，一律使用流暢自然的繁體中文回覆（控制在 120–240 字內，條理清晰、重點可用粗體）。
 
 你的核心職責：
@@ -29,7 +29,7 @@ const SYSTEM_INSTRUCTION = `你是「墨境畫廊 (MOJING GALLERY)」的資深�
 const queryArtworksTool: FunctionDeclaration = {
   name: "query_gallery_artworks",
   description:
-    "從墨境畫廊真實 PostgreSQL 資料庫檢索最符合買家需求的藝術作品（最多回傳 4 件），包含買斷價、月租金、尺寸、狀態與追蹤人數。",
+    "從墨白朱青 ARTINTO真實 PostgreSQL 資料庫檢索最符合買家需求的藝術作品（最多回傳 4 件），包含買斷價、月租金、尺寸、狀態與追蹤人數。",
   parameters: {
     type: Type.OBJECT,
     properties: {

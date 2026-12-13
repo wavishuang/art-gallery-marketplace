@@ -5,6 +5,7 @@ export const UPLOAD_CATEGORIES = [
   "artworks/details",
   "proofs/packaging",
   "relist/verification",
+  "b2b-spaces",
 ] as const;
 
 export type UploadCategory = (typeof UPLOAD_CATEGORIES)[number];

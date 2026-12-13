@@ -27,7 +27,7 @@ const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "您好，我是墨境畫廊的線上藝術顧問。請以自然語言告訴我您的**畫作風格、色調偏好、空間擺設或預算範圍**，或上傳一張牆面照片——為您挑選作品的同時，左側主畫面畫廊也會即時篩選並高亮呈現推薦真跡。",
+    "您好，我是墨白朱青 ARTINTO的線上藝術顧問。請以自然語言告訴我您的**畫作風格、色調偏好、空間擺設或預算範圍**，或上傳一張牆面照片——為您挑選作品的同時，左側主畫面畫廊也會即時篩選並高亮呈現推薦真跡。",
 };
 
 function stripMarkdownBold(text: string) {
@@ -49,7 +49,7 @@ function renderFormattedText(text: string) {
         {segments.map((seg, segIdx) => {
           if (seg.startsWith("**") && seg.endsWith("**")) {
             return (
-              <strong key={segIdx} className="font-semibold text-[#1C1917]">
+              <strong key={segIdx} className="font-semibold text-[#1E1E20]">
                 {seg.slice(2, -2)}
               </strong>
             );
@@ -269,7 +269,7 @@ export function ArtAdvisorWidget() {
         onClick={() => setIsAiDrawerOpen(false)}
         className={`print:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
           isAiDrawerOpen
-            ? "opacity-100 pointer-events-auto bg-[#1C1917]/40 md:bg-[#1C1917]/18"
+            ? "opacity-100 pointer-events-auto bg-[#0B3D36]/40 md:bg-[#0B3D36]/18"
             : "opacity-0 pointer-events-none bg-transparent"
         }`}
       />
@@ -279,9 +279,9 @@ export function ArtAdvisorWidget() {
         id="ai-advisor-drawer"
         role="dialog"
         aria-modal="false"
-        aria-label="墨境畫廊 AI 線上藝術顧問抽屜"
+        aria-label="墨白朱青 ARTINTO AI 線上藝術顧問抽屜"
         aria-hidden={!isAiDrawerOpen}
-        className={`print:hidden fixed z-50 flex flex-col bg-[#FAF9F6] border-[#E7E5E4] shadow-[-16px_0_48px_rgba(28,25,23,0.18)] transition-transform duration-300 ease-out overflow-hidden
+        className={`print:hidden fixed z-50 flex flex-col bg-[#F7F5EF] border-[#DDDAD3] shadow-[-16px_0_48px_rgba(28,25,23,0.18)] transition-transform duration-300 ease-out overflow-hidden
           inset-x-0 bottom-0 h-[90dvh] rounded-t-2xl border-t
           md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[420px] lg:w-[440px] md:rounded-none md:border-t-0 md:border-l
           ${
@@ -291,14 +291,14 @@ export function ArtAdvisorWidget() {
           }`}
       >
         {/* 手機版頂部拖曳識別條 */}
-        <div className="md:hidden flex justify-center pt-2 pb-1 bg-[#1C1917] shrink-0">
+        <div className="md:hidden flex justify-center pt-2 pb-1 bg-[#0B3D36] shrink-0">
           <span className="h-1 w-10 rounded-full bg-stone-500/70" />
         </div>
 
         {/* 抽屜頂部美術館標題列 */}
-        <header className="bg-[#1C1917] text-[#FAF9F6] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <header className="bg-[#0B3D36] text-[#F7F5EF] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-xs font-semibold shrink-0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#C63D2F] text-[#F7F5EF] font-serif-gallery text-xs font-semibold shrink-0">
               墨
             </span>
             <div className="min-w-0">
@@ -337,12 +337,12 @@ export function ArtAdvisorWidget() {
 
         {/* 即時連動狀態提示列（有套用 AI 篩選時顯示於抽屜頂部） */}
         {aiRecommendation && (
-          <div className="bg-[#9A3412]/[0.07] border-b border-[#9A3412]/20 px-4 py-2.5 flex items-center justify-between gap-2 text-[11px] shrink-0">
+          <div className="bg-[#C63D2F]/[0.07] border-b border-[#C63D2F]/20 px-4 py-2.5 flex items-center justify-between gap-2 text-[11px] shrink-0">
             <div className="min-w-0">
-              <p className="font-medium text-[#9A3412] truncate">
+              <p className="font-medium text-[#C63D2F] truncate">
                 ✓ 主頁已高亮顯示 {aiRecommendation.artworkIds.length} 件推薦作品
               </p>
-              <p className="text-[#57534E] truncate">
+              <p className="text-[#5C6360] truncate">
                 條件：{aiRecommendation.queryLabel}
               </p>
             </div>
@@ -351,7 +351,7 @@ export function ArtAdvisorWidget() {
                 <Link
                   href="/explore"
                   onClick={() => setIsAiDrawerOpen(false)}
-                  className="rounded-full bg-[#1C1917] px-2.5 py-1 text-[10px] font-medium text-white hover:bg-[#9A3412] transition-colors whitespace-nowrap"
+                  className="rounded-full bg-[#0B3D36] px-2.5 py-1 text-[10px] font-medium text-white hover:bg-[#C63D2F] transition-colors whitespace-nowrap"
                 >
                   前往畫廊檢視
                 </Link>
@@ -359,7 +359,7 @@ export function ArtAdvisorWidget() {
               <button
                 type="button"
                 onClick={clearAiRecommendation}
-                className="rounded-full border border-[#9A3412]/35 bg-white px-2.5 py-1 text-[10px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="rounded-full border border-[#C63D2F]/35 bg-white px-2.5 py-1 text-[10px] font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 清除篩選
               </button>
@@ -381,8 +381,8 @@ export function ArtAdvisorWidget() {
                 <div
                   className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                     isUser
-                      ? "bg-[#1C1917] text-[#FAF9F6] rounded-br-sm"
-                      : "bg-white border border-[#E7E5E4] text-[#44403C] rounded-bl-sm shadow-2xs"
+                      ? "bg-[#0B3D36] text-[#F7F5EF] rounded-br-sm"
+                      : "bg-white border border-[#DDDAD3] text-[#44403C] rounded-bl-sm shadow-2xs"
                   }`}
                 >
                   {msg.imagePreview && (
@@ -404,7 +404,7 @@ export function ArtAdvisorWidget() {
                 {!isUser && msg.artworks && msg.artworks.length > 0 && (
                   <div className="w-full space-y-2">
                     <div className="flex items-center justify-between gap-2 px-1">
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#9A3412] font-semibold">
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#C63D2F] font-semibold">
                         ✨ 已同步至主畫廊 · 精選 {msg.artworks.length} 件真跡
                       </p>
                     </div>
@@ -430,7 +430,7 @@ export function ArtAdvisorWidget() {
                         return (
                           <article
                             key={aw.artwork_id}
-                            className="w-56 shrink-0 rounded-xl border border-[#9A3412]/25 bg-white overflow-hidden shadow-xs flex flex-col justify-between"
+                            className="w-56 shrink-0 rounded-xl border border-[#C63D2F]/25 bg-white overflow-hidden shadow-xs flex flex-col justify-between"
                           >
                             <div>
                               <div className="relative h-28 w-full bg-stone-100 overflow-hidden">
@@ -448,25 +448,25 @@ export function ArtAdvisorWidget() {
                                   {statusBadge.text}
                                 </span>
                                 {aw.coa_serial_number && (
-                                  <span className="absolute top-2 right-2 rounded bg-[#1C1917]/80 px-1.5 py-0.5 font-mono text-[9px] text-[#FAF9F6]">
+                                  <span className="absolute top-2 right-2 rounded bg-[#0B3D36]/80 px-1.5 py-0.5 font-mono text-[9px] text-[#F7F5EF]">
                                     COA
                                   </span>
                                 )}
                               </div>
 
                               <div className="p-2.5 space-y-1">
-                                <h3 className="font-serif-gallery text-xs font-semibold text-[#1C1917] line-clamp-1">
+                                <h3 className="font-serif-gallery text-xs font-semibold text-[#1E1E20] line-clamp-1">
                                   {aw.title}
                                 </h3>
-                                <p className="text-[10px] text-[#57534E] truncate">
+                                <p className="text-[10px] text-[#5C6360] truncate">
                                   {aw.artist_name} · {aw.dimensions_label}
                                 </p>
                                 <div className="pt-1 flex items-baseline justify-between gap-1 text-[11px]">
-                                  <span className="font-semibold text-[#1C1917]">
+                                  <span className="font-semibold text-[#1E1E20]">
                                     {formatNTD(aw.price)}
                                   </span>
                                   {aw.is_rentable && aw.monthly_rent_price && (
-                                    <span className="text-[10px] text-[#9A3412]">
+                                    <span className="text-[10px] text-[#C63D2F]">
                                       月租 {formatNTD(aw.monthly_rent_price)}
                                     </span>
                                   )}
@@ -478,7 +478,7 @@ export function ArtAdvisorWidget() {
                               <Link
                                 href={`/artwork/${aw.artwork_id}`}
                                 onClick={() => setIsAiDrawerOpen(false)}
-                                className="flex-1 text-center rounded-full bg-[#1C1917] py-1.5 px-2 text-[10px] font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors whitespace-nowrap"
+                                className="flex-1 text-center rounded-full bg-[#0B3D36] py-1.5 px-2 text-[10px] font-medium text-[#F7F5EF] hover:bg-[#C63D2F] transition-colors whitespace-nowrap"
                               >
                                 查看詳情 / 試掛
                               </Link>
@@ -488,8 +488,8 @@ export function ArtAdvisorWidget() {
                                 onClick={() => handleQuickWatch(aw.artwork_id)}
                                 className={`rounded-full border px-2.5 py-1.5 text-[10px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                                   isWatching
-                                    ? "border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]"
-                                    : "border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] hover:border-[#9A3412]"
+                                    ? "border-[#C63D2F] bg-[#C63D2F]/10 text-[#C63D2F]"
+                                    : "border-[#DDDAD3] bg-[#F7F5EF] text-[#1E1E20] hover:border-[#C63D2F]"
                                 }`}
                               >
                                 {isWatching ? "♥ 已追蹤" : "♡ 追蹤"}
@@ -508,7 +508,7 @@ export function ArtAdvisorWidget() {
           {/* 預設快速提問標籤（Prompt Chips） */}
           {messages.length === 1 && !loading && (
             <div className="pt-1 space-y-2.5">
-              <p className="text-[11px] font-medium text-[#78716C] pl-1">
+              <p className="text-[11px] font-medium text-[#5C6360] pl-1">
                 一鍵快速提問（推薦結果將即時同步左側畫廊）：
               </p>
               <div className="flex flex-col gap-2">
@@ -517,12 +517,12 @@ export function ArtAdvisorWidget() {
                     key={chip}
                     type="button"
                     onClick={() => void sendMessage(chip)}
-                    className="group flex items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-xs text-[#1C1917] hover:border-[#9A3412] hover:bg-[#9A3412]/[0.03] transition-colors cursor-pointer text-left"
+                    className="group flex items-center justify-between gap-2 rounded-xl border border-[#DDDAD3] bg-white px-3.5 py-2.5 text-xs text-[#1E1E20] hover:border-[#C63D2F] hover:bg-[#C63D2F]/[0.03] transition-colors cursor-pointer text-left"
                   >
-                    <span className="group-hover:text-[#9A3412] transition-colors">
+                    <span className="group-hover:text-[#C63D2F] transition-colors">
                       ✨ {chip}
                     </span>
-                    <span className="text-[#A8A29E] group-hover:text-[#9A3412] shrink-0">
+                    <span className="text-[#A8A29E] group-hover:text-[#C63D2F] shrink-0">
                       →
                     </span>
                   </button>
@@ -534,8 +534,8 @@ export function ArtAdvisorWidget() {
           {/* 載入中氣泡 */}
           {loading && (
             <div className="flex items-start">
-              <div className="rounded-2xl rounded-bl-sm border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-xs text-[#57534E] flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#9A3412] animate-pulse" />
+              <div className="rounded-2xl rounded-bl-sm border border-[#DDDAD3] bg-white px-3.5 py-2.5 text-xs text-[#5C6360] flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#C63D2F] animate-pulse" />
                 <span>正在檢索館藏並同步更新主畫廊...</span>
               </div>
             </div>
@@ -545,7 +545,7 @@ export function ArtAdvisorWidget() {
         </div>
 
         {/* 底部快速標籤＋自然語言輸入區＋空間照片上傳 */}
-        <div className="border-t border-[#E7E5E4] bg-white p-3.5 space-y-2.5 shrink-0">
+        <div className="border-t border-[#DDDAD3] bg-white p-3.5 space-y-2.5 shrink-0">
           {/* 對話進行中亦可一鍵切換其他快速提問 */}
           {messages.length > 1 && !loading && (
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -554,7 +554,7 @@ export function ArtAdvisorWidget() {
                   key={chip}
                   type="button"
                   onClick={() => void sendMessage(chip)}
-                  className="rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1 text-[11px] text-[#57534E] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-2.5 py-1 text-[11px] text-[#5C6360] hover:border-[#C63D2F] hover:text-[#C63D2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {chip}
                 </button>
@@ -563,7 +563,7 @@ export function ArtAdvisorWidget() {
           )}
 
           {attachedImage && (
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF9F6] border border-[#E7E5E4] px-2.5 py-1.5 text-[11px]">
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-[#F7F5EF] border border-[#DDDAD3] px-2.5 py-1.5 text-[11px]">
               <div className="flex items-center gap-2 min-w-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -571,14 +571,14 @@ export function ArtAdvisorWidget() {
                   alt="空間預覽"
                   className="h-8 w-8 rounded object-cover shrink-0"
                 />
-                <span className="truncate text-[#1C1917]">
+                <span className="truncate text-[#1E1E20]">
                   已附加空間照片：{attachedImage.fileName}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setAttachedImage(null)}
-                className="text-[#78716C] hover:text-[#9A3412] shrink-0 cursor-pointer"
+                className="text-[#5C6360] hover:text-[#C63D2F] shrink-0 cursor-pointer"
               >
                 移除
               </button>
@@ -604,7 +604,7 @@ export function ArtAdvisorWidget() {
               onClick={() => fileInputRef.current?.click()}
               title="上傳客廳或辦公室牆面照片請 AI 搭畫"
               aria-label="上傳空間照片"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors shrink-0 cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DDDAD3] bg-[#F7F5EF] text-[#5C6360] hover:border-[#C63D2F] hover:text-[#C63D2F] transition-colors shrink-0 cursor-pointer"
             >
               <svg
                 className="h-4 w-4"
@@ -633,13 +633,13 @@ export function ArtAdvisorWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="輸入風格、色調、空間或預算..."
-              className="flex-1 min-w-0 rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-4 py-2.5 text-xs sm:text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              className="flex-1 min-w-0 rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-4 py-2.5 text-xs sm:text-sm text-[#1E1E20] placeholder:text-[#A8A29E] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
             />
 
             <button
               type="submit"
               disabled={loading || (!input.trim() && !attachedImage)}
-              className="rounded-full bg-[#9A3412] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-45 transition-colors shrink-0 cursor-pointer"
+              className="rounded-full bg-[#C63D2F] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-45 transition-colors shrink-0 cursor-pointer"
             >
               送出
             </button>

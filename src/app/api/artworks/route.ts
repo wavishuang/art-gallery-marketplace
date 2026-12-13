@@ -222,7 +222,7 @@ export async function POST(request: NextRequest) {
           dominant_colors:
             body.dominantColors && body.dominantColors.length > 0
               ? body.dominantColors
-              : ["#1C1917", "#E9DFD3"],
+              : ["#1E1E20", "#E9DFD3"],
           edition_type: body.editionType ?? EditionType.UNIQUE_ORIGINAL,
           edition_number: body.editionNumber?.trim() || null,
           coa_serial_number:

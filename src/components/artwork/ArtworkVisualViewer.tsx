@@ -127,14 +127,14 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
     <div className="space-y-4">
       {/* 檢視模式切換列 */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-full border border-[#E7E5E4] bg-white p-1">
+        <div className="inline-flex rounded-full border border-[#DDDAD3] bg-white p-1">
           <button
             type="button"
             onClick={() => setViewMode("inspect")}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               viewMode === "inspect"
-                ? "bg-[#1C1917] text-[#FAF9F6]"
-                : "text-[#57534E] hover:text-[#1C1917]"
+                ? "bg-[#0B3D36] text-[#F7F5EF]"
+                : "text-[#5C6360] hover:text-[#1E1E20]"
             }`}
           >
             🔍 作品高清檢視
@@ -144,15 +144,15 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
             onClick={() => setViewMode("room")}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               viewMode === "room"
-                ? "bg-[#9A3412] text-white"
-                : "text-[#57534E] hover:text-[#1C1917]"
+                ? "bg-[#C63D2F] text-white"
+                : "text-[#5C6360] hover:text-[#1E1E20]"
             }`}
           >
             👁️ 虛擬試掛 (View in a Room)
           </button>
         </div>
 
-        <span className="text-[11px] font-mono text-[#78716C]">
+        <span className="text-[11px] font-mono text-[#5C6360]">
           真實尺寸：{formatDimensions(artwork.dimensions)}
         </span>
       </div>
@@ -161,8 +161,8 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
       {viewMode === "inspect" && (
         <div className="space-y-3">
           {selectedItem?.isCoa ? (
-            <div className="aspect-[4/3] w-full rounded-2xl border border-[#E7E5E4] bg-white p-6 sm:p-10 flex flex-col justify-between shadow-xs relative overflow-hidden">
-              <div className="absolute right-8 top-8 h-16 w-16 rounded border-2 border-[#9A3412]/70 flex flex-col items-center justify-center text-[#9A3412] font-serif-gallery rotate-[-6deg]">
+            <div className="aspect-[4/3] w-full rounded-2xl border border-[#DDDAD3] bg-white p-6 sm:p-10 flex flex-col justify-between shadow-xs relative overflow-hidden">
+              <div className="absolute right-8 top-8 h-16 w-16 rounded border-2 border-[#C63D2F]/70 flex flex-col items-center justify-center text-[#C63D2F] font-serif-gallery rotate-[-6deg]">
                 <span className="text-xs tracking-widest font-semibold">
                   真品
                 </span>
@@ -170,13 +170,13 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[#9A3412] font-medium">
-                  CERTIFICATE OF AUTHENTICITY · 墨境畫廊真品保證書
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#C63D2F] font-medium">
+                  CERTIFICATE OF AUTHENTICITY · 墨白朱青 ARTINTO真品保證書
                 </p>
-                <h3 className="font-serif-gallery text-2xl font-semibold text-[#1C1917]">
+                <h3 className="font-serif-gallery text-2xl font-semibold text-[#1E1E20]">
                   {artwork.title}
                 </h3>
-                <p className="text-xs text-[#57534E]">
+                <p className="text-xs text-[#5C6360]">
                   創作者：
                   {artwork.is_anonymous
                     ? "作者不詳 / 佚名 (Anonymous)"
@@ -184,22 +184,22 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 py-5 border-y border-[#E7E5E4] text-xs">
+              <div className="grid grid-cols-2 gap-4 py-5 border-y border-[#DDDAD3] text-xs">
                 <div>
-                  <p className="text-[#78716C] text-[11px]">永久作品編號</p>
-                  <p className="font-mono font-semibold text-[#1C1917] mt-0.5">
+                  <p className="text-[#5C6360] text-[11px]">永久作品編號</p>
+                  <p className="font-mono font-semibold text-[#1E1E20] mt-0.5">
                     {artwork.artwork_id}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[#78716C] text-[11px]">COA 證書序號</p>
-                  <p className="font-mono font-semibold text-[#9A3412] mt-0.5">
+                  <p className="text-[#5C6360] text-[11px]">COA 證書序號</p>
+                  <p className="font-mono font-semibold text-[#C63D2F] mt-0.5">
                     {artwork.coa_serial_number ?? "建檔審核中"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[#78716C] text-[11px]">版次規格</p>
-                  <p className="text-[#1C1917] mt-0.5">
+                  <p className="text-[#5C6360] text-[11px]">版次規格</p>
+                  <p className="text-[#1E1E20] mt-0.5">
                     {getEditionLabel(
                       artwork.edition_type,
                       artwork.edition_number
@@ -207,14 +207,14 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[#78716C] text-[11px]">真實公分尺寸</p>
-                  <p className="text-[#1C1917] mt-0.5">
+                  <p className="text-[#5C6360] text-[11px]">真實公分尺寸</p>
+                  <p className="text-[#1E1E20] mt-0.5">
                     {formatDimensions(artwork.dimensions)}
                   </p>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#57534E] leading-relaxed">
+              <p className="text-[11px] text-[#5C6360] leading-relaxed">
                 此電子存證檔案永久綁定於 {artwork.artwork_id}，歷次交易、企業租賃展出與二級轉售皆自動寫入平台流轉履歷，確保作品真實性與來源透明度。
               </p>
             </div>
@@ -227,7 +227,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
               onMouseLeave={() =>
                 setLoupe((prev) => ({ ...prev, active: false }))
               }
-              className="relative aspect-[4/3] w-full rounded-2xl border border-[#E7E5E4] bg-[#F5F3EE] overflow-hidden cursor-crosshair select-none"
+              className="relative aspect-[4/3] w-full rounded-2xl border border-[#DDDAD3] bg-[#E8E6E1] overflow-hidden cursor-crosshair select-none"
             >
               {selectedItem?.url ? (
                 <>
@@ -242,7 +242,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                   {loupe.active && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none hidden sm:block absolute h-44 w-44 rounded-full border-2 border-white shadow-[0_12px_36px_rgba(0,0,0,0.35)] ring-1 ring-[#1C1917]/20"
+                      className="pointer-events-none hidden sm:block absolute h-44 w-44 rounded-full border-2 border-white shadow-[0_12px_36px_rgba(0,0,0,0.35)] ring-1 ring-[#0B3D36]/20"
                       style={{
                         left: `calc(${loupe.xPct}% - 88px)`,
                         top: `calc(${loupe.yPct}% - 88px)`,
@@ -255,12 +255,12 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                   )}
                 </>
               ) : (
-                <div className="h-full w-full flex items-center justify-center text-xs text-[#78716C]">
+                <div className="h-full w-full flex items-center justify-center text-xs text-[#5C6360]">
                   尚無高畫質影像
                 </div>
               )}
 
-              <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#1C1917]/75 backdrop-blur-sm px-3 py-1 text-[11px] text-[#FAF9F6]">
+              <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#0B3D36]/75 backdrop-blur-sm px-3 py-1 text-[11px] text-[#F7F5EF]">
                 移入滑鼠檢視 2.5× 筆觸與肌理放大鏡
               </div>
             </div>
@@ -277,8 +277,8 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                   onClick={() => setSelectedThumbId(item.id)}
                   className={`flex items-center gap-2 rounded-xl border p-1.5 pr-3 transition-all shrink-0 cursor-pointer ${
                     active
-                      ? "border-[#1C1917] bg-white shadow-xs"
-                      : "border-[#E7E5E4] bg-white/60 hover:border-[#A8A29E]"
+                      ? "border-[#0B3D36] bg-white shadow-xs"
+                      : "border-[#DDDAD3] bg-white/60 hover:border-[#A8A29E]"
                   }`}
                 >
                   {item.url ? (
@@ -289,11 +289,11 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                       className="h-11 w-11 rounded-lg object-cover bg-stone-100"
                     />
                   ) : (
-                    <div className="h-11 w-11 rounded-lg bg-[#FAF9F6] border border-[#E7E5E4] flex items-center justify-center text-[10px] font-mono font-semibold text-[#9A3412]">
+                    <div className="h-11 w-11 rounded-lg bg-[#F7F5EF] border border-[#DDDAD3] flex items-center justify-center text-[10px] font-mono font-semibold text-[#C63D2F]">
                       COA
                     </div>
                   )}
-                  <span className="text-xs font-medium text-[#1C1917]">
+                  <span className="text-xs font-medium text-[#1E1E20]">
                     {item.label}
                   </span>
                 </button>
@@ -307,9 +307,9 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
       {viewMode === "room" && (
         <div className="space-y-4">
           {/* 場景與牆色控制台 */}
-          <div className="rounded-xl border border-[#E7E5E4] bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl border border-[#DDDAD3] bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold text-[#1C1917]">
+              <p className="text-[11px] font-semibold text-[#1E1E20]">
                 空間場景切換
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -320,8 +320,8 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                     onClick={() => setRoomSceneId(scene.id)}
                     className={`rounded-full px-3 py-1 text-xs border transition-colors cursor-pointer ${
                       roomSceneId === scene.id
-                        ? "bg-[#1C1917] text-white border-[#1C1917]"
-                        : "bg-[#FAF9F6] text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]"
+                        ? "bg-[#0B3D36] text-white border-[#0B3D36]"
+                        : "bg-[#F7F5EF] text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36]"
                     }`}
                   >
                     {scene.label}
@@ -331,7 +331,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold text-[#1C1917]">
+              <p className="text-[11px] font-semibold text-[#1E1E20]">
                 牆面漆色
               </p>
               <div className="flex flex-wrap items-center gap-2">
@@ -343,8 +343,8 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                     title={paint.label}
                     className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border px-2.5 py-1 text-[11px] transition-all cursor-pointer ${
                       wallPaintId === paint.id
-                        ? "border-[#9A3412] bg-[#9A3412]/5 text-[#9A3412] font-medium"
-                        : "border-[#E7E5E4] bg-white text-[#57534E]"
+                        ? "border-[#C63D2F] bg-[#C63D2F]/5 text-[#C63D2F] font-medium"
+                        : "border-[#DDDAD3] bg-white text-[#5C6360]"
                     }`}
                   >
                     <span
@@ -360,7 +360,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
 
           {/* 等比例虛擬試掛畫布 */}
           <div
-            className="relative rounded-2xl border border-[#E7E5E4] overflow-hidden shadow-inner transition-colors duration-300"
+            className="relative rounded-2xl border border-[#DDDAD3] overflow-hidden shadow-inner transition-colors duration-300"
             style={{ backgroundColor: activePaint.hex }}
           >
             {/* 頂部柔和美術館投射光暈 */}
@@ -376,7 +376,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
             {/* 牆面比例尺標記 */}
             <div
               className={`relative z-10 px-4 sm:px-5 pt-4 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono ${
-                activePaint.dark ? "text-stone-200" : "text-[#57534E]"
+                activePaint.dark ? "text-stone-200" : "text-[#5C6360]"
               }`}
             >
               <span>{activeScene.label}</span>
@@ -397,7 +397,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
                 {/* 寬度標尺線 */}
                 <div
                   className={`flex items-center justify-center gap-2 mb-2 text-[10px] font-mono ${
-                    activePaint.dark ? "text-stone-300" : "text-[#57534E]"
+                    activePaint.dark ? "text-stone-300" : "text-[#5C6360]"
                   }`}
                 >
                   <span className="h-px flex-1 bg-current opacity-40" />
@@ -472,7 +472,7 @@ export function ArtworkVisualViewer({ artwork }: ArtworkVisualViewerProps) {
               )}
             </div>
 
-            <div className="relative z-10 bg-white/90 border-t border-[#E7E5E4] px-5 py-2.5 flex items-center justify-between text-[11px] text-[#57534E]">
+            <div className="relative z-10 bg-white/90 border-t border-[#DDDAD3] px-5 py-2.5 flex items-center justify-between text-[11px] text-[#5C6360]">
               <span>{activeScene.furnitureCaption}</span>
               <span className="font-mono">
                 占比 {Math.round(rawWidthPct)}% 牆寬

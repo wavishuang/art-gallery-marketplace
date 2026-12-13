@@ -25,6 +25,7 @@ export default function TestUploadPage() {
     "artworks/details": [],
     "proofs/packaging": [],
     "relist/verification": [],
+    "b2b-spaces": [],
   });
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export default function TestUploadPage() {
   const allUploaded = Object.values(uploadedMap).flat();
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6] text-stone-900">
+    <main className="min-h-screen bg-[#F7F5EF] text-stone-900">
       {/* 頂部導覽列 */}
       <header className="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-10">
         <div className="mx-auto max-w-6xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">

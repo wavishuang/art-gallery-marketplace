@@ -77,7 +77,7 @@ export function HomeGalleryShowcase({
       {hasActiveAiFilter && (
         <section
           ref={liveSectionRef}
-          className="scroll-mt-28 border-b border-[#E7E5E4] bg-[#FAF9F6]"
+          className="scroll-mt-28 border-b border-[#DDDAD3] bg-[#F7F5EF]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
             <AiFilterStatusBar
@@ -87,16 +87,16 @@ export function HomeGalleryShowcase({
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#C63D2F] font-medium">
                   AI CURATED MATCHES · LIVE SYNC
                 </p>
-                <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1">
+                <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20] mt-1">
                   AI 策展顧問為您精選的畫作
                 </h2>
               </div>
               <Link
                 href="/explore"
-                className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
+                className="text-xs font-medium text-[#1E1E20] border-b border-[#0B3D36] pb-0.5 hover:text-[#C63D2F] hover:border-[#C63D2F] transition-colors self-start sm:self-auto"
               >
                 前往多維度探索頁檢視 →
               </Link>
@@ -126,17 +126,17 @@ export function HomeGalleryShowcase({
           {children}
 
           {/* 本週新上架精選 */}
-          <section className="border-t border-[#E7E5E4] bg-white/60">
+          <section className="border-t border-[#DDDAD3] bg-white/60">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#C63D2F] font-medium">
                     NEW ARRIVALS · AVAILABLE NOW
                   </p>
-                  <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
+                  <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20] mt-1.5">
                     本週新上架精選
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
+                  <p className="text-xs sm:text-sm text-[#5C6360] mt-1.5">
                     涵蓋原創藝術家直售、簽約畫廊限量版畫與藏家二級釋出，全數附帶完整來源紀錄。
                   </p>
                 </div>
@@ -146,13 +146,13 @@ export function HomeGalleryShowcase({
                     onClick={() =>
                       openAiDrawerWithPrompt("適合北歐風客廳的抽象畫")
                     }
-                    className="rounded-full border border-[#9A3412]/35 bg-[#9A3412]/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                    className="rounded-full border border-[#C63D2F]/35 bg-[#C63D2F]/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
                   >
                     ✨ 請 AI 顧問挑畫
                   </button>
                   <Link
                     href="/explore?status=Available"
-                    className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors"
+                    className="text-xs font-medium text-[#1E1E20] border-b border-[#0B3D36] pb-0.5 hover:text-[#C63D2F] hover:border-[#C63D2F] transition-colors"
                   >
                     檢視全部可購買作品 →
                   </Link>
@@ -172,23 +172,23 @@ export function HomeGalleryShowcase({
           </section>
 
           {/* 高人氣追蹤典藏榜 */}
-          <section className="border-t border-[#E7E5E4]">
+          <section className="border-t border-[#DDDAD3]">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#C63D2F] font-medium">
                     MOST WATCHED · PERMANENT ARCHIVE
                   </p>
-                  <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1.5">
+                  <h2 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20] mt-1.5">
                     高人氣追蹤典藏榜
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#57534E] mt-1.5">
+                  <p className="text-xs sm:text-sm text-[#5C6360] mt-1.5">
                     即使作品處於出租中或已進入私人藏家收藏庫，您仍可追蹤永久檔案，第一時間接收歸還或再次展售通知。
                   </p>
                 </div>
                 <Link
                   href="/explore"
-                  className="text-xs font-medium text-[#1C1917] border-b border-[#1C1917] pb-0.5 hover:text-[#9A3412] hover:border-[#9A3412] transition-colors self-start sm:self-auto"
+                  className="text-xs font-medium text-[#1E1E20] border-b border-[#0B3D36] pb-0.5 hover:text-[#C63D2F] hover:border-[#C63D2F] transition-colors self-start sm:self-auto"
                 >
                   探索全部 {artworks.length} 件典藏 →
                 </Link>

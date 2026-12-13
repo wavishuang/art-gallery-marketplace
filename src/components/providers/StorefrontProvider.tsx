@@ -63,7 +63,7 @@ interface StorefrontContextValue {
 
 const StorefrontContext = createContext<StorefrontContextValue | null>(null);
 
-const CART_STORAGE_KEY = "mojing_gallery_cart_v1";
+const CART_STORAGE_KEY = "artinto_gallery_cart_v1";
 
 export function StorefrontProvider({
   children,

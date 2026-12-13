@@ -2,9 +2,9 @@ export const BANK_REMITTANCE_INFO = {
   bankName: "玉山銀行（信義分行）",
   bankCode: "808",
   accountNumber: "0892-940-016888",
-  accountHolder: "墨境當代藝術股份有限公司",
+  accountHolder: "墨白朱青當代藝術股份有限公司",
   escrowNote:
-    "此帳戶為 14 天鑑賞期專案資金託管帳戶，請於下單後 24 小時內完成轉帳並回報帳號後五碼，管理員人工核帳確認後即啟動防撞木箱專車出貨。",
+    "此帳戶為 7 天鑑賞期專案資金託管帳戶（Escrow），請於下單後 24 小時內完成轉帳並回報帳號後五碼，管理員人工核帳確認後即以標準防護包材盒（S/M/L）與藝術專車出貨。",
   paymentWindowHours: 24,
 } as const;
 
@@ -96,17 +96,17 @@ export function getOrderStatusMeta(status: OrderStatusValue): {
       };
     case "paid":
       return {
-        label: "核帳通過／已收款（進入 14 天託管與待出貨）",
+        label: "核帳通過／已收款（進入 7 天鑑賞期託管與待出貨）",
         shortLabel: "已收款・託管中",
         badgeClass: "bg-emerald-50 text-emerald-900 border-emerald-300",
-        desc: "已確認款項入帳並完成作品典藏鎖定，現正安排防撞木箱專車出貨。",
+        desc: "已確認款項入帳並完成作品典藏鎖定，現正以標準防護包材盒（S/M/L）安排藝術專車出貨。",
       };
     case "cancelled":
       return {
         label: "已取消／逾時釋出",
         shortLabel: "已取消",
-        badgeClass: "bg-stone-100 text-[#57534E] border-[#D6D3D1]",
-        desc: "此訂單因逾時未匯款或核帳未通過而取消，畫作已自動釋出恢復可購買狀態。",
+        badgeClass: "bg-[#E8E6E1] text-[#5C6360] border-[#DDDAD3]",
+        desc: "此訂單因逾時未匯款或核帳未通過而取消，畫作已自動釋出恢復可收藏狀態。",
       };
   }
 }

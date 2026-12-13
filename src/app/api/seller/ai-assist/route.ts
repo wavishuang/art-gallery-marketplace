@@ -177,7 +177,7 @@ async function handleGenerateDescription(
         text: `${heightCm} × ${widthCm} cm 的黃金比例非常適合懸掛於現代客廳沙發主牆、書房或設計事務所接待區。溫潤沉穩的色調能自然融入宣紙白、珪藻土暖灰或原木家具空間，一秒提升整體居家藝文氣息。`,
       },
     },
-    dominant_colors: ["#2C4A6E", "#D8CFC4", "#9A3412", "#1C1917"],
+    dominant_colors: ["#2C4A6E", "#D8CFC4", "#C63D2F", "#1E1E20"],
     style_tags: ["亞洲當代", "東方留白", "抒情抽象"],
     subject_tags: ["自然光影", "空間氛圍"],
     mode: "fallback",

@@ -137,7 +137,7 @@ export function StudioClient({
   const [extractedColors, setExtractedColors] = useState<string[]>([
     "#2C4A6E",
     "#D8CFC4",
-    "#9A3412",
+    "#C63D2F",
   ]);
   const [extractedStyleTags, setExtractedStyleTags] = useState<string[]>([
     "亞洲當代",
@@ -411,22 +411,22 @@ export function StudioClient({
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* 1. 賣家身分與 KYC 實名驗證狀態列 */}
-      <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 shadow-xs">
+      <section className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-5 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-medium">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C63D2F] font-medium">
                 SELLER STUDIO
               </span>
               <span className="text-stone-300">·</span>
               <Link
                 href="/dashboard"
-                className="text-xs text-[#57534E] hover:text-[#9A3412] underline underline-offset-4"
+                className="text-xs text-[#5C6360] hover:text-[#C63D2F] underline underline-offset-4"
               >
                 切換至買家／藏家個人中心 (/dashboard) →
               </Link>
             </div>
-            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
+            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20]">
               賣家工作台（藝術家 / 畫廊 / 藏家共用）
             </h1>
           </div>
@@ -434,7 +434,7 @@ export function StudioClient({
           <div className="w-full lg:w-80 space-y-1">
             <label
               htmlFor="seller-persona"
-              className="block text-[11px] font-semibold text-[#1C1917]"
+              className="block text-[11px] font-semibold text-[#1E1E20]"
             >
               切換測試賣家身分
             </label>
@@ -442,7 +442,7 @@ export function StudioClient({
               id="seller-persona"
               value={sellerId}
               onChange={(e) => handleSellerSwitch(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] focus:border-[#1C1917] focus:outline-none"
+              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs text-[#1E1E20] focus:border-[#0B3D36] focus:outline-none"
             >
               {SELLER_PERSONAS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -454,15 +454,15 @@ export function StudioClient({
         </div>
 
         {/* KYC 實名與收款帳戶狀態橫條 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#E7E5E4] text-xs">
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] p-3.5 flex items-center justify-between gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#DDDAD3] text-xs">
+          <div className="rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] p-3.5 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[11px] text-[#78716C]">前台公開賣家標籤</p>
-              <p className="font-semibold text-[#1C1917] mt-0.5">
+              <p className="text-[11px] text-[#5C6360]">前台公開賣家標籤</p>
+              <p className="font-semibold text-[#1E1E20] mt-0.5">
                 {seller.badgeLabel}
               </p>
             </div>
-            <span className="rounded-full bg-[#1C1917] px-2.5 py-0.5 font-mono text-[10px] text-[#FAF9F6]">
+            <span className="rounded-full bg-[#0B3D36] px-2.5 py-0.5 font-mono text-[10px] text-[#F7F5EF]">
               {seller.badge}
             </span>
           </div>
@@ -474,9 +474,9 @@ export function StudioClient({
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] p-3.5">
-            <p className="text-[11px] text-[#78716C]">收款與版稅撥款帳戶</p>
-            <p className="font-medium text-[#1C1917] mt-0.5 truncate">
+          <div className="rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] p-3.5">
+            <p className="text-[11px] text-[#5C6360]">收款與版稅撥款帳戶</p>
+            <p className="font-medium text-[#1E1E20] mt-0.5 truncate">
               {seller.payoutAccount}
             </p>
           </div>
@@ -486,7 +486,7 @@ export function StudioClient({
       {/* 工作台分頁切換 */}
       <nav
         aria-label="賣家工作台模組"
-        className="flex flex-wrap gap-2 border-b border-[#E7E5E4] pb-4"
+        className="flex flex-wrap gap-2 border-b border-[#DDDAD3] pb-4"
       >
         {[
           { id: "listing" as const, label: "雙軌作品上架精靈 (New Listing)" },
@@ -504,8 +504,8 @@ export function StudioClient({
               onClick={() => setActiveTab(tab.id)}
               className={`rounded-full px-5 py-2.5 text-xs font-medium border transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#1C1917] text-[#FAF9F6] border-[#1C1917]"
-                  : "bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917] hover:text-[#1C1917]"
+                  ? "bg-[#0B3D36] text-[#F7F5EF] border-[#0B3D36]"
+                  : "bg-white text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36] hover:text-[#1E1E20]"
               }`}
             >
               {tab.label}
@@ -526,24 +526,24 @@ export function StudioClient({
               onClick={() => setListingTrack("primary_artist")}
               className={`rounded-2xl border p-5 text-left transition-all cursor-pointer ${
                 listingTrack === "primary_artist"
-                  ? "border-[#9A3412] bg-white ring-1 ring-[#9A3412] shadow-xs"
-                  : "border-[#E7E5E4] bg-white/60 hover:border-[#1C1917]/40"
+                  ? "border-[#C63D2F] bg-white ring-1 ring-[#C63D2F] shadow-xs"
+                  : "border-[#DDDAD3] bg-white/60 hover:border-[#0B3D36]/40"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-[#1C1917] px-2.5 py-0.5 text-[10px] font-medium text-[#FAF9F6]">
+                <span className="rounded-full bg-[#0B3D36] px-2.5 py-0.5 text-[10px] font-medium text-[#F7F5EF]">
                   模式 A · Primary Artist
                 </span>
                 {listingTrack === "primary_artist" && (
-                  <span className="text-xs font-semibold text-[#9A3412]">
+                  <span className="text-xs font-semibold text-[#C63D2F]">
                     ✓ 已選擇
                   </span>
                 )}
               </div>
-              <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917] mt-2.5">
+              <h2 className="font-serif-gallery text-lg font-semibold text-[#1E1E20] mt-2.5">
                 藝術家本人直售建檔
               </h2>
-              <p className="text-xs text-[#57534E] mt-1 leading-relaxed">
+              <p className="text-xs text-[#5C6360] mt-1 leading-relaxed">
                 自動綁定創作者為本人，系統將核發唯一永久作品編號（
                 <span className="font-mono">ART-2026-XXXXX</span>）與親簽{" "}
                 <span className="font-mono">COA</span> 真品保證書編號，未來二級轉售永久享有 8% 追續權版稅。
@@ -555,8 +555,8 @@ export function StudioClient({
               onClick={() => setListingTrack("secondary_or_anonymous")}
               className={`rounded-2xl border p-5 text-left transition-all cursor-pointer ${
                 listingTrack === "secondary_or_anonymous"
-                  ? "border-[#9A3412] bg-white ring-1 ring-[#9A3412] shadow-xs"
-                  : "border-[#E7E5E4] bg-white/60 hover:border-[#1C1917]/40"
+                  ? "border-[#C63D2F] bg-white ring-1 ring-[#C63D2F] shadow-xs"
+                  : "border-[#DDDAD3] bg-white/60 hover:border-[#0B3D36]/40"
               }`}
             >
               <div className="flex items-center justify-between">
@@ -564,15 +564,15 @@ export function StudioClient({
                   模式 B · Secondary / Anonymous
                 </span>
                 {listingTrack === "secondary_or_anonymous" && (
-                  <span className="text-xs font-semibold text-[#9A3412]">
+                  <span className="text-xs font-semibold text-[#C63D2F]">
                     ✓ 已選擇
                   </span>
                 )}
               </div>
-              <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917] mt-2.5">
+              <h2 className="font-serif-gallery text-lg font-semibold text-[#1E1E20] mt-2.5">
                 藏家／畫廊二手或佚名上架
               </h2>
-              <p className="text-xs text-[#57534E] mt-1 leading-relaxed">
+              <p className="text-xs text-[#5C6360] mt-1 leading-relaxed">
                 支援指定既有藝術家、新建藝術家檔案，或勾選「作者不詳／佚名（Anonymous）」；須填寫完整來源、品況並簽署非贗品法律聲明。
               </p>
             </button>
@@ -594,25 +594,25 @@ export function StudioClient({
           />
 
           {/* 二、創作者與作品基本規格 */}
-          <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5">
-            <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917] border-b border-[#E7E5E4] pb-3">
+          <section className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-5">
+            <h3 className="font-serif-gallery text-lg font-semibold text-[#1E1E20] border-b border-[#DDDAD3] pb-3">
               二、創作者歸屬與作品實體規格
             </h3>
 
             {/* 創作者設定區 */}
             {listingTrack === "primary_artist" ? (
-              <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="text-[#78716C]">自動綁定創作者：</span>
-                  <strong className="text-[#1C1917] ml-1">{seller.name}</strong>
+                  <span className="text-[#5C6360]">自動綁定創作者：</span>
+                  <strong className="text-[#1E1E20] ml-1">{seller.name}</strong>
                 </div>
-                <span className="font-mono text-[11px] text-[#9A3412]">
+                <span className="font-mono text-[11px] text-[#C63D2F]">
                   送審時自動核發 ART-2026-XXXXX & COA-2026-XXXXX
                 </span>
               </div>
             ) : (
-              <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] p-4 space-y-3 text-xs">
-                <p className="font-semibold text-[#1C1917]">
+              <div className="rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] p-4 space-y-3 text-xs">
+                <p className="font-semibold text-[#1E1E20]">
                   選擇創作者建檔方式（賣家與作者分離）
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -626,14 +626,14 @@ export function StudioClient({
                   ].map((opt) => (
                     <label
                       key={opt.id}
-                      className="flex items-center gap-1.5 cursor-pointer text-[#1C1917]"
+                      className="flex items-center gap-1.5 cursor-pointer text-[#1E1E20]"
                     >
                       <input
                         type="radio"
                         name="artistMode"
                         checked={artistMode === opt.id}
                         onChange={() => setArtistMode(opt.id)}
-                        className="accent-[#9A3412]"
+                        className="accent-[#C63D2F]"
                       />
                       <span>{opt.label}</span>
                     </label>
@@ -644,7 +644,7 @@ export function StudioClient({
                   <select
                     value={selectedArtistId}
                     onChange={(e) => setSelectedArtistId(e.target.value)}
-                    className="w-full sm:w-80 rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-xs text-[#1C1917]"
+                    className="w-full sm:w-80 rounded-lg border border-[#DDDAD3] bg-white px-3 py-2 text-xs text-[#1E1E20]"
                   >
                     {initialData.artists.map((a) => (
                       <option key={a.artist_id} value={a.artist_id}>
@@ -661,20 +661,20 @@ export function StudioClient({
                       value={newArtistName}
                       onChange={(e) => setNewArtistName(e.target.value)}
                       placeholder="新藝術家姓名 / 藝名"
-                      className="rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-xs"
+                      className="rounded-lg border border-[#DDDAD3] bg-white px-3 py-2 text-xs"
                     />
                     <input
                       type="text"
                       value={newArtistLocation}
                       onChange={(e) => setNewArtistLocation(e.target.value)}
                       placeholder="創作地點（例如：京都, 日本）"
-                      className="rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-xs"
+                      className="rounded-lg border border-[#DDDAD3] bg-white px-3 py-2 text-xs"
                     />
                   </div>
                 )}
 
                 {artistMode === "anonymous" && (
-                  <p className="text-[11px] text-[#9A3412]">
+                  <p className="text-[11px] text-[#C63D2F]">
                     前台將標記為「作者不詳 / 佚名 (Anonymous)」，並引導藏家審閱下方填寫的年代、來源與品況報告。
                   </p>
                 )}
@@ -684,7 +684,7 @@ export function StudioClient({
             {/* 作品名稱、年代、媒材與真實尺寸 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
               <div className="sm:col-span-2 space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   作品標題 *
                 </label>
                 <input
@@ -693,24 +693,24 @@ export function StudioClient({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="例如：秋霧淡水河岸 (Autumn Mist over Tamsui)"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   創作年份
                 </label>
                 <input
                   type="number"
                   value={creationYear}
                   onChange={(e) => setCreationYear(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   媒材 *
                 </label>
                 <input
@@ -718,36 +718,36 @@ export function StudioClient({
                   required
                   value={medium}
                   onChange={(e) => setMedium(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   基底材
                 </label>
                 <input
                   type="text"
                   value={support}
                   onChange={(e) => setSupport(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   裝裱狀態
                 </label>
                 <input
                   type="text"
                   value={framing}
                   onChange={(e) => setFraming(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   高 Height (cm) *
                 </label>
                 <input
@@ -756,12 +756,12 @@ export function StudioClient({
                   min={5}
                   value={heightCm}
                   onChange={(e) => setHeightCm(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   寬 Width (cm) *
                 </label>
                 <input
@@ -770,12 +770,12 @@ export function StudioClient({
                   min={5}
                   value={widthCm}
                   onChange={(e) => setWidthCm(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   深 Depth (cm)
                 </label>
                 <input
@@ -783,15 +783,15 @@ export function StudioClient({
                   min={1}
                   value={depthCm}
                   onChange={(e) => setDepthCm(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs"
                 />
               </div>
             </div>
           </section>
 
           {/* 銷售與租賃策略設定 */}
-          <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 text-xs">
-            <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917] border-b border-[#E7E5E4] pb-3">
+          <section className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-5 text-xs">
+            <h3 className="font-serif-gallery text-lg font-semibold text-[#1E1E20] border-b border-[#DDDAD3] pb-3">
               三、銷售定價、AI 建議售價與即時賣家淨收益試算
             </h3>
 
@@ -819,11 +819,11 @@ export function StudioClient({
                   onClick={() => setOfferMode(m.id)}
                   className={`rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                     offerMode === m.id
-                      ? "border-[#9A3412] bg-[#9A3412]/5 text-[#9A3412]"
-                      : "border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E]"
+                      ? "border-[#C63D2F] bg-[#C63D2F]/5 text-[#C63D2F]"
+                      : "border-[#DDDAD3] bg-[#F7F5EF] text-[#5C6360]"
                   }`}
                 >
-                  <p className="font-semibold text-[#1C1917]">{m.title}</p>
+                  <p className="font-semibold text-[#1E1E20]">{m.title}</p>
                   <p className="text-[11px] mt-0.5">{m.desc}</p>
                 </button>
               ))}
@@ -835,7 +835,7 @@ export function StudioClient({
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="studio-price-input"
-                      className="block font-medium text-[#1C1917]"
+                      className="block font-medium text-[#1E1E20]"
                     >
                       買斷售價 (NT$) *
                     </label>
@@ -843,7 +843,7 @@ export function StudioClient({
                       type="button"
                       disabled={aiPricingLoading}
                       onClick={handleAiSuggestPricing}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#9A3412]/10 border border-[#9A3412]/30 px-2.5 py-0.5 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#C63D2F]/10 border border-[#C63D2F]/30 px-2.5 py-0.5 text-[11px] font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
                     >
                       {aiPricingLoading ? "估價計算中..." : "💰 AI 估價建議"}
                     </button>
@@ -855,7 +855,7 @@ export function StudioClient({
                     step={1000}
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                   />
                 </div>
               )}
@@ -865,7 +865,7 @@ export function StudioClient({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="studio-rent-input"
-                      className="block font-medium text-[#1C1917]"
+                      className="block font-medium text-[#1E1E20]"
                     >
                       每月租金 (NT$ / 月) *
                     </label>
@@ -876,12 +876,12 @@ export function StudioClient({
                       step={100}
                       value={monthlyRentPrice}
                       onChange={(e) => setMonthlyRentPrice(e.target.value)}
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block font-medium text-[#1C1917]">
+                    <label className="block font-medium text-[#1E1E20]">
                       出租中遇人求購策略 (`rented_buyout_policy`)
                     </label>
                     <select
@@ -889,7 +889,7 @@ export function StudioClient({
                       onChange={(e) =>
                         setBuyoutPolicy(e.target.value as typeof buyoutPolicy)
                       }
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs"
+                      className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs"
                     >
                       <option value="ROFR_48H">
                         ROFR_48H · 賦予現任租戶 48H 優先買斷權
@@ -910,14 +910,14 @@ export function StudioClient({
             {aiPricingResult && (
               <div
                 data-testid="ai-pricing-bubble"
-                className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-r from-amber-50/70 via-[#FAF9F6] to-white p-4 sm:p-5 space-y-3"
+                className="rounded-2xl border border-[#C63D2F]/30 bg-gradient-to-r from-amber-50/70 via-[#F7F5EF] to-white p-4 sm:p-5 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#9A3412] px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="rounded bg-[#C63D2F] px-2 py-0.5 text-[10px] font-semibold text-white">
                       💰 AI 智慧定價建議
                     </span>
-                    <span className="text-[11px] text-[#57534E]">
+                    <span className="text-[11px] text-[#5C6360]">
                       畫面面積 {aiPricingResult.areaCm2.toLocaleString()} cm² · 比對本館{" "}
                       {aiPricingResult.comparableCount} 件相似作品
                     </span>
@@ -925,7 +925,7 @@ export function StudioClient({
                   <button
                     type="button"
                     onClick={() => setAiPricingResult(null)}
-                    className="text-[11px] text-[#78716C] hover:text-[#1C1917] cursor-pointer"
+                    className="text-[11px] text-[#5C6360] hover:text-[#1E1E20] cursor-pointer"
                   >
                     收合 ✕
                   </button>
@@ -959,8 +959,8 @@ export function StudioClient({
                       onClick={() => setPrice(String(opt.val))}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                         opt.primary
-                          ? "bg-[#9A3412] text-white border-[#9A3412] hover:bg-[#7C2D12]"
-                          : "bg-white text-[#1C1917] border-[#E7E5E4] hover:border-[#9A3412] hover:text-[#9A3412]"
+                          ? "bg-[#C63D2F] text-white border-[#C63D2F] hover:bg-[#A83226]"
+                          : "bg-white text-[#1E1E20] border-[#DDDAD3] hover:border-[#C63D2F] hover:text-[#C63D2F]"
                       }`}
                     >
                       {opt.label}：{formatNTD(opt.val)}（點擊套用）
@@ -1003,16 +1003,16 @@ export function StudioClient({
           </section>
 
           {/* 作品簡介（含 AI 3 風格撰寫與色票萃取）、品況報告與來源存證 */}
-          <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E4] pb-3">
-              <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+          <section className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDDAD3] pb-3">
+              <h3 className="font-serif-gallery text-lg font-semibold text-[#1E1E20]">
                 四、作品簡介、AI 細節標籤（風格／色調／空間）與來源存證
               </h3>
               <button
                 type="button"
                 disabled={aiDescLoading}
                 onClick={handleAiGenerateDescription}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] px-4 py-1.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-60 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0B3D36] px-4 py-1.5 text-xs font-medium text-[#F7F5EF] hover:bg-[#C63D2F] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {aiDescLoading
                   ? "✨ AI 撰寫 3 種風格與萃取色票中..."
@@ -1035,10 +1035,10 @@ export function StudioClient({
                 ).map((styleObj) => (
                   <div
                     key={styleObj.label}
-                    className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3.5 flex flex-col justify-between gap-3"
+                    className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3.5 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="inline-block rounded-full bg-[#1C1917] px-2.5 py-0.5 text-[10px] font-medium text-[#FAF9F6]">
+                      <span className="inline-block rounded-full bg-[#0B3D36] px-2.5 py-0.5 text-[10px] font-medium text-[#F7F5EF]">
                         {styleObj.label}
                       </span>
                       <p className="text-xs text-[#44403C] leading-relaxed">
@@ -1048,7 +1048,7 @@ export function StudioClient({
                     <button
                       type="button"
                       onClick={() => setArtworkDescription(styleObj.text)}
-                      className="w-full rounded-full border border-[#9A3412] bg-white py-1.5 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                      className="w-full rounded-full border border-[#C63D2F] bg-white py-1.5 text-[11px] font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
                     >
                       一鍵套用此風格
                     </button>
@@ -1062,7 +1062,7 @@ export function StudioClient({
               <div className="space-y-1.5">
                 <label
                   htmlFor="studio-description-input"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#1E1E20]"
                 >
                   作品策展簡介（選填，可透過上方 AI 一鍵生成）
                 </label>
@@ -1072,19 +1072,19 @@ export function StudioClient({
                   value={artworkDescription}
                   onChange={(e) => setArtworkDescription(e.target.value)}
                   placeholder="描述作品的靈感來源、筆觸層次或適合懸掛的居家與商辦空間氛圍..."
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
-              <div className="space-y-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] p-3.5">
+              <div className="space-y-2.5 rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#1C1917]">
+                  <span className="text-[11px] font-semibold text-[#1E1E20]">
                     AI 自動辨識細節標籤（風格流派 · 主色調 · 適合空間）
                   </span>
                   <button
                     type="button"
                     onClick={handleOpenAiChatRefine}
-                    className="rounded-full border border-[#9A3412]/35 bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                    className="rounded-full border border-[#C63D2F]/35 bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
                   >
                     💬 開啟線上 AI 助理微調標籤 →
                   </button>
@@ -1092,12 +1092,12 @@ export function StudioClient({
 
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] text-[#57534E]">主色調：</span>
+                    <span className="text-[11px] text-[#5C6360]">主色調：</span>
                     {extractedColors.map((hex) => (
                       <span
                         key={hex}
                         title={hex}
-                        className="inline-flex items-center gap-1 rounded-full bg-white border border-[#E7E5E4] px-2 py-0.5 font-mono text-[10px] text-[#1C1917]"
+                        className="inline-flex items-center gap-1 rounded-full bg-white border border-[#DDDAD3] px-2 py-0.5 font-mono text-[10px] text-[#1E1E20]"
                       >
                         <span
                           className="h-3 w-3 rounded-full border border-black/15"
@@ -1109,11 +1109,11 @@ export function StudioClient({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] text-[#57534E]">風格流派：</span>
+                    <span className="text-[11px] text-[#5C6360]">風格流派：</span>
                     {extractedStyleTags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-white border border-[#E7E5E4] px-2.5 py-0.5 text-[10px] text-[#1C1917]"
+                        className="rounded-full bg-white border border-[#DDDAD3] px-2.5 py-0.5 text-[10px] text-[#1E1E20]"
                       >
                         #{tag}
                       </span>
@@ -1121,11 +1121,11 @@ export function StudioClient({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] text-[#57534E]">適合空間：</span>
+                    <span className="text-[11px] text-[#5C6360]">適合空間：</span>
                     {extractedSpaces.map((space) => (
                       <span
                         key={space}
-                        className="rounded-full bg-[#9A3412]/10 border border-[#9A3412]/25 px-2.5 py-0.5 text-[10px] font-medium text-[#9A3412]"
+                        className="rounded-full bg-[#C63D2F]/10 border border-[#C63D2F]/25 px-2.5 py-0.5 text-[10px] font-medium text-[#C63D2F]"
                       >
                         🏠 {space}
                       </span>
@@ -1137,7 +1137,7 @@ export function StudioClient({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   品況報告 (`condition_report`) *
                 </label>
                 <textarea
@@ -1145,12 +1145,12 @@ export function StudioClient({
                   required
                   value={conditionReport}
                   onChange={(e) => setConditionReport(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-medium text-[#1C1917]">
+                <label className="block font-medium text-[#1E1E20]">
                   作品來源說明 (`provenance_note`)
                   {listingTrack === "secondary_or_anonymous" ? " *" : "（選填）"}
                 </label>
@@ -1160,7 +1160,7 @@ export function StudioClient({
                   value={provenanceNote}
                   onChange={(e) => setProvenanceNote(e.target.value)}
                   placeholder="例如：2018 年購自台北畫廊博覽會，附原畫廊收據與簽名..."
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -1171,20 +1171,20 @@ export function StudioClient({
                   type="checkbox"
                   checked={legalAccepted}
                   onChange={(e) => setLegalAccepted(e.target.checked)}
-                  className="accent-[#9A3412] mt-0.5"
+                  className="accent-[#C63D2F] mt-0.5"
                 />
                 <span className="leading-relaxed">
                   <strong>合法所有權與非贗品法律聲明（必填）</strong>：本人聲明對本件送審藝術品擁有完全合法之處分與所有權，絕非贗品、贓物或侵權複製品，願就來源真實性負完全法律責任，並同意遵守{" "}
                   <Link
                     href="/policies/terms-of-service"
-                    className="text-[#9A3412] font-semibold underline underline-offset-2"
+                    className="text-[#C63D2F] font-semibold underline underline-offset-2"
                   >
                     使用者服務條款
                   </Link>{" "}
                   與{" "}
                   <Link
                     href="/policies/returns-and-claims"
-                    className="text-[#9A3412] font-semibold underline underline-offset-2"
+                    className="text-[#C63D2F] font-semibold underline underline-offset-2"
                   >
                     退換貨與理賠政策
                   </Link>
@@ -1222,26 +1222,26 @@ export function StudioClient({
               </div>
               <Link
                 href={`/artwork/${createdResult.artworkId}`}
-                className="rounded-full bg-[#1C1917] px-4 py-2 text-white hover:bg-[#9A3412]"
+                className="rounded-full bg-[#0B3D36] px-4 py-2 text-white hover:bg-[#C63D2F]"
               >
                 立即檢視永久作品頁 →
               </Link>
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#E7E5E4] bg-white p-5">
-            <p className="text-xs text-[#57534E] leading-relaxed">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#DDDAD3] bg-white p-5">
+            <p className="text-xs text-[#5C6360] leading-relaxed">
               點擊送出上架即表示您已詳閱並同意{" "}
               <Link
                 href="/policies/terms-of-service"
-                className="text-[#9A3412] font-medium underline underline-offset-2"
+                className="text-[#C63D2F] font-medium underline underline-offset-2"
               >
                 使用者服務條款
               </Link>{" "}
               （含 KYC 實名驗證、永久作品檔案與追續權分潤）及{" "}
               <Link
                 href="/policies/returns-and-claims"
-                className="text-[#9A3412] font-medium underline underline-offset-2"
+                className="text-[#C63D2F] font-medium underline underline-offset-2"
               >
                 退換貨與理賠政策
               </Link>{" "}
@@ -1250,7 +1250,7 @@ export function StudioClient({
             <button
               type="submit"
               disabled={submittingListing}
-              className="rounded-full bg-[#9A3412] px-8 py-3.5 text-sm font-medium text-white hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer shrink-0"
+              className="rounded-full bg-[#C63D2F] px-8 py-3.5 text-sm font-medium text-white hover:bg-[#A83226] disabled:opacity-60 transition-colors cursor-pointer shrink-0"
             >
               {submittingListing
                 ? "建檔並寫入 Supabase 中..."
@@ -1266,10 +1266,10 @@ export function StudioClient({
       {activeTab === "fulfillment" && (
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
+            <h2 className="font-serif-gallery text-xl font-semibold text-[#1E1E20]">
               待出貨訂單與防撞木箱裝箱存證
             </h2>
-            <p className="text-xs text-[#57534E] mt-1">
+            <p className="text-xs text-[#5C6360] mt-1">
               出貨前請務必透過 R2 上傳「作品正面現況、四邊防撞護角與封箱外觀照」，並登錄物流單號以啟動 14 天鑑賞期全額運輸險。
             </p>
           </div>
@@ -1280,9 +1280,9 @@ export function StudioClient({
               return (
                 <article
                   key={order.orderId}
-                  className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5 shadow-xs"
+                  className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-5 shadow-xs"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E5E4]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DDDAD3]">
                     <div className="flex items-center gap-4">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -1291,14 +1291,14 @@ export function StudioClient({
                         className="h-16 w-16 rounded-xl object-cover bg-stone-100"
                       />
                       <div>
-                        <p className="font-mono text-xs text-[#78716C]">
+                        <p className="font-mono text-xs text-[#5C6360]">
                           {order.orderId} · {order.artworkId} · 截止出貨日{" "}
                           {order.dueDate}
                         </p>
-                        <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+                        <h3 className="font-serif-gallery text-base font-semibold text-[#1E1E20]">
                           {order.title}
                         </h3>
-                        <p className="text-xs text-[#57534E]">
+                        <p className="text-xs text-[#5C6360]">
                           配送目標：{order.buyerArea} · 託管金額{" "}
                           {formatNTD(order.amount)}
                         </p>
@@ -1333,27 +1333,27 @@ export function StudioClient({
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2">
                     <div className="space-y-1 text-xs">
-                      <label className="block font-medium text-[#1C1917]">
+                      <label className="block font-medium text-[#1E1E20]">
                         藝術物流商
                       </label>
                       <select
-                        value={carrierMap[order.orderId] ?? "墨境藝術專車"}
+                        value={carrierMap[order.orderId] ?? "墨白朱青藝術專車"}
                         onChange={(e) =>
                           setCarrierMap((prev) => ({
                             ...prev,
                             [order.orderId]: e.target.value,
                           }))
                         }
-                        className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2.5 text-xs"
+                        className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2.5 text-xs"
                       >
-                        <option value="墨境藝術專車">墨境藝術專車（雙北白手套）</option>
+                        <option value="墨白朱青藝術專車">墨白朱青藝術專車（雙北白手套）</option>
                         <option value="黑貓藝術恆溫物流">黑貓藝術恆溫物流</option>
                         <option value="DHL Art Express">DHL Art Express 國際空運</option>
                       </select>
                     </div>
 
                     <div className="space-y-1 text-xs">
-                      <label className="block font-medium text-[#1C1917]">
+                      <label className="block font-medium text-[#1E1E20]">
                         物流追蹤單號
                       </label>
                       <input
@@ -1366,7 +1366,7 @@ export function StudioClient({
                           }))
                         }
                         placeholder="輸入追蹤單號，例如 TW-ART-992104"
-                        className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs font-mono"
+                        className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs font-mono"
                       />
                     </div>
 
@@ -1377,7 +1377,7 @@ export function StudioClient({
                           Array.from(new Set([...prev, order.orderId]))
                         )
                       }
-                      className="rounded-full bg-[#1C1917] py-2.5 px-5 text-xs font-medium text-white hover:bg-[#9A3412] transition-colors cursor-pointer"
+                      className="rounded-full bg-[#0B3D36] py-2.5 px-5 text-xs font-medium text-white hover:bg-[#C63D2F] transition-colors cursor-pointer"
                     >
                       {isDispatched ? "更新出貨與單號" : "確認出貨並鎖定防弊存證"}
                     </button>
@@ -1395,47 +1395,47 @@ export function StudioClient({
       {activeTab === "earnings" && (
         <section className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#57534E]">
+            <div className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#5C6360]">
                 PRIMARY DIRECT SALES
               </p>
-              <h3 className="text-xs font-semibold text-[#1C1917]">
+              <h3 className="text-xs font-semibold text-[#1E1E20]">
                 一級直售預估淨收益（扣 15% 佣金）
               </h3>
-              <p className="font-serif-gallery text-3xl font-semibold text-[#1C1917]">
+              <p className="font-serif-gallery text-3xl font-semibold text-[#1E1E20]">
                 {formatNTD(earningsSummary.primaryDirectNet)}
               </p>
-              <p className="text-[11px] text-[#78716C]">
+              <p className="text-[11px] text-[#5C6360]">
                 架上與售出總額：{formatNTD(earningsSummary.primaryDirectGross)}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#57534E]">
+            <div className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#5C6360]">
                 RENTAL DISPLAY REVENUE
               </p>
-              <h3 className="text-xs font-semibold text-[#1C1917]">
+              <h3 className="text-xs font-semibold text-[#1E1E20]">
                 租賃按展示天數拆算收益（70% 分潤）
               </h3>
-              <p className="font-serif-gallery text-3xl font-semibold text-[#1C1917]">
+              <p className="font-serif-gallery text-3xl font-semibold text-[#1E1E20]">
                 {formatNTD(earningsSummary.rentalShareNet)}
               </p>
-              <p className="text-[11px] text-[#78716C]">
+              <p className="text-[11px] text-[#5C6360]">
                 目前涵蓋 {earningsSummary.rentalLogs.length} 筆有效租賃展示紀錄
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-br from-white to-[#9A3412]/5 p-6 space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A3412]">
+            <div className="rounded-2xl border border-[#C63D2F]/30 bg-gradient-to-br from-white to-[#C63D2F]/5 p-6 space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#C63D2F]">
                 RESALE ROYALTY (5%–10%)
               </p>
-              <h3 className="text-xs font-semibold text-[#1C1917]">
+              <h3 className="text-xs font-semibold text-[#1E1E20]">
                 二級轉售自動獲得之藝術家追續權版稅
               </h3>
-              <p className="font-serif-gallery text-3xl font-semibold text-[#9A3412]">
+              <p className="font-serif-gallery text-3xl font-semibold text-[#C63D2F]">
                 {formatNTD(earningsSummary.resaleRoyaltyTotal)}
               </p>
-              <p className="text-[11px] text-[#57534E]">
+              <p className="text-[11px] text-[#5C6360]">
                 追蹤中二級釋出原作：
                 {earningsSummary.secondaryRelistedByOthers.length} 件
               </p>
@@ -1443,19 +1443,19 @@ export function StudioClient({
           </div>
 
           {/* 帳務分項明細表 */}
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E7E5E4] flex items-center justify-between">
-              <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#DDDAD3] flex items-center justify-between">
+              <h3 className="font-serif-gallery text-base font-semibold text-[#1E1E20]">
                 名下作品與版稅帳務明細
               </h3>
-              <span className="text-xs text-[#78716C]">
+              <span className="text-xs text-[#5C6360]">
                 依 Supabase 實時資料計算
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAF9F6] text-[#57534E] border-b border-[#E7E5E4]">
+                <thead className="bg-[#F7F5EF] text-[#5C6360] border-b border-[#DDDAD3]">
                   <tr>
                     <th className="px-6 py-3 font-medium">永久作品編號</th>
                     <th className="px-6 py-3 font-medium">作品名稱</th>
@@ -1466,7 +1466,7 @@ export function StudioClient({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E5E4]">
+                <tbody className="divide-y divide-[#DDDAD3]">
                   {earningsSummary.sellerArtworks.map((aw) => {
                     const isRelistRoyalty =
                       aw.activeListing?.listing_type === "Platform_Relist" &&
@@ -1478,14 +1478,14 @@ export function StudioClient({
                         )
                       : Math.round(priceVal * 0.85);
                     return (
-                      <tr key={aw.artwork_id} className="hover:bg-[#FAF9F6]/60">
-                        <td className="px-6 py-3.5 font-mono text-[#57534E]">
+                      <tr key={aw.artwork_id} className="hover:bg-[#F7F5EF]/60">
+                        <td className="px-6 py-3.5 font-mono text-[#5C6360]">
                           {aw.artwork_id}
                         </td>
-                        <td className="px-6 py-3.5 font-medium text-[#1C1917]">
+                        <td className="px-6 py-3.5 font-medium text-[#1E1E20]">
                           <Link
                             href={`/artwork/${aw.artwork_id}`}
-                            className="hover:text-[#9A3412] hover:underline"
+                            className="hover:text-[#C63D2F] hover:underline"
                           >
                             {aw.title}
                           </Link>
@@ -1494,7 +1494,7 @@ export function StudioClient({
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-[11px] ${
                               isRelistRoyalty
-                                ? "bg-[#9A3412]/10 text-[#9A3412] font-medium"
+                                ? "bg-[#C63D2F]/10 text-[#C63D2F] font-medium"
                                 : "bg-stone-100 text-[#44403C]"
                             }`}
                           >
@@ -1503,10 +1503,10 @@ export function StudioClient({
                               : "一級直售 / 代理上架"}
                           </span>
                         </td>
-                        <td className="px-6 py-3.5 font-mono text-[11px] text-[#57534E]">
+                        <td className="px-6 py-3.5 font-mono text-[11px] text-[#5C6360]">
                           {aw.current_status}
                         </td>
-                        <td className="px-6 py-3.5 text-right font-semibold text-[#1C1917]">
+                        <td className="px-6 py-3.5 text-right font-semibold text-[#1E1E20]">
                           {formatNTD(amount)}
                         </td>
                       </tr>
@@ -1514,11 +1514,11 @@ export function StudioClient({
                   })}
 
                   {earningsSummary.rentalLogs.map((rl) => (
-                    <tr key={rl.log_id} className="hover:bg-[#FAF9F6]/60">
-                      <td className="px-6 py-3.5 font-mono text-[#57534E]">
+                    <tr key={rl.log_id} className="hover:bg-[#F7F5EF]/60">
+                      <td className="px-6 py-3.5 font-mono text-[#5C6360]">
                         {rl.artwork_id}
                       </td>
-                      <td className="px-6 py-3.5 font-medium text-[#1C1917]">
+                      <td className="px-6 py-3.5 font-medium text-[#1E1E20]">
                         {rl.artwork_title}（自 {formatDateZh(rl.rent_start_date)} 起租）
                       </td>
                       <td className="px-6 py-3.5">
@@ -1526,7 +1526,7 @@ export function StudioClient({
                           租賃展示天數分潤 (70%)
                         </span>
                       </td>
-                      <td className="px-6 py-3.5 font-mono text-[11px] text-[#57534E]">
+                      <td className="px-6 py-3.5 font-mono text-[11px] text-[#5C6360]">
                         {rl.swap_status}
                       </td>
                       <td className="px-6 py-3.5 text-right font-semibold text-emerald-800">

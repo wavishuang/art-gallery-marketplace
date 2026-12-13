@@ -77,47 +77,47 @@ export function LegalDocumentLayout({
   children,
 }: LegalDocumentLayoutProps) {
   return (
-    <div className="bg-[#FAF9F6] min-h-screen">
+    <div className="bg-[#F7F5EF] min-h-screen">
       {/* 頁首典雅文件標題區 */}
-      <div className="border-b border-[#E7E5E4] bg-white">
+      <div className="border-b border-[#DDDAD3] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <nav
             aria-label="麵包屑導覽"
-            className="print:hidden flex flex-wrap items-center gap-2 text-xs text-[#78716C] mb-5"
+            className="print:hidden flex flex-wrap items-center gap-2 text-xs text-[#5C6360] mb-5"
           >
-            <Link href="/" className="hover:text-[#1C1917] transition-colors">
+            <Link href="/" className="hover:text-[#1E1E20] transition-colors">
               首頁
             </Link>
             <span>/</span>
             <span>法務合規與服務中心</span>
             <span>/</span>
-            <span className="text-[#1C1917] font-medium">{title}</span>
+            <span className="text-[#1E1E20] font-medium">{title}</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9A3412]/10 border border-[#9A3412]/25 px-3 py-1 text-[11px] font-medium tracking-wider text-[#9A3412]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C63D2F]/10 border border-[#C63D2F]/25 px-3 py-1 text-[11px] font-medium tracking-wider text-[#C63D2F]">
                   {eyebrow}
                 </span>
-                <span className="font-mono text-[11px] text-[#78716C]">
+                <span className="font-mono text-[11px] text-[#5C6360]">
                   {documentCode}
                 </span>
               </div>
 
-              <h1 className="font-serif-gallery text-3xl sm:text-4xl font-semibold tracking-tight text-[#1C1917]">
+              <h1 className="font-serif-gallery text-3xl sm:text-4xl font-semibold tracking-tight text-[#1E1E20]">
                 {title}
               </h1>
 
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#57534E]">
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[#5C6360]">
                 {subtitle}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-4 py-2.5 text-xs">
-                <span className="text-[#78716C]">最後更新日期：</span>
-                <span className="font-semibold text-[#1C1917]">{lastUpdated}</span>
+              <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-4 py-2.5 text-xs">
+                <span className="text-[#5C6360]">最後更新日期：</span>
+                <span className="font-semibold text-[#1E1E20]">{lastUpdated}</span>
               </div>
               <PrintDocumentButton />
             </div>
@@ -125,8 +125,8 @@ export function LegalDocumentLayout({
 
           {/* 行動版快速章節導覽列 */}
           {sections.length > 0 && (
-            <div className="lg:hidden print:hidden mt-6 pt-5 border-t border-[#E7E5E4]">
-              <p className="text-[11px] font-semibold tracking-wider uppercase text-[#78716C] mb-2.5">
+            <div className="lg:hidden print:hidden mt-6 pt-5 border-t border-[#DDDAD3]">
+              <p className="text-[11px] font-semibold tracking-wider uppercase text-[#5C6360] mb-2.5">
                 章節快速跳轉
               </p>
               <div className="flex flex-wrap gap-2">
@@ -134,9 +134,9 @@ export function LegalDocumentLayout({
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-1.5 text-xs text-[#57534E] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-1.5 text-xs text-[#5C6360] hover:border-[#C63D2F] hover:text-[#C63D2F] transition-colors"
                   >
-                    <span className="font-mono text-[10px] text-[#9A3412]">
+                    <span className="font-mono text-[10px] text-[#C63D2F]">
                       {section.number}
                     </span>
                     <span>{section.title}</span>
@@ -156,9 +156,9 @@ export function LegalDocumentLayout({
             {sections.length > 0 && (
               <nav
                 aria-label="本頁章節目錄"
-                className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-3"
+                className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-3"
               >
-                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78716C]">
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6360]">
                   章節快速目錄
                 </p>
                 <ol className="space-y-2 text-xs">
@@ -166,9 +166,9 @@ export function LegalDocumentLayout({
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className="group flex items-start gap-2.5 rounded-lg px-2 py-1.5 text-[#57534E] hover:bg-[#FAF9F6] hover:text-[#1C1917] transition-colors"
+                        className="group flex items-start gap-2.5 rounded-lg px-2 py-1.5 text-[#5C6360] hover:bg-[#F7F5EF] hover:text-[#1E1E20] transition-colors"
                       >
-                        <span className="font-mono text-[11px] text-[#9A3412] pt-0.5 shrink-0">
+                        <span className="font-mono text-[11px] text-[#C63D2F] pt-0.5 shrink-0">
                           {section.number}
                         </span>
                         <span className="leading-snug group-hover:underline underline-offset-4">
@@ -181,8 +181,8 @@ export function LegalDocumentLayout({
               </nav>
             )}
 
-            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-3">
-              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78716C]">
+            <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-3">
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6360]">
                 法務合規與服務中心
               </p>
               <ul className="space-y-1.5 text-xs">
@@ -194,8 +194,8 @@ export function LegalDocumentLayout({
                         href={item.href}
                         className={`block rounded-xl px-3 py-2.5 transition-colors ${
                           isActive
-                            ? "bg-[#9A3412]/10 text-[#9A3412] font-semibold border border-[#9A3412]/25"
-                            : "text-[#57534E] hover:bg-[#FAF9F6] hover:text-[#1C1917]"
+                            ? "bg-[#C63D2F]/10 text-[#C63D2F] font-semibold border border-[#C63D2F]/25"
+                            : "text-[#5C6360] hover:bg-[#F7F5EF] hover:text-[#1E1E20]"
                         }`}
                       >
                         <span className="block">{item.label}</span>
@@ -209,7 +209,7 @@ export function LegalDocumentLayout({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E5E4] bg-[#1C1917] p-5 text-[#FAF9F6] space-y-2.5">
+            <div className="rounded-2xl border border-[#DDDAD3] bg-[#0B3D36] p-5 text-[#F7F5EF] space-y-2.5">
               <p className="font-serif-gallery text-sm font-semibold">
                 需要條款釋疑或專人協助？
               </p>
@@ -218,7 +218,7 @@ export function LegalDocumentLayout({
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1 rounded-full bg-[#9A3412] px-4 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] transition-colors"
+                className="inline-flex items-center gap-1 rounded-full bg-[#C63D2F] px-4 py-2 text-xs font-medium text-white hover:bg-[#A83226] transition-colors"
               >
                 前往聯絡我們 →
               </Link>
@@ -228,13 +228,13 @@ export function LegalDocumentLayout({
           {/* 右側正式法律條文閱讀區 */}
           <article className="lg:col-span-9 print:col-span-12 space-y-8 min-w-0">
             {/* 重點提示 Callout */}
-            <div className="rounded-2xl border border-[#9A3412]/25 bg-white p-6 shadow-xs border-l-4 border-l-[#9A3412]">
+            <div className="rounded-2xl border border-[#C63D2F]/25 bg-white p-6 shadow-xs border-l-4 border-l-[#C63D2F]">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#9A3412]/10 text-xs font-semibold text-[#9A3412]">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C63D2F]/10 text-xs font-semibold text-[#C63D2F]">
                   !
                 </span>
-                <div className="space-y-1.5 text-sm leading-relaxed text-[#57534E]">
-                  <h2 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+                <div className="space-y-1.5 text-sm leading-relaxed text-[#5C6360]">
+                  <h2 className="font-serif-gallery text-base font-semibold text-[#1E1E20]">
                     {calloutTitle}
                   </h2>
                   <div>{calloutBody}</div>
@@ -246,40 +246,40 @@ export function LegalDocumentLayout({
             <div className="space-y-8">{children}</div>
 
             {/* 文件頁尾法務聲明 */}
-            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 text-xs text-[#57534E] space-y-2.5 leading-relaxed">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E5E4] pb-3">
-                <span className="font-semibold text-[#1C1917]">
-                  墨境畫廊 MOJING GALLERY · 營運合規與金流審查揭露
+            <div className="rounded-2xl border border-[#DDDAD3] bg-white p-6 text-xs text-[#5C6360] space-y-2.5 leading-relaxed">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDDAD3] pb-3">
+                <span className="font-semibold text-[#1E1E20]">
+                  墨白朱青｜ARTINTO · 營運合規與金流審查揭露
                 </span>
-                <span className="font-mono text-[11px] text-[#78716C]">
+                <span className="font-mono text-[11px] text-[#5C6360]">
                   Effective {lastUpdated}
                 </span>
               </div>
               <p>
                 本文件依中華民國《消費者保護法》、《民法》、《個人資料保護法》及國際高端藝術品電商交易慣例訂定，並符合第三方金流機構（Stripe、藍新金流 NewebPay、綠界科技 ECPay）之高單價商品託管與風控審查要求。本平台保留因應法規修訂或服務升級更新條款之權利，重大變更將於生效日前 14 日於網站首頁與會員信箱公告。
               </p>
-              <div className="print:hidden pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[#1C1917] font-medium">
+              <div className="print:hidden pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[#1E1E20] font-medium">
                 <Link
                   href="/return-policy"
-                  className="hover:text-[#9A3412] underline underline-offset-4"
+                  className="hover:text-[#C63D2F] underline underline-offset-4"
                 >
                   退換貨政策
                 </Link>
                 <Link
                   href="/privacy-policy"
-                  className="hover:text-[#9A3412] underline underline-offset-4"
+                  className="hover:text-[#C63D2F] underline underline-offset-4"
                 >
                   隱私權政策
                 </Link>
                 <Link
                   href="/terms-of-service"
-                  className="hover:text-[#9A3412] underline underline-offset-4"
+                  className="hover:text-[#C63D2F] underline underline-offset-4"
                 >
                   使用條款
                 </Link>
                 <Link
                   href="/contact"
-                  className="hover:text-[#9A3412] underline underline-offset-4"
+                  className="hover:text-[#C63D2F] underline underline-offset-4"
                 >
                   聯絡方式
                 </Link>

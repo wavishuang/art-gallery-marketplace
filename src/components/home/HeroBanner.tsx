@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 
 interface HeroSlide {
-  id: "exhibition" | "rental";
+  id: "spatial" | "b2b";
   tabLabel: string;
   eyebrow: string;
-  title: string;
+  headlineZh: string;
+  headlineEn: string;
   subtitle: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
@@ -20,36 +21,41 @@ interface HeroSlide {
 
 const SLIDES: HeroSlide[] = [
   {
-    id: "exhibition",
-    tabLabel: "當期特展",
-    eyebrow: "AUTUMN CURATION 2026 · 亞洲當代美術館策展",
-    title: "靜水、山嵐與留白之間",
+    id: "spatial",
+    tabLabel: "空間美學原創收藏",
+    eyebrow: "ARTINTO · ONLINE SPATIAL ART GALLERY",
+    headlineZh: "在留白的日常裡，點亮一抹朱青。",
+    headlineEn: "Art into quiet spaces.",
     subtitle:
-      "精選台灣與東亞當代原創油畫、礦物水墨與二級釋出典藏。每一件作品皆擁有永久身分編號、完整流轉履歷與 14 天鑑賞期資金託管。",
-    primaryCta: { label: "探索當期特展作品", href: "/explore" },
-    secondaryCta: { label: "鑑賞焦點原作", href: "/artwork/ART-2026-00001" },
+      "為空間尋找合適的視覺節奏。精選當代原創畫作與合作畫廊館藏，透明標價、雙語原創保證書（COA）、標準化防護包材盒與 7 天鑑賞期資金託管，陪您開啟第一件原創收藏。",
+    primaryCta: { label: "探索原創作品", href: "/explore" },
+    secondaryCta: {
+      label: "提交空間詢價（B2B）",
+      href: "/b2b-inquiry",
+    },
     imageUrl:
       "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=1600",
     captionTitle: "晨霧中的淡海 · 林澄川",
-    captionMeta: "油畫 90 × 120 cm · NT$ 128,000 · 支援虛擬試掛",
+    captionMeta: "油畫 90 × 120 cm · NT$ 128,000 · 原創現貨直購",
     featuredArtworkId: "ART-2026-00001",
   },
   {
-    id: "rental",
-    tabLabel: "企業與居家藝術租賃",
-    eyebrow: "ART RENTAL & ANNUAL SWAP · 以租代買 100% 折抵",
-    title: "讓真跡走入空間，每月自由換畫",
+    id: "b2b",
+    tabLabel: "B2B 設計師與建案選畫專案",
+    eyebrow: "FOR TRADE · COMMERCIAL & RESIDENTIAL SPACES",
+    headlineZh: "讓原創畫作肌理，成為建築的靜謐焦點。",
+    headlineEn: "Curated art for architecture & interiors.",
     subtitle:
-      "無論是企業接待大廳、建築事務所或居家客廳主牆，皆可選擇單件彈性月租或年度換畫訂閱制；租期內隨時可將累積租金折抵買斷，讓收藏不再猶豫。",
-    primaryCta: { label: "瀏覽可租賃與換畫作品", href: "/explore?rentable=1" },
+      "專為室內設計師、建築事務所、飯店與建案公設打造的軟裝選畫媒合服務。上傳空間平面圖或牆面照片，由策展顧問為您配置專屬原創作品清單與藝術家風格委託提案。",
+    primaryCta: { label: "提交空間專案詢價", href: "/b2b-inquiry" },
     secondaryCta: {
-      label: "檢視 48H 優先買斷範例",
-      href: "/artwork/ART-2026-00004",
+      label: "藝術家風格委託（Commission）",
+      href: "/b2b-inquiry?type=commission",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=1600",
     captionTitle: "夜泊基隆港 · 林澄川",
-    captionMeta: "月租 NT$ 5,800 起 · 年度換畫訂閱 · 48H 優先買斷保障",
+    captionMeta: "油畫 110 × 145 cm · 建案公設與接待大廳焦點配置",
     featuredArtworkId: "ART-2026-00004",
   },
 ];
@@ -60,10 +66,10 @@ export function HeroBanner() {
   const slide = SLIDES[activeIndex];
 
   return (
-    <section className="border-b border-[#E7E5E4] bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        {/* 切換標籤 */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+    <section className="border-b border-[#DDDAD3] bg-[#F7F5EF]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        {/* 極簡策展視角切換 */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-8 sm:mb-10">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
@@ -71,8 +77,8 @@ export function HeroBanner() {
               onClick={() => setActiveIndex(idx)}
               className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-wide border transition-colors cursor-pointer ${
                 idx === activeIndex
-                  ? "bg-[#1C1917] text-[#FAF9F6] border-[#1C1917]"
-                  : "bg-[#FAF9F6] text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917] hover:text-[#1C1917]"
+                  ? "bg-[#0B3D36] text-[#F7F5EF] border-[#0B3D36]"
+                  : "bg-white text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36] hover:text-[#0B3D36]"
               }`}
             >
               {idx === 0 ? "01 · " : "02 · "}
@@ -81,94 +87,103 @@ export function HeroBanner() {
           ))}
         </div>
 
-        {/* 主視覺雙欄留白構圖 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-5 space-y-6">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#9A3412] font-medium">
+        {/* 75% 雲白留白 × 15% 深墨綠 × 10% 朱青點綴 雙欄構圖 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#2A5C6A] font-medium">
               {slide.eyebrow}
             </p>
-            <h1 className="font-serif-gallery text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#1C1917] leading-[1.2]">
-              {slide.title}
-            </h1>
-            <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
+
+            <div className="space-y-3">
+              <h1 className="font-serif-gallery text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#0B3D36] leading-[1.24] tracking-[0.05em]">
+                {slide.headlineZh}
+              </h1>
+              <p className="font-serif-gallery italic text-xl sm:text-2xl font-medium text-[#5C6360] tracking-[0.04em]">
+                {slide.headlineEn}
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-[15px] text-[#1E1E20]/85 leading-[1.8] max-w-xl">
               {slide.subtitle}
             </p>
 
+            {/* Phase 1 MVP 主次行動按鈕：現代朱砂主 CTA ＋ 沉靜青瓷 B2B 次 CTA */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => openAiDrawerWithPrompt()}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#9A3412] px-6 py-3 text-sm font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer shadow-xs"
-              >
-                <span className="h-2 w-2 rounded-full bg-amber-300" />
-                <span>AI 線上協助 / 尋找畫作</span>
-              </button>
               <Link
                 href={slide.primaryCta.href}
-                className="inline-flex items-center justify-center rounded-full border border-[#1C1917] px-5 py-3 text-sm font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-[#C63D2F] px-6 py-3 text-sm font-medium text-[#F7F5EF] hover:bg-[#A83226] transition-colors"
               >
                 {slide.primaryCta.label}
               </Link>
               <Link
                 href={slide.secondaryCta.href}
-                className="inline-flex items-center justify-center text-xs font-medium text-[#57534E] hover:text-[#9A3412] underline underline-offset-4 transition-colors px-1 py-2"
+                className="inline-flex items-center justify-center rounded-full bg-[#2A5C6A] px-6 py-3 text-sm font-medium text-[#F7F5EF] hover:bg-[#204854] transition-colors"
               >
-                {slide.secondaryCta.label} →
+                {slide.secondaryCta.label}
               </Link>
+              <button
+                type="button"
+                onClick={() => openAiDrawerWithPrompt()}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0B3D36] bg-white px-5 py-3 text-xs sm:text-sm font-medium text-[#0B3D36] hover:bg-[#0B3D36] hover:text-[#F7F5EF] transition-colors cursor-pointer"
+              >
+                <span>✨ AI 藝術顧問線上挑畫</span>
+              </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E7E5E4]">
+            {/* 關鍵履約保障指標（等寬數字對齊） */}
+            <div className="grid grid-cols-3 gap-4 pt-7 border-t border-[#DDDAD3]">
               <div>
-                <p className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
-                  100%
+                <p className="font-serif-gallery text-2xl font-semibold text-[#0B3D36] font-tabular">
+                  7 天
                 </p>
-                <p className="text-[11px] text-[#57534E] mt-0.5">
-                  永久作品履歷保留
+                <p className="text-[11px] text-[#5C6360] mt-1">
+                  鑑賞期履約資金託管
                 </p>
               </div>
               <div>
-                <p className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
-                  14 天
+                <p className="font-serif-gallery text-2xl font-semibold text-[#0B3D36] font-tabular">
+                  COA
                 </p>
-                <p className="text-[11px] text-[#57534E] mt-0.5">
-                  鑑賞期資金託管
+                <p className="text-[11px] text-[#5C6360] mt-1">
+                  雙語原創真品保證書
                 </p>
               </div>
               <div>
-                <p className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
-                  5–10%
+                <p className="font-serif-gallery text-2xl font-semibold text-[#2A5C6A] font-tabular">
+                  B2B
                 </p>
-                <p className="text-[11px] text-[#57534E] mt-0.5">
-                  二級轉售追續權版稅
+                <p className="text-[11px] text-[#5C6360] mt-1">
+                  商業與住宅軟裝選畫
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          {/* 右側純淨原作視覺（無促銷角標遮擋畫作） */}
+          <div className="lg:col-span-6">
             <Link
               href={`/artwork/${slide.featuredArtworkId}`}
-              className="group block relative rounded-2xl overflow-hidden bg-[#F5F3EE] border border-[#E7E5E4] shadow-[0_24px_60px_rgba(28,25,23,0.08)]"
+              className="group block rounded-2xl overflow-hidden bg-white border border-[#DDDAD3] hover:border-[#0B3D36]/40 transition-colors"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#E8E6E1]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={slide.imageUrl}
                   alt={slide.captionTitle}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </div>
-              <div className="bg-white/95 backdrop-blur-sm px-5 py-3.5 border-t border-[#E7E5E4] flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-white px-5 py-4 border-t border-[#DDDAD3] flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-serif-gallery text-sm font-semibold text-[#1C1917]">
+                  <p className="font-serif-gallery text-base font-semibold text-[#0B3D36]">
                     {slide.captionTitle}
                   </p>
-                  <p className="text-xs text-[#57534E] mt-0.5">
+                  <p className="text-xs text-[#5C6360] mt-0.5 font-tabular">
                     {slide.captionMeta}
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#9A3412] group-hover:translate-x-0.5 transition-transform">
-                  前往作品永久頁 →
+                <span className="text-xs font-medium text-[#C63D2F] group-hover:translate-x-0.5 transition-transform">
+                  鑑賞原作與履歷 →
                 </span>
               </div>
             </Link>

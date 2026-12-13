@@ -288,12 +288,12 @@ export function AiPhotoEnhancer({
       aria-label="AI 光源與角度修圖器"
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 backdrop-blur-[2px] p-3 sm:p-6 overflow-y-auto"
     >
-      <div className="w-full max-w-5xl rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] shadow-2xl overflow-hidden my-2">
+      <div className="w-full max-w-5xl rounded-2xl border border-[#DDDAD3] bg-[#F7F5EF] shadow-2xl overflow-hidden my-2">
         {/* 頂部標題與保真宣言 */}
-        <div className="bg-[#1C1917] text-[#FAF9F6] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#0B3D36] text-[#F7F5EF] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-[#9A3412] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white">
+              <span className="rounded bg-[#C63D2F] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white">
                 🛡️ 原畫色彩與筆觸保真鎖定
               </span>
               <span className="text-[11px] text-stone-300">
@@ -318,7 +318,7 @@ export function AiPhotoEnhancer({
           {/* 左側 7 欄：Before / After 分割對比預覽區 */}
           <div className="lg:col-span-7 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-[#57534E]">
+              <span className="text-[#5C6360]">
                 左右拖曳下方滑桿即時比對校正前後保真效果
               </span>
               <div>
@@ -332,7 +332,7 @@ export function AiPhotoEnhancer({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1 text-[11px] text-[#1C1917] hover:border-[#1C1917] cursor-pointer"
+                  className="rounded-full border border-[#DDDAD3] bg-white px-3 py-1 text-[11px] text-[#1E1E20] hover:border-[#0B3D36] cursor-pointer"
                 >
                   更換本機原圖
                 </button>
@@ -344,7 +344,7 @@ export function AiPhotoEnhancer({
                 {loadError}
               </div>
             ) : (
-              <div className="relative rounded-xl border border-[#E7E5E4] bg-[#ECEAE4] overflow-hidden select-none aspect-[4/3] flex items-center justify-center">
+              <div className="relative rounded-xl border border-[#DDDAD3] bg-[#ECEAE4] overflow-hidden select-none aspect-[4/3] flex items-center justify-center">
                 {/* 校正後底層 (After) */}
                 <canvas
                   ref={afterCanvasRef}
@@ -370,22 +370,22 @@ export function AiPhotoEnhancer({
                   className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.6)]"
                   style={{ left: `${splitPct}%` }}
                 >
-                  <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-7 w-7 rounded-full bg-[#1C1917] text-white text-[10px] flex items-center justify-center border-2 border-white shadow">
+                  <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-7 w-7 rounded-full bg-[#0B3D36] text-white text-[10px] flex items-center justify-center border-2 border-white shadow">
                     ⇄
                   </span>
                 </div>
 
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#1C1917]/75 px-2.5 py-0.5 text-[10px] text-white">
+                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#0B3D36]/75 px-2.5 py-0.5 text-[10px] text-white">
                   校正前（原圖）
                 </span>
-                <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[#9A3412]/85 px-2.5 py-0.5 text-[10px] text-white">
+                <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[#C63D2F]/85 px-2.5 py-0.5 text-[10px] text-white">
                   校正後（保真還原）
                 </span>
               </div>
             )}
 
             {/* 前後對比滑桿 */}
-            <div className="flex items-center gap-3 text-[11px] text-[#57534E]">
+            <div className="flex items-center gap-3 text-[11px] text-[#5C6360]">
               <span className="shrink-0">原圖</span>
               <input
                 type="range"
@@ -394,50 +394,50 @@ export function AiPhotoEnhancer({
                 max={100}
                 value={splitPct}
                 onChange={(e) => setSplitPct(Number(e.target.value))}
-                className="flex-1 accent-[#9A3412]"
+                className="flex-1 accent-[#C63D2F]"
               />
               <span className="shrink-0">校正後 ({splitPct}%)</span>
             </div>
           </div>
 
           {/* 右側 5 欄：角度校正 + 光源白平衡控制面板 */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-5 text-xs">
+          <div className="lg:col-span-5 rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-5 text-xs">
             {/* 一鍵智慧補光與白平衡還原 */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleSmartAutoEnhance}
-                className="flex-1 rounded-full bg-[#9A3412] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer"
+                className="flex-1 rounded-full bg-[#C63D2F] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#A83226] transition-colors cursor-pointer"
               >
                 ✨ 一鍵智慧補光與白平衡還原
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="rounded-full border border-[#E7E5E4] px-3.5 py-2.5 text-xs text-[#57534E] hover:text-[#1C1917] cursor-pointer"
+                className="rounded-full border border-[#DDDAD3] px-3.5 py-2.5 text-xs text-[#5C6360] hover:text-[#1E1E20] cursor-pointer"
               >
                 重設
               </button>
             </div>
 
             {/* 角度校正 */}
-            <div className="space-y-3 pt-3 border-t border-[#E7E5E4]">
+            <div className="space-y-3 pt-3 border-t border-[#DDDAD3]">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-[#1C1917]">
+                <h3 className="font-semibold text-[#1E1E20]">
                   1. 拍攝角度與矩形拉正
                 </h3>
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     onClick={() => setRotation90((r) => (r - 90) % 360)}
-                    className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1 text-[11px] hover:border-[#1C1917] cursor-pointer"
+                    className="rounded-lg border border-[#DDDAD3] bg-[#F7F5EF] px-2.5 py-1 text-[11px] hover:border-[#0B3D36] cursor-pointer"
                   >
                     ↺ -90°
                   </button>
                   <button
                     type="button"
                     onClick={() => setRotation90((r) => (r + 90) % 360)}
-                    className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1 text-[11px] hover:border-[#1C1917] cursor-pointer"
+                    className="rounded-lg border border-[#DDDAD3] bg-[#F7F5EF] px-2.5 py-1 text-[11px] hover:border-[#0B3D36] cursor-pointer"
                   >
                     ↻ +90°
                   </button>
@@ -445,9 +445,9 @@ export function AiPhotoEnhancer({
               </div>
 
               <label className="block space-y-1">
-                <div className="flex justify-between text-[11px] text-[#57534E]">
+                <div className="flex justify-between text-[11px] text-[#5C6360]">
                   <span>微調傾角（拉正歪斜）</span>
-                  <span className="font-mono text-[#1C1917]">{tiltDeg}°</span>
+                  <span className="font-mono text-[#1E1E20]">{tiltDeg}°</span>
                 </div>
                 <input
                   type="range"
@@ -456,14 +456,14 @@ export function AiPhotoEnhancer({
                   step={0.5}
                   value={tiltDeg}
                   onChange={(e) => setTiltDeg(Number(e.target.value))}
-                  className="w-full accent-[#1C1917]"
+                  className="w-full accent-[#1E1E20]"
                 />
               </label>
 
               <label className="block space-y-1">
-                <div className="flex justify-between text-[11px] text-[#57534E]">
+                <div className="flex justify-between text-[11px] text-[#5C6360]">
                   <span>四邊留邊裁切比例</span>
-                  <span className="font-mono text-[#1C1917]">
+                  <span className="font-mono text-[#1E1E20]">
                     {cropInsetPct}%
                   </span>
                 </div>
@@ -474,14 +474,14 @@ export function AiPhotoEnhancer({
                   step={1}
                   value={cropInsetPct}
                   onChange={(e) => setCropInsetPct(Number(e.target.value))}
-                  className="w-full accent-[#1C1917]"
+                  className="w-full accent-[#1E1E20]"
                 />
               </label>
             </div>
 
             {/* 光源與白平衡微調 */}
-            <div className="space-y-3 pt-3 border-t border-[#E7E5E4]">
-              <h3 className="font-semibold text-[#1C1917]">
+            <div className="space-y-3 pt-3 border-t border-[#DDDAD3]">
+              <h3 className="font-semibold text-[#1E1E20]">
                 2. 光源與白平衡校正
               </h3>
 
@@ -516,9 +516,9 @@ export function AiPhotoEnhancer({
                 },
               ].map((ctrl) => (
                 <label key={ctrl.label} className="block space-y-1">
-                  <div className="flex justify-between text-[11px] text-[#57534E]">
+                  <div className="flex justify-between text-[11px] text-[#5C6360]">
                     <span>{ctrl.label}</span>
-                    <span className="font-mono text-[#1C1917]">
+                    <span className="font-mono text-[#1E1E20]">
                       {ctrl.value > 0 ? `+${ctrl.value}` : ctrl.value}
                     </span>
                   </div>
@@ -528,7 +528,7 @@ export function AiPhotoEnhancer({
                     max={ctrl.max}
                     value={ctrl.value}
                     onChange={(e) => ctrl.setter(Number(e.target.value))}
-                    className="w-full accent-[#9A3412]"
+                    className="w-full accent-[#C63D2F]"
                   />
                 </label>
               ))}
@@ -545,7 +545,7 @@ export function AiPhotoEnhancer({
                 type="button"
                 disabled={uploading || !imageLoaded}
                 onClick={handleExportAndUpload}
-                className="w-full rounded-full bg-[#1C1917] py-3 px-4 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-50 transition-colors cursor-pointer"
+                className="w-full rounded-full bg-[#0B3D36] py-3 px-4 text-xs font-medium text-[#F7F5EF] hover:bg-[#C63D2F] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {uploading
                   ? "正在匯出並上傳至 Cloudflare R2..."

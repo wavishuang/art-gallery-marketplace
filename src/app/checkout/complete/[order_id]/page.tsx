@@ -6,7 +6,7 @@ import { OrderCompleteClient } from "@/components/checkout/OrderCompleteClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "訂單完成與匯款回報 | 墨境畫廊 MOJING GALLERY",
+  title: "訂單完成與匯款回報 | 墨白朱青｜ARTINTO",
   description: "檢視銀行匯款專戶資訊、匯款截止倒數，並回報匯款帳號後五碼以進入人工核帳託管流程。",
 };
 
@@ -25,7 +25,7 @@ export default async function OrderCompletePage({
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6]">
+    <main className="min-h-screen bg-[#F7F5EF]">
       <OrderCompleteClient initialOrder={order} />
     </main>
   );

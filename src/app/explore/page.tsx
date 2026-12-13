@@ -36,7 +36,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const filterKey = JSON.stringify(initialFilters);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6]">
+    <main className="min-h-screen bg-[#F7F5EF]">
       <ExploreClient
         key={filterKey}
         artworks={artworks}

@@ -74,8 +74,14 @@ const CATEGORY_PRESETS: Record<
   "relist/verification": {
     badge: "二級審核",
     title: "二次展售最新實拍照",
-    hint: "請拍攝畫作最新正反面實況與真品保證書 (COA) 編號同框照，供 Admin 與原始建檔紀錄比對防掉包。",
+    hint: "請拍攝畫作最新正反面實況與真品保證書 (COA) 編號同框照，供管理團隊與原始建檔紀錄比對防掉包。",
     checklist: ["最新實況正反面照", "COA 保證書編號清晰可辨"],
+  },
+  "b2b-spaces": {
+    badge: "B2B 空間圖",
+    title: "空間平面圖／牆面實拍上傳",
+    hint: "上傳商業空間或住宅牆面現場照，供墨白朱青 ARTINTO 策展顧問進行比例評估與實景示意。",
+    checklist: ["呈現完整牆面與周邊家具比例", "自然光或實際室內照明"],
   },
 };
 

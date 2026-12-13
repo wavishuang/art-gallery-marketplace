@@ -22,7 +22,7 @@ export default async function DashboardPage({
     : "watchlist";
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6]">
+    <main className="min-h-screen bg-[#F7F5EF]">
       <DashboardClient initialData={data} initialTab={initialTab} />
     </main>
   );

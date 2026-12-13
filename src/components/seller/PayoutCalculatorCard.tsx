@@ -48,7 +48,7 @@ export function PayoutCalculatorCard({
 
   if (safePrice <= 0 && (!isRentable || safeMonthlyRent <= 0)) {
     return (
-      <div className="rounded-xl border border-dashed border-[#E7E5E4] bg-[#FAF9F6] px-4 py-3 text-xs text-[#78716C]">
+      <div className="rounded-xl border border-dashed border-[#DDDAD3] bg-[#F7F5EF] px-4 py-3 text-xs text-[#5C6360]">
         輸入有效定價或月租金後，系統將即時試算扣除平台佣金與追續權版稅後的預估實得淨額。
       </div>
     );
@@ -80,54 +80,54 @@ export function PayoutCalculatorCard({
   return (
     <div
       data-testid="payout-calculator-card"
-      className="rounded-2xl border border-[#E7E5E4] bg-gradient-to-br from-[#FAF9F6] via-white to-[#FAF9F6] p-4 sm:p-5 space-y-3.5 shadow-2xs"
+      className="rounded-2xl border border-[#DDDAD3] bg-gradient-to-br from-[#F7F5EF] via-white to-[#F7F5EF] p-4 sm:p-5 space-y-3.5 shadow-2xs"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E7E5E4]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#DDDAD3]">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#1C1917] text-[10px] font-semibold text-[#FAF9F6]">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#0B3D36] text-[10px] font-semibold text-[#F7F5EF]">
             試
           </span>
-          <h4 className="text-xs font-semibold text-[#1C1917] tracking-wide">
+          <h4 className="text-xs font-semibold text-[#1E1E20] tracking-wide">
             售價即時收益試算明細
           </h4>
         </div>
-        <span className="rounded-full bg-[#FAF9F6] border border-[#E7E5E4] px-2.5 py-0.5 text-[10px] font-medium text-[#57534E]">
+        <span className="rounded-full bg-[#F7F5EF] border border-[#DDDAD3] px-2.5 py-0.5 text-[10px] font-medium text-[#5C6360]">
           {getListingTypeLabel(listingType)}
         </span>
       </div>
 
       {safePrice > 0 && (
         <div className="space-y-2 text-xs">
-          <div className="flex items-center justify-between text-[#57534E]">
+          <div className="flex items-center justify-between text-[#5C6360]">
             <span>作品買斷定價</span>
-            <span className="font-medium text-[#1C1917]">
+            <span className="font-medium text-[#1E1E20]">
               {formatNTD(safePrice)}
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-[#57534E]">
+          <div className="flex items-center justify-between text-[#5C6360]">
             <span>
               平台服務佣金 ({Math.round(commissionRate * 100)}%)
             </span>
-            <span className="font-medium text-[#57534E]">
+            <span className="font-medium text-[#5C6360]">
               - {formatNTD(commissionAmount)}
             </span>
           </div>
 
           {applyRoyalty && (
-            <div className="flex items-center justify-between text-[#9A3412]">
+            <div className="flex items-center justify-between text-[#C63D2F]">
               <span>原創藝術家追續權版稅 (8%)</span>
               <span className="font-medium">- {formatNTD(royaltyAmount)}</span>
             </div>
           )}
 
-          <div className="pt-2.5 mt-1 border-t border-[#E7E5E4] flex items-baseline justify-between gap-2">
-            <span className="font-semibold text-[#1C1917]">
+          <div className="pt-2.5 mt-1 border-t border-[#DDDAD3] flex items-baseline justify-between gap-2">
+            <span className="font-semibold text-[#1E1E20]">
               預估賣家實得淨額
             </span>
             <span
               data-testid="payout-net-sale"
-              className="font-serif-gallery text-xl font-bold text-[#9A3412]"
+              className="font-serif-gallery text-xl font-bold text-[#C63D2F]"
             >
               {formatNTD(netSalePayout)}
             </span>
@@ -136,14 +136,14 @@ export function PayoutCalculatorCard({
       )}
 
       {isRentable && safeMonthlyRent > 0 && (
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-3 space-y-1.5 text-xs">
-          <div className="flex items-center justify-between text-[11px] text-[#57534E]">
+        <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-3 space-y-1.5 text-xs">
+          <div className="flex items-center justify-between text-[11px] text-[#5C6360]">
             <span>
               開放租賃月租定價 {formatNTD(safeMonthlyRent)}（扣 30% 營運與運輸險）
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-medium text-[#1C1917]">
+            <span className="font-medium text-[#1E1E20]">
               預估每月租賃實得淨額（70%）
             </span>
             <span
@@ -156,7 +156,7 @@ export function PayoutCalculatorCard({
         </div>
       )}
 
-      <p className="text-[11px] text-[#78716C] leading-relaxed">
+      <p className="text-[11px] text-[#5C6360] leading-relaxed">
         * 款項採 14 天鑑賞期資金託管（Escrow）機制，買家安全簽收且滿 14 天鑑賞期無異議後，系統將於 2 個營業日內自動撥款至您已通過 KYC 實名認證的收款帳戶。
       </p>
     </div>
