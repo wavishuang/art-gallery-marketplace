@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArtintoLogo } from "@/components/brand/ArtintoLogo";
 import { PrintDocumentButton } from "./PrintDocumentButton";
 
 export interface LegalSectionItem {
@@ -81,18 +82,21 @@ export function LegalDocumentLayout({
       {/* 頁首典雅文件標題區 */}
       <div className="border-b border-[#DDDAD3] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <nav
-            aria-label="麵包屑導覽"
-            className="print:hidden flex flex-wrap items-center gap-2 text-xs text-[#5C6360] mb-5"
-          >
-            <Link href="/" className="hover:text-[#1E1E20] transition-colors">
-              首頁
-            </Link>
-            <span>/</span>
-            <span>法務合規與服務中心</span>
-            <span>/</span>
-            <span className="text-[#1E1E20] font-medium">{title}</span>
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <nav
+              aria-label="麵包屑導覽"
+              className="print:hidden flex flex-wrap items-center gap-2 text-xs text-[#5C6360]"
+            >
+              <Link href="/" className="hover:text-[#1E1E20] transition-colors">
+                首頁
+              </Link>
+              <span>/</span>
+              <span>法務合規與服務中心</span>
+              <span>/</span>
+              <span className="text-[#1E1E20] font-medium">{title}</span>
+            </nav>
+            <ArtintoLogo theme="mono" size="xs" />
+          </div>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">

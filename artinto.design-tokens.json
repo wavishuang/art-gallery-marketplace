@@ -1,0 +1,137 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "brand": "墨白朱青｜ARTINTO",
+    "englishTitle": "Artinto｜Online Spatial Art Gallery",
+    "chineseTitle": "墨白朱青｜空間美學線上藝廊",
+    "sloganZh": "在留白的日常裡，點亮一抹朱青。",
+    "sloganEn": "Art into quiet spaces.",
+    "version": "1.1.0",
+    "status": "finalized",
+    "goldenRatio": {
+      "canvasCloudWhite": "75%",
+      "deepInkGreen": "15%",
+      "vermilionAndCeladonAccent": "10%"
+    }
+  },
+  "color": {
+    "background": {
+      "canvas": {
+        "value": "#F7F5EF",
+        "name": "雲白 Cloud White",
+        "usage": "全站主畫布留白底色"
+      },
+      "surface": {
+        "value": "#E8E6E1",
+        "name": "暖石灰 Warm Stone Surface",
+        "usage": "次級區塊底色、卡片軟質背景與作品承載面"
+      },
+      "wall": {
+        "value": "#FFFFFF",
+        "name": "純白展牆 Gallery Wall",
+        "usage": "高對比策展卡片與表單承載面"
+      },
+      "dark": {
+        "value": "#0B3D36",
+        "name": "深墨綠 Deep Ink Green",
+        "usage": "主品牌結構、信任承諾深色區塊、強調容器"
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "#1E1E20",
+        "name": "炭墨黑 Charcoal Ink",
+        "usage": "全站主要內文與規格數字"
+      },
+      "heading": {
+        "value": "#0B3D36",
+        "name": "深墨綠 Deep Ink Green",
+        "usage": "展示大標題、區段主標與品牌識別標題"
+      },
+      "muted": {
+        "value": "#5C6360",
+        "name": "青灰墨 Muted Ink",
+        "usage": "輔助說明、媒材尺寸與次要元資料"
+      },
+      "inverse": {
+        "value": "#F7F5EF",
+        "name": "反白雲白 Inverse Cloud White",
+        "usage": "深墨綠與朱砂底色上之反白文字"
+      }
+    },
+    "accent": {
+      "vermilion": {
+        "value": "#C63D2F",
+        "hover": "#A83226",
+        "name": "現代朱砂 Modern Vermilion",
+        "usage": "主行動按鈕（立即收藏、提交詢價）與焦點策展眉標"
+      },
+      "celadon": {
+        "value": "#2A5C6A",
+        "hover": "#204854",
+        "name": "沉靜青瓷 Quiet Celadon",
+        "usage": "次要行動按鈕、B2B 空間專案入口與商業空間適配標籤"
+      }
+    },
+    "border": {
+      "subtle": {
+        "value": "#DDDAD3",
+        "name": "暖石灰細框",
+        "usage": "作品卡片 1px 邊框、分隔線與輸入框邊框"
+      },
+      "strong": {
+        "value": "#0B3D36",
+        "name": "深墨綠結構框",
+        "usage": "次要按鈕外框、焦點狀態與選中強調"
+      }
+    },
+    "forbiddenLegacyColors": [
+      "#E53935",
+      "#00967D",
+      "#FF8A00",
+      "#003D36",
+      "#9A3412",
+      "#FAF9F6"
+    ]
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "\"Cormorant Garamond\", \"Noto Serif TC\", Georgia, serif",
+      "weights": [500, 600],
+      "letterSpacing": "0.04em - 0.08em",
+      "usage": "主視覺 Slogan、策展標題、作品名與三大敘事支柱標題"
+    },
+    "body": {
+      "fontFamily": "\"Inter\", \"Noto Sans TC\", -apple-system, BlinkMacSystemFont, sans-serif",
+      "weights": [400, 500, 600],
+      "lineHeight": "1.6 - 1.8",
+      "numericVariant": "tabular-nums",
+      "usage": "內文、導覽列、按鈕、價格與作品尺寸數據"
+    },
+    "wordmark": {
+      "text": "ARTINTO",
+      "chineseSubtitle": "墨白朱青",
+      "letterSpacing": "0.18em"
+    }
+  },
+  "brandPillars": [
+    {
+      "id": "space",
+      "titleEn": "Art into Space",
+      "titleZh": "讓藝術走進空間",
+      "mvpScope": "B2B 商業空間與住宅軟裝選畫媒合、空間需求詢價單、高解析空間實景示意"
+    },
+    {
+      "id": "life",
+      "titleEn": "Art into Life",
+      "titleZh": "讓藝術融入生活",
+      "mvpScope": "原創現貨直購、價格透明結帳、7 天鑑賞期履約託管（Escrow）、雙重防偽保證與標準防護包裝"
+    },
+    {
+      "id": "connection",
+      "titleEn": "Art into Connection",
+      "titleZh": "讓藝術家與收藏者建立連結",
+      "mvpScope": "精選合作庫存與獨立創作者展售、藝術家風格委託（Art Commission）需求媒合"
+    }
+  ]
+}

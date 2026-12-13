@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArtintoLogo } from "@/components/brand/ArtintoLogo";
 import { B2bInquiryClient } from "@/components/b2b/B2bInquiryClient";
 
 export const metadata: Metadata = {
@@ -56,7 +57,8 @@ export default async function B2bInquiryPage({
 
         <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
           <div className="rounded-2xl border border-[#0B3D36] bg-[#0B3D36] text-[#F7F5EF] p-6 space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#E8E6E1]/75 font-medium">
+            <ArtintoLogo theme="dark" size="sm" />
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#E8E6E1]/75 font-medium pt-1">
               TRADE PROGRAM BENEFITS
             </p>
             <h2 className="font-serif-gallery text-xl font-semibold text-[#F7F5EF]">

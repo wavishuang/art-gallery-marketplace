@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { ArtintoLogo } from "@/components/brand/ArtintoLogo";
 import {
   BANK_REMITTANCE_INFO,
   CHECKOUT_SHIPPING_OPTIONS,
@@ -142,22 +143,25 @@ export function CheckoutClient({
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* 頁首麵包屑與標題 */}
-      <div className="border-b border-[#DDDAD3] pb-6 space-y-2">
-        <nav className="flex items-center gap-2 text-xs text-[#5C6360]">
-          <Link href="/" className="hover:text-[#1E1E20]">
-            首頁
-          </Link>
-          <span>/</span>
-          <Link href="/explore" className="hover:text-[#1E1E20]">
-            探索畫廊
-          </Link>
-          <span>/</span>
-          <span className="text-[#1E1E20] font-medium">託管結帳</span>
-        </nav>
+      <div className="border-b border-[#DDDAD3] pb-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav className="flex items-center gap-2 text-xs text-[#5C6360]">
+            <Link href="/" className="hover:text-[#1E1E20]">
+              首頁
+            </Link>
+            <span>/</span>
+            <Link href="/explore" className="hover:text-[#1E1E20]">
+              探索畫廊
+            </Link>
+            <span>/</span>
+            <span className="text-[#1E1E20] font-medium">託管結帳</span>
+          </nav>
+          <ArtintoLogo theme="light" size="xs" />
+        </div>
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#C63D2F] font-semibold">
           ESCROW CHECKOUT · BANK TRANSFER RECONCILIATION
         </p>
-        <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1E1E20]">
+        <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#0B3D36]">
           典藏作品結帳與 7 天鑑賞期履約託管（Escrow）
         </h1>
         <p className="text-xs sm:text-sm text-[#5C6360]">

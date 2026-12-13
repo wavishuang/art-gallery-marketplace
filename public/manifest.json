@@ -1,0 +1,45 @@
+{
+  "name": "墨白朱青｜空間美學線上藝廊 — Artinto",
+  "short_name": "ARTINTO",
+  "description": "在留白的日常裡，點亮一抹朱青。Art into quiet spaces.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#0B3D36",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "/icons/artinto-symbol-flat.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/artinto-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/artinto-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/artinto-icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/artinto-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/artinto-icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

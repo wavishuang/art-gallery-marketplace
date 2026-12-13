@@ -134,10 +134,10 @@ export function Navbar() {
       <header className="sticky top-0 z-50 w-full bg-[#F7F5EF]/95 backdrop-blur-md border-b border-[#DDDAD3]">
         {/* 上層：ARTINTO 品牌標誌、AI 藝術顧問挑畫、B2B 空間專案諮詢與會員功能區 */}
         <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
-          {/* 品牌標誌（2D Flat Matte 開放式交織絲帶「A」字＋ARTINTO 墨白朱青） */}
+          {/* 品牌標誌（v1.1 定稿版 2D 扁平化交織絲帶「A」字＋ARTINTO｜墨白朱青） */}
           <div className="flex items-center gap-2 shrink-0 min-w-0">
             <Link href="/" className="group focus:outline-none">
-              <ArtintoLogo size="md" />
+              <ArtintoLogo theme="light" size="md" />
             </Link>
             {envConfig.showStorefrontBadge && (
               <span

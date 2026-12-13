@@ -1,15 +1,63 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ArtAdvisorWidget } from "@/components/ai/ArtAdvisorWidget";
 
+export const viewport: Viewport = {
+  themeColor: "#0B3D36",
+};
+
 export const metadata: Metadata = {
   title:
     "墨白朱青｜空間美學線上藝廊 — Artinto｜Online Spatial Art Gallery",
   description:
     "在留白的日常裡，點亮一抹朱青。Art into quiet spaces. 墨白朱青 ARTINTO 專注於空間美學軟裝選畫（B2B Trade）、原創現貨直購、7 天鑑賞期履約託管與藝術家風格委託。",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icons/artinto-symbol-flat.svg", type: "image/svg+xml" },
+      {
+        url: "/icons/artinto-symbol-flat-16.png",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: "/icons/artinto-symbol-flat-32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/icons/artinto-symbol-flat-64.png",
+        sizes: "64x64",
+        type: "image/png",
+      },
+      {
+        url: "/icons/artinto-symbol-flat-128.png",
+        sizes: "128x128",
+        type: "image/png",
+      },
+      {
+        url: "/icons/artinto-symbol-flat-256.png",
+        sizes: "256x256",
+        type: "image/png",
+      },
+      {
+        url: "/icons/artinto-symbol-flat-512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/icons/favicon.ico",
+    apple: [
+      {
+        url: "/icons/artinto-icon-180.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

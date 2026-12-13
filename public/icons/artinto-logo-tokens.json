@@ -1,0 +1,19 @@
+{
+  "brand": {
+    "name": "Artinto",
+    "zh": "墨白朱青",
+    "logoStatus": "vector-reconstruction-pending-approval"
+  },
+  "color": {
+    "vermilion": "#E53935",
+    "teal": "#00967D",
+    "ink": "#003D36",
+    "warmWhite": "#F7F5EF",
+    "orange": "#FF8A00"
+  },
+  "logo": {
+    "primary": "artinto-symbol-gradient.svg",
+    "digital": "artinto-symbol-flat.svg",
+    "minimumSize": "pending optical verification"
+  }
+}

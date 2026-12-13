@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { ArtintoLogo } from "@/components/brand/ArtintoLogo";
 import type { AdvisorArtworkCardDTO } from "@/lib/ai-advisor";
 import { formatNTD } from "@/types/artwork";
 
@@ -298,14 +299,14 @@ export function ArtAdvisorWidget() {
         {/* 抽屜頂部美術館標題列 */}
         <header className="bg-[#0B3D36] text-[#F7F5EF] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#C63D2F] text-[#F7F5EF] font-serif-gallery text-xs font-semibold shrink-0">
-              墨
+            <span className="inline-flex h-9 w-11 items-center justify-center rounded-lg bg-[#F7F5EF]/10 border border-[#F7F5EF]/20 px-1.5 shrink-0">
+              <ArtintoLogo theme="dark" size="xs" iconOnly />
             </span>
             <div className="min-w-0">
               <h2 className="font-serif-gallery text-sm sm:text-[15px] font-semibold tracking-wider truncate">
-                AI 線上藝術顧問・尋畫助手
+                ARTINTO｜AI 線上藝術顧問
               </h2>
-              <p className="text-[11px] text-stone-300 truncate">
+              <p className="text-[11px] text-[#E8E6E1]/80 truncate">
                 即時對話挑畫 · 同步更新主畫面畫廊
               </p>
             </div>
