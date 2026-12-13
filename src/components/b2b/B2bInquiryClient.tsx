@@ -61,6 +61,7 @@ export function B2bInquiryClient({
 
   // 送出結果
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedCaseId, setSubmittedCaseId] = useState<string | null>(null);
 
   const handleFileChange = async (files: FileList | null) => {
@@ -108,11 +109,53 @@ export function B2bInquiryClient({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    await new Promise((r) => setTimeout(r, 350));
-    const prefix = inquiryMode === "commission" ? "ARTINTO-COM" : "ARTINTO-B2B";
-    const suffix = String(Math.floor(10000 + Math.random() * 89999));
-    setSubmittedCaseId(`${prefix}-2026-${suffix}`);
-    setSubmitting(false);
+    setSubmitError(null);
+
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          inquiryMode,
+          contactName: contactName.trim(),
+          firmName: firmName.trim(),
+          clientRole,
+          email: email.trim(),
+          phone: phone.trim(),
+          spaceType,
+          budgetRange,
+          wallDimensions: wallDimensions.trim(),
+          artworkQuantity,
+          targetTimeline,
+          referenceArtworkId: referenceArtworkId.trim(),
+          projectBrief: projectBrief.trim(),
+          spaceImageUrls: uploads
+            .filter((u) => !u.isLocalPreview)
+            .map((u) => u.url),
+        }),
+      });
+
+      const data = (await res.json()) as {
+        inquiry_id?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.inquiry_id) {
+        throw new Error(
+          data.error ?? "提交失敗，請檢查欄位或稍後再試。"
+        );
+      }
+
+      setSubmittedCaseId(data.inquiry_id);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "網路連線異常，請稍後再試或直接來信 b2b@artinto.art。"
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submittedCaseId) {
@@ -553,6 +596,15 @@ export function B2bInquiryClient({
           </div>
         </div>
       </div>
+
+      {submitError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-[#C63D2F]/35 bg-[#C63D2F]/8 px-4 py-3 text-xs font-medium text-[#A83226]"
+        >
+          ⚠ {submitError}
+        </div>
+      )}
 
       {/* 提交主按鈕（現代朱砂 #C63D2F） */}
       <div className="pt-3 border-t border-[#DDDAD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
