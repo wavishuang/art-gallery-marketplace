@@ -18,15 +18,18 @@
     "@aws-sdk/client-s3": "^3.1179.0",
     "@aws-sdk/s3-request-presigner": "^3.1179.0",
     "@google/genai": "^3.6.1",
+    "@prisma/adapter-pg": "^6.19.3",
     "@prisma/client": "^6",
     "dotenv": "^16",
     "next": "latest",
+    "pg": "^8.23.1",
     "react": "^19",
     "react-dom": "^19"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv-cli": "^8",
