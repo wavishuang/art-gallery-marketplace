@@ -5,6 +5,7 @@ import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { PageTransitionLoader } from "@/components/layout/PageTransitionLoader";
 import { ArtAdvisorWidget } from "@/components/ai/ArtAdvisorWidget";
 
 export const viewport: Viewport = {
@@ -91,6 +92,7 @@ export default function RootLayout({
             <MobileBottomNav />
           </Suspense>
           <ArtAdvisorWidget />
+          <PageTransitionLoader />
         </StorefrontProvider>
       </body>
     </html>
