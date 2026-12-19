@@ -411,7 +411,7 @@ export function CheckoutClient({
                     <span className="rounded-full border border-[#D6D3D1] px-2.5 py-0.5 text-[10px]">
                       {getAppEnvConfig().enablePaidPaymentGateway
                         ? `${getAppEnvConfig().label} · 付費金流串接就緒`
-                        : `${getAppEnvConfig().label} · 將於 UAT 付費版開放`}
+                        : `${getAppEnvConfig().label} · 將於 PRD 正式版開放`}
                     </span>
                   </div>
                 </div>
